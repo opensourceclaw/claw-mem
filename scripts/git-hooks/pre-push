@@ -34,11 +34,29 @@ mtime_of() {
 
 # --- 1) push-dispatch gate (all main pushes, visibility-independent) --------
 dispatch_rc=0
+guard_rc=0
 while read -r local_ref local_sha remote_ref remote_sha; do
   [ -n "${local_ref:-}" ] || continue
+
+  # --- Phase A guard (all refs; ADR-FAM-002) --------------------------------
+  # deletion / non-fast-forward / force. Runs before the main-only dispatch
+  # filter so every ref is guarded. stdin is single-consumption — this must
+  # live inside this loop, not a second `while read`.
+  if is_zero_sha "$local_sha"; then
+    if ! is_zero_sha "$remote_sha"; then
+      echo "[ff-guard] PUSH REJECTED: deletion of $remote_ref is not allowed." >&2
+      guard_rc=1
+    fi
+    continue
+  fi
+  if ! is_zero_sha "$remote_sha" && ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    echo "[ff-guard] PUSH REJECTED: non-fast-forward update of $remote_ref (force pushes are not allowed)." >&2
+    guard_rc=1
+    continue
+  fi
+
   [ "$remote_ref" = "refs/heads/main" ] || continue
   [ "$local_sha" = "$remote_sha" ] && continue
-  is_zero_sha "$local_sha" && continue
 
   wstart=0
   if is_zero_sha "$remote_sha"; then
@@ -85,6 +103,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     dispatch_rc=1
   fi
 done
+[ "$guard_rc" -eq 0 ] || exit 1
 [ "$dispatch_rc" -eq 0 ] || exit 1
 
 # --- 2) publish-scope hygiene ----------------------------------------------
