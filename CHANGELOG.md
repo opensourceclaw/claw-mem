@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [7.12.0] - 2026-11-30
+
+### Added
+
+- **reload.turnHandover (#22)** — manifest opts into OpenClaw 2026.11.5 reload handover.
+
 ## [7.11.0] - 2026-11-23
 
 ### Added
