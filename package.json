@@ -76,5 +76,9 @@
   "peerDependencies": {
     "@earendil-works/pi-agent-core": "^0.84.2",
     "openclaw": ">=2026.3.28"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/opensourceclaw/claw-mem.git"
   }
 }
