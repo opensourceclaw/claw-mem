@@ -66,5 +66,8 @@
       "memory_read",
       "memory_source"
     ]
+  },
+  "reload": {
+    "turnHandover": true
   }
 }
