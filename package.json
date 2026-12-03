@@ -1,6 +1,6 @@
 {
   "name": "@opensourceclaw/claw-mem",
-  "version": "7.12.0",
+  "version": "7.12.1",
   "description": "Local-First Three-Tier Memory System for OpenClaw (TypeScript)",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
@@ -66,8 +66,13 @@
     "undici": "8.12.2",
     "zod": "4.6.7",
     "openclaw": {
-      "minimatch": "11.0.1"
-    }
+      "minimatch": "^11.0.7",
+      "cross-spawn": "^8.0.0"
+    },
+    "ws": "^8.23.1",
+    "tar": "^8.1.0",
+    "cross-spawn": "^8.0.0",
+    "minimatch": "^11.0.7"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
