@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
           cache: 'npm'
           registry-url: 'https://npm.pkg.github.com'
       - name: Provide claw-gov stub for file dependency
@@ -35,7 +35,7 @@ jobs:
     strategy:
       matrix:
         # Node 24 下 benchmark 延迟阈值测试失败（p95 172ms > 80ms，CI 机器性能差异）；22 为稳定主版本
-        node-version: ['22']
+        node-version: ['24']
     env:
       NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
     steps:
@@ -62,7 +62,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
           cache: 'npm'
           registry-url: 'https://npm.pkg.github.com'
       - name: Provide claw-gov stub for file dependency
