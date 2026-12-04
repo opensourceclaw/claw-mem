@@ -39,7 +39,14 @@ if [ "$BEFORE" -eq 0 ]; then
   node "$SCRIPT_DIR/check-release-cjk.mjs" --file "$NOTES" \
     || { echo "FATAL: CJK preflight failed for $NOTES — release not created" >&2; exit 1; }
   echo "release absent → create with notes file $NOTES"
-  gh release create "$TAG" --notes-file "$NOTES" --title "claw-mem $TAG" \
+  # BC-4 family rule: pre-release tags (vX.Y.Z-beta.N / -rc.N) MUST be marked
+  # --prerelease; a stable vX.Y.Z Release is created without the flag. The tag
+  # value is passed as a separate argument, never spliced into a command body.
+  set -- --notes-file "$NOTES" --title "claw-mem $TAG"
+  case "$TAG" in
+    *-*) set -- --prerelease "$@" ;;
+  esac
+  gh release create "$TAG" "$@" \
     || { echo "FATAL: gh release create failed for $TAG" >&2; exit 1; }
 else
   echo "release exists (count=$BEFORE), skip create"
