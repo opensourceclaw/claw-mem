@@ -1,7 +1,7 @@
 // claw-mem v5.0.0 — Global Type Definitions
 
 /** Memory types supported by storage strategies */
-export type MemoryType = "episodic" | "semantic" | "procedural" | "session_snapshot" | "fact" | "preference" | "error_pattern_card" | string;
+export type MemoryType = "episodic" | "semantic" | "procedural" | "session_snapshot" | "fact" | "preference" | "session_recap" | "error_pattern_card" | string;
 
 // ============================================================================
 // Error Pattern Card Types (v7.6.0, ADR-003/004)
