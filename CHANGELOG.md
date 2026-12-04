@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.0.0-beta.1] - 2026-12-04
+
+### Added
+
+- **Eight storage strategies as first-class concepts** (V8 plan 1.1) — `EpisodicStrategy` (the wildcard fallback) and `RecapStrategy` (`session_recap`) are now registered, closing the two dispatch gaps where `episodic` had a hard-coded branch beside the registry and `session_recap` was unreachable. `session_recap` joins the `MemoryType` union. Registry-only convergence: the resolver default still serves unknown types unchanged (design beta.1 D1, beta scope).
+- **`getStrategyStats()`** — per-strategy `{ name, memoryTypes, count, lastWriteAt, path }`. Counts are non-overlapping (strategies sharing a backing store subtract the specialist counts they hold); `lastWriteAt` is the last write observed by the running manager (ISO-8601, `null` until observed); `path` marks the wildcard strategy as `"fallback"` and every registered strategy as `"registry"`.
+- **Retrieval-path isolation tests** (`tests/strategy-isolation.test.ts`) — procedural ↔ semantic writes never cross strategies; unknown types reach only the wildcard episodic strategy.
+
+### Notes
+
+- No schema changes (beta.1 hard constraint): no `MemoryRecord` fields added or altered.
+- Ticket wording "9 classes" corrected to **8 strategies** per the PLAN design's measured inventory (design D4).
+
 ## [7.12.0] - 2026-11-30
 
 ### Added
