@@ -18,6 +18,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - No schema changes (beta.1 hard constraint): no `MemoryRecord` fields added or altered.
 - Ticket wording "9 classes" corrected to **8 strategies** per the PLAN design's measured inventory (design D4).
 
+## [7.12.1] - 2026-12-03
+
+### Security
+
+- **Cleared all 6 production audit findings** (`npm audit --production`: 6 → 0). The `lint` job runs `npm audit --production`, so main had a permanently red gate; the vulnerabilities were transitive, not declared deps.
+  - `tar` 7.x → ^8.1.0 (18 advisories: symlink escapes, PAX header injection, decompression DoS)
+  - `ws` 8.21.x → ^8.23.1 (unbounded pong memory exhaustion, GHSA-37g9-w4hg-h9qr)
+  - `cross-spawn` 7.0.6 → ^8.0.0 (Windows batch-file command injection)
+  - `minimatch` → ^11.0.7 (quadratic wildcard compile time); the previous override pinned it to the vulnerable 11.0.1
+
 ## [7.12.0] - 2026-11-30
 
 ### Added
