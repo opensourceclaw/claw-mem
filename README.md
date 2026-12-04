@@ -336,6 +336,34 @@ but their output belongs to the mutable or derived (index/cache) layers.
 Indexes and caches are rebuildable derived state and are not governed by this
 contract.
 
+### Memory Strategies
+
+Eight storage strategies are first-class (v8.0.0-beta.1): each named memory type
+resolves to exactly one strategy, and `episodic` doubles as the wildcard
+fallback for undeclared types.
+
+| Type | Strategy | Semantics |
+|------|----------|-----------|
+| `episodic` | `EpisodicStrategy` | Raw interaction records (turns, events). Wildcard (`*`) fallback for undeclared types. |
+| `session_snapshot` | `SessionSnapshotStrategy` | Session-level snapshots for state recovery. |
+| `fact` | `FactStrategy` | Fact units (subject-predicate-object), entity-indexed. |
+| `preference` | `PreferenceStrategy` | User preferences with a version chain. |
+| `semantic` | `SemanticStrategy` | Distilled semantic knowledge. |
+| `procedural` | `ProceduralStrategy` | Procedural knowledge (how to do things). |
+| `session_recap` | `RecapStrategy` | Per-session recap summaries (latest kept per session). |
+| `error_pattern_card` | `ErrorPatternCardStrategy` | Error-pattern cards (validation-gated). |
+
+```typescript
+manager.listStrategies();      // [{ name, memoryTypes }] — 8 entries
+manager.getStoreStrategy(t);   // strategy name for a memory type
+manager.getStrategyStats();    // [{ name, memoryTypes, count, lastWriteAt, path }]
+```
+
+`getStrategyStats()` reports per-strategy entry counts (non-overlapping across
+strategies that share a backing store) and the last write observed by the running
+manager (`null` until a write is seen). `path` is `"fallback"` for the wildcard
+strategy and `"registry"` for the rest.
+
 ---
 
 ## Usage
