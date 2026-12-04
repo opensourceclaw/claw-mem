@@ -150,9 +150,10 @@ import { EntityResolver } from "./entity/entity-resolver.js";
 import type { EntityRecord, EntitySearchResult, ResolutionResult, EntityConfig, DEFAULT_ENTITY_CONFIG, MemoryEvidence } from "./types.js";
 import { isRootCauseCategory, DEFAULT_CARD_EFFECTIVENESS } from "./types.js";
 import { StrategyRegistry } from "./storage/strategy-registry.js";
+import type { StorageStrategy } from "./storage/strategy-registry.js";
 import { VersionChain } from "./storage/version-chain.js";
 import type { VersionEntry } from "./storage/version-chain.js";
-import { EpisodicStrategy, SessionSnapshotStrategy, FactStrategy, PreferenceStrategy, SemanticStrategy, ProceduralStrategy, ErrorPatternCardStrategy } from "./storage/strategies/index.js";
+import { EpisodicStrategy, SessionSnapshotStrategy, FactStrategy, PreferenceStrategy, SemanticStrategy, ProceduralStrategy, RecapStrategy, ErrorPatternCardStrategy } from "./storage/strategies/index.js";
 import { decodeErrorPatternCard, ERROR_PATTERN_TAG, encodeCardMetadata } from "./storage/strategies/error-pattern-card.js";
 import { GRACE_PERIOD_DAYS, HIT_WINDOW, RESOLUTION_MIN_CHARS, SIMILARITY_THRESHOLD } from "./storage/error-pattern-card/constants.js";
 import { triggerSimilarity } from "./storage/error-pattern-card/similarity.js";
@@ -198,6 +199,11 @@ export class MemoryManager {
   private _synonymExpander = new SynonymExpander();
   private _entityIndex: EntityIndex | null = null;
   private _strategyRegistry: StrategyRegistry | null = null;
+  // v8.0.0-beta.1: first-class strategy stats — default (fallback) instance,
+  // every registered instance (for getStats), and registry-path write times.
+  private _defaultStrategy!: StorageStrategy;
+  private _strategyInstances: StorageStrategy[] = [];
+  private _strategyLastWrite: Map<string, string> = new Map();
   private _versionChain: VersionChain | null = null;
   // v7.6.0 (ADR-003): per-domain version chain for error pattern cards
   private _errorPatternChain: VersionChain | null = null;
@@ -312,7 +318,11 @@ export class MemoryManager {
     this._errorPatternChain = new VersionChain(this.workspace, "error-pattern-cards");
 
     // 6.33.0: Strategy Registry
-    this._strategyRegistry = new StrategyRegistry(new EpisodicStrategy());
+    // v8.0.0-beta.1: keep the default (fallback) instance so strategy stats can
+    // report the wildcard strategy's path as "fallback" (design D1, beta scope:
+    // registered but dispatch stays on the resolver default for unknown types).
+    this._defaultStrategy = new EpisodicStrategy();
+    this._strategyRegistry = new StrategyRegistry(this._defaultStrategy);
     this._registerStrategies();
 
     // v7.5.0 (ADR-002): Retention score engine (params from config)
@@ -717,6 +727,8 @@ export class MemoryManager {
         const strategy = this._strategyRegistry.resolve(memoryType);
         const context = this._buildStrategyContext();
         const result = strategy.store(record, context);
+        // v8.0.0-beta.1: strategy-stats write observation (ISO-8601).
+        this._strategyLastWrite.set(strategy.name, timestamp);
 
         // v7.5.0 (ADR-002): initialize retention from write-time outcome
         // (success 0.75 / failure 0.30 / absent 0.5); persisted via the
@@ -1720,10 +1732,10 @@ export class MemoryManager {
   } {
     const record = this._cardToRecord(card);
     try {
-      const result = this._strategyRegistry!.resolve("error_pattern_card").store(
-        record,
-        this._buildStrategyContext(),
-      );
+      const strategy = this._strategyRegistry!.resolve("error_pattern_card");
+      const result = strategy.store(record, this._buildStrategyContext());
+      // v8.0.0-beta.1: card commits are strategy writes too (stats observation).
+      this._strategyLastWrite.set(strategy.name, new Date().toISOString());
       if (this._index.built) {
         this._index.addMemory(record.text, result.id, true);
       }
@@ -2640,12 +2652,24 @@ export class MemoryManager {
 
   private _registerStrategies(): void {
     if (!this._strategyRegistry) return;
-    this._strategyRegistry.register(new SessionSnapshotStrategy());
-    this._strategyRegistry.register(new FactStrategy());
-    this._strategyRegistry.register(new PreferenceStrategy());
-    this._strategyRegistry.register(new SemanticStrategy());
-    this._strategyRegistry.register(new ProceduralStrategy());
-    this._strategyRegistry.register(new ErrorPatternCardStrategy());
+    // v8.0.0-beta.1: all eight storage strategies are first-class — episodic
+    // (wildcard fallback, G1) and recap (session_recap, G2) now join the
+    // registry. Per design D1 (beta scope) this only registers; the resolver
+    // default still handles unknown types unchanged.
+    const strategies: StorageStrategy[] = [
+      new EpisodicStrategy(),
+      new SessionSnapshotStrategy(),
+      new FactStrategy(),
+      new PreferenceStrategy(),
+      new SemanticStrategy(),
+      new ProceduralStrategy(),
+      new RecapStrategy(),
+      new ErrorPatternCardStrategy(),
+    ];
+    for (const strategy of strategies) {
+      this._strategyRegistry.register(strategy);
+      this._strategyInstances.push(strategy);
+    }
   }
 
   private _buildStrategyContext(): import("./storage/strategy-registry.js").StrategyContext {
@@ -2721,6 +2745,60 @@ export class MemoryManager {
   /** Get store strategy name for a memory type */
   getStoreStrategy(memoryType: string): string {
     return this._strategyRegistry?.resolve(memoryType)?.name ?? "episodic";
+  }
+
+  /**
+   * v8.0.0-beta.1 — first-class strategy statistics (design beta.1 Q2).
+   *
+   * - `count`: entries owned by the strategy. Strategies exposing `getStats()`
+   *   report their own count; the three backing-store strategies (episodic /
+   *   semantic / procedural) derive it from their store minus the specialist
+   *   counts that share it, so counts never overlap.
+   * - `lastWriteAt`: ISO-8601 of the last successful store this manager routed
+   *   through the strategy registry (null until observed). This is a session
+   *   observation, not a storage-wide maximum.
+   * - `path`: "fallback" for the wildcard strategy (episodic — registered in
+   *   beta.1 while the resolver default still serves unknown types),
+   *   "registry" otherwise.
+   */
+  getStrategyStats(): Array<{
+    name: string;
+    memoryTypes: string[];
+    count: number;
+    lastWriteAt: string | null;
+    path: "registry" | "fallback";
+  }> {
+    if (!this._strategyRegistry) return [];
+    const context = this._buildStrategyContext();
+    const instances = new Map<string, StorageStrategy>();
+    for (const strategy of [this._defaultStrategy, ...this._strategyInstances]) {
+      if (!instances.has(strategy.name)) instances.set(strategy.name, strategy);
+    }
+
+    const listed = this._strategyRegistry.list();
+    const reported = new Map<string, number>();
+    for (const entry of listed) {
+      const stats = instances.get(entry.name)?.getStats?.(context);
+      if (stats !== undefined) reported.set(entry.name, stats.memoryCount);
+    }
+
+    // Backing-store strategies without getStats(): total minus the counts of
+    // the specialists that store into the same store (no overlap, no dupes).
+    const sum = (names: string[]): number =>
+      names.reduce((total, name) => total + (reported.get(name) ?? 0), 0);
+    const derived = new Map<string, number>([
+      ["episodic", Math.max(0, context.episodic.getAll().length - sum(["session-snapshot", "fact", "recap"]))],
+      ["semantic", Math.max(0, context.semantic.getAll().length - sum(["preference", "error-pattern-card"]))],
+      ["procedural", context.procedural.getAll().length],
+    ]);
+
+    return listed.map((entry) => ({
+      name: entry.name,
+      memoryTypes: [...entry.memoryTypes],
+      count: reported.get(entry.name) ?? derived.get(entry.name) ?? 0,
+      lastWriteAt: this._strategyLastWrite.get(entry.name) ?? null,
+      path: entry.memoryTypes.includes("*") ? ("fallback" as const) : ("registry" as const),
+    }));
   }
 
   /** Get preference history */
