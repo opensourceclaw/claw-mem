@@ -23,7 +23,36 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test -- --no-coverage
-      - run: npm publish
+      # BC-4 (devclaw/docs/protocol/UNIFIED-RELEASE-PROCESS.md, release.yml:144-147):
+      # pre-release tags (vX.Y.Z-beta.N / -rc.N) MUST NOT take `latest`. The
+      # dist-tag derives from the pre-release segment (beta.N -> beta, rc.N ->
+      # rc); plain vX.Y.Z falls through to bare publish (= latest). GITHUB_REF_NAME
+      # is used instead of ${{ github.ref_name }} so the tag value never enters
+      # the script body. Explicit 404 ⇒ not published; any other failure is
+      # fail-closed (never treat an unreadable packument as "not published").
+      - run: |
+          version="$(node -p "require('./package.json').version")"
+          set +e
+          view_out="$(npm view "@opensourceclaw/claw-mem@${version}" version 2>&1)"
+          view_exit=$?
+          set -e
+          if [ "$view_exit" -eq 0 ]; then
+            echo "::notice::@opensourceclaw/claw-mem@${version} already published — skipping publish (idempotent guard, E409)"
+          elif echo "$view_out" | grep -q "404"; then
+            case "${GITHUB_REF_NAME}" in
+              *-*)
+                dist_tag="${GITHUB_REF_NAME#*-}"
+                dist_tag="${dist_tag%%.*}"
+                npm publish --tag "$dist_tag"
+                ;;
+              *)
+                npm publish
+                ;;
+            esac
+          else
+            echo "::error::npm view failed unexpectedly (not a 404) — refusing to publish: $view_out"
+            exit 1
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
