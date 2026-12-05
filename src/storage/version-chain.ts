@@ -2,6 +2,7 @@
 
 import type { MemoryRecord } from "../types.js";
 import type { SemanticStorage } from "./semantic.js";
+import { SUPERSEDED_AT_META_KEY, VALID_TO_META_KEY } from "./bi-temporal.js";
 import * as fs from "fs";
 import * as path from "path";
 
@@ -151,6 +152,35 @@ export class VersionChain {
       dest = path.join(archiveDir, base.replace(/\.json$/, `.${Date.now()}.json`));
     }
     fs.renameSync(filePath, dest);
+  }
+
+  /**
+   * v8.0.0-beta.2 (bi-temporal): seal a superseded version by stamping the
+   * two end keys onto its metadata. The version is never removed or
+   * reordered; the chain file is rewritten atomically.
+   */
+  sealVersion(
+    prefKey: string,
+    version: number,
+    seal: { valid_to: string; superseded_at: string },
+  ): boolean {
+    const filePath = this.getFilePath(prefKey);
+    if (!fs.existsSync(filePath)) return false;
+    let chain: VersionChainFile;
+    try {
+      chain = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+    } catch {
+      return false;
+    }
+    const entry = (chain.versions || []).find((v) => v.version === version);
+    if (!entry) return false;
+    entry.metadata = {
+      ...(entry.metadata ?? {}),
+      [VALID_TO_META_KEY]: seal.valid_to,
+      [SUPERSEDED_AT_META_KEY]: seal.superseded_at,
+    };
+    this.writeAtomic(filePath, JSON.stringify(chain, null, 2));
+    return true;
   }
 
   /** Get file path for a preference key (sanitized) */

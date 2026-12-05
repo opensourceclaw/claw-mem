@@ -117,7 +117,14 @@ export class ErrorPatternCardStrategy implements StorageStrategy {
       // layer adapts to this shape in memory_manager (see _archivedVersionsFor).
       // retainHistory=false skips the archive (space over history).
       if (context.retainHistory !== false) {
-        chain.archive(cardId, existing);
+        const archivedVersion = chain.archive(cardId, existing);
+        // v8.0.0-beta.2 (bi-temporal): seal the archived (superseded) version —
+        // it stops being valid when the edited value starts (valid_to), and
+        // the seal itself happens now (superseded_at).
+        chain.sealVersion(cardId, archivedVersion, {
+          valid_to: validFrom,
+          superseded_at: recordedAt,
+        });
       }
       const updated = context.semantic.updateRecord(existing.id!, {
         content: record.text,

@@ -40,7 +40,17 @@ export class PreferenceStrategy implements StorageStrategy {
       // value — the archive is skipped (space over history; as-of history is
       // not recoverable).
       if (context.retainHistory !== false) {
-        context.versionChain.archive(prefKey, record);
+        const newVersion = context.versionChain.archive(prefKey, record);
+        // v8.0.0-beta.2 (bi-temporal): seal the superseded version — the old
+        // value stops being valid when the new value starts (valid_to), and
+        // the seal itself happens now (superseded_at).
+        const sealedAt = new Date().toISOString();
+        if (newVersion > 1) {
+          context.versionChain.sealVersion(prefKey, newVersion - 1, {
+            valid_to: record.valid_from ?? record.recorded_at ?? sealedAt,
+            superseded_at: sealedAt,
+          });
+        }
       }
 
       // Update in semantic storage. Refresh the live entry's time axes too:

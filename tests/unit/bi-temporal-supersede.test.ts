@@ -35,6 +35,22 @@ describe("bi-temporal S4 — supersede/archive", () => {
     resetMemoryManager();
   });
 
+  /** Read a VersionChain file straight from disk (write-back evidence). */
+  function readChain(dirName: string, key: string): {
+    versions: Array<{ version: number; content: string; metadata?: Record<string, unknown> }>;
+  } {
+    const sanitized = key.replace(/[^a-zA-Z0-9_-]/g, "_");
+    const file = path.join(tmpDir, "memory", dirName, `${sanitized}.json`);
+    return JSON.parse(fs.readFileSync(file, "utf-8"));
+  }
+
+  function expectFourKeys(metadata: Record<string, unknown> | undefined): void {
+    expect(metadata?._clawmem_recorded_at).toBeTruthy();
+    expect(metadata?._clawmem_valid_from).toBeTruthy();
+    expect(metadata?._clawmem_valid_to).toBeTruthy();
+    expect(metadata?._clawmem_superseded_at).toBeTruthy();
+  }
+
   it("card edits archive the new value and keep the old value queryable as-of", async () => {
     const manager = new MemoryManager({ workspace: tmpDir, autoDetect: false });
     expect(
@@ -60,6 +76,29 @@ describe("bi-temporal S4 — supersede/archive", () => {
     const current = manager.queryCurrent();
     expect(current!.map((r) => r.text)).toContain("new resolution text long enough");
     expect(current!.map((r) => r.text)).not.toContain("old resolution text long enough");
+
+    // Write-back evidence: the archived (superseded) entry carries all four
+    // time-axis keys in the persisted chain JSON (card archive-old shape).
+    const chainJson = readChain("error-pattern-cards", "epc:bt");
+    expect(chainJson.versions).toHaveLength(2);
+    expectFourKeys(chainJson.versions[1].metadata);
+    expect(chainJson.versions[1].metadata?._clawmem_valid_to).toBe(t2);
+  });
+
+  it("preference supersede seals the superseded version with all four keys", async () => {
+    const manager = new MemoryManager({ workspace: tmpDir, autoDetect: false });
+    expect(manager.store("dark", "preference", [], { pref_key: "theme" })).toBe(true);
+    await sleep(8);
+    expect(manager.store("light", "preference", [], { pref_key: "theme" })).toBe(true);
+
+    const chainJson = readChain("preferences", "theme");
+    expect(chainJson.versions).toHaveLength(2);
+
+    // v1 = the superseded value: sealed with the validity end + the seal time.
+    const superseded = chainJson.versions[0];
+    expectFourKeys(superseded.metadata);
+    const successor = chainJson.versions[1];
+    expect(superseded.metadata?._clawmem_valid_to).toBe(successor.metadata?._clawmem_valid_from);
   });
 
   it("retainHistory=false skips the preference archive (history loss accepted)", async () => {
