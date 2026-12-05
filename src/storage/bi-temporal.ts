@@ -25,6 +25,11 @@ export interface TimeAxisRecord {
  * `valid_from <= asOfValid < (valid_to ?? ∞)`.
  * An absent `valid_from` is treated as an open start (legacy data before the
  * lazy backfill never hides itself), an absent `valid_to` as still valid.
+ *
+ * Partial-precision bounds (Vision V-3): the ISO strings compare
+ * lexicographically, so `"2026-05"` is a prefix of every `"2026-05-…"`
+ * timestamp — a YYYY / YYYY-MM bound acts as the PERIOD START for the lower
+ * bound ("valid from May" ⇒ hits on 2026-05-15, misses on 2026-04-30).
  */
 export function isValidAt(record: TimeAxisRecord, asOfValid: string): boolean {
   if (record.valid_from && asOfValid < record.valid_from) return false;
