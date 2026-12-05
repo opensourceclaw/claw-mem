@@ -322,10 +322,11 @@ describe("conflict resolution golden set (beta.3 §5)", () => {
   });
 
   // V-1 — conflictKey derives from sorted member ids deterministically
-  it("V-1: deriveConflictKey is deterministic and order-independent", () => {
+  it("V-1: deriveConflictKey is deterministic, order-independent, 12-hex prefix (C-1)", () => {
     const k1 = deriveConflictKey(["mem-b", "mem-a"]);
     const k2 = deriveConflictKey(["mem-a", "mem-b"]);
     expect(k1).toBe(k2);
     expect(deriveConflictKey(["mem-a", "mem-b", "mem-c"])).not.toBe(k1);
+    expect(k1).toMatch(/^[0-9a-f]{12}$/);
   });
 });

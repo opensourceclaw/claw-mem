@@ -147,9 +147,10 @@ export function enrichConflictGroup(items: ConflictItem[], lookup: AxisLookup): 
   });
 }
 
-/** V-1: conflict key derives from the sorted member id set, not prose. */
+/** V-1: conflict key derives from the sorted member id set, not prose.
+ *  C-1: 12-hex digest PREFIX (repo convention `@sha256:<12-hex prefix>`). */
 export function deriveConflictKey(memoryIds: string[]): string {
-  return createHash("sha256").update([...memoryIds].sort().join("|")).digest("hex").slice(12);
+  return createHash("sha256").update([...memoryIds].sort().join("|")).digest("hex").slice(0, 12);
 }
 
 // ── decision core (§3.2/§3.3) ───────────────────────────────────────────────
