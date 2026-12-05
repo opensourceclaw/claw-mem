@@ -2,6 +2,13 @@
 // Design: docs/plan/v8-plan/beta.2-design.md §2.3. No IO in this module: the
 // manager projects live/archived versions into these shapes.
 
+// v8.0.0-beta.2 (bi-temporal): reserved metadata keys shared by the manager and
+// the strategy write paths. Storage metadata is string-typed; ISO-8601 values.
+export const RECORDED_AT_META_KEY = "_clawmem_recorded_at";
+export const VALID_FROM_META_KEY = "_clawmem_valid_from";
+export const VALID_TO_META_KEY = "_clawmem_valid_to";
+export const SUPERSEDED_AT_META_KEY = "_clawmem_superseded_at";
+
 /** A record's two time axes (both ISO-8601; eventTime precision may be coarser). */
 export interface TimeAxisRecord {
   /** Effective-time window start. Absent = open start (pre-beta.2 legacy). */
