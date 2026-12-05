@@ -65,6 +65,17 @@ describe("bi-temporal S2 — two-axis queries", () => {
     expect(manager.queryAsOf(entry.timestamp, before)).toBeNull();
   });
 
+  it("partial-precision eventTime acts as the period start (Vision V-3)", () => {
+    // Month granularity: the event is valid from May 2026.
+    expect(manager.store("monthly event", "episodic", [], {}, { eventTime: "2026-05" })).toBe(true);
+
+    const midMonth = manager.queryAsOf("2026-05-15T00:00:00.000Z");
+    expect(midMonth).not.toBeNull();
+    expect(midMonth!.map((r) => r.text)).toContain("monthly event");
+
+    expect(manager.queryAsOf("2026-04-30T23:59:59.000Z")).toBeNull();
+  });
+
   it("diffAsOf reports the field-level change across a correction", async () => {
     expect(manager.store("v1", "preference", [], { pref_key: "mode" })).toBe(true);
     await sleep(8);
