@@ -32,6 +32,8 @@ const WORKING_MAX_SIZE = 500;
 // comment parser splits on ";" and evidence spans may contain any character.
 const EVIDENCE_META_KEY = "_clawmem_evidence";
 const EVENT_TIME_META_KEY = "_clawmem_event_time";
+// v8.0.0-beta.2 (bi-temporal): the four reserved time-axis keys are exported
+// from storage/bi-temporal.ts so strategy write paths stamp the same names.
 const EVENT_TIME_RE = /^\d{4}(?:-\d{2}(?:-\d{2}(?:T[\d:.+-]+)?)?)?$/;
 
 // ADR-008 hard caps: bounded read-only navigation.
@@ -76,6 +78,14 @@ export interface MemoryGetResult {
   tags: string[];
   evidence?: MemoryEvidence[];
   eventTime?: string;
+  /** v8.0.0-beta.2 (bi-temporal): effective-time window start. */
+  valid_from?: string;
+  /** v8.0.0-beta.2 (bi-temporal): effective-time window end; absent = still valid. */
+  valid_to?: string;
+  /** v8.0.0-beta.2 (bi-temporal): when this version was recorded. */
+  recorded_at?: string;
+  /** v8.0.0-beta.2 (bi-temporal): when this version was superseded; absent = never. */
+  superseded_at?: string;
   lineRange?: [number, number];
   totalLines: number;
 }
@@ -126,6 +136,15 @@ interface MemoryRecordView {
   metadata?: Record<string, unknown>;
 }
 
+/** v8.0.0-beta.2 (bi-temporal): options for the two-axis queries. */
+export interface BiTemporalQueryOptions {
+  /** Restrict to storage layers (episodic / semantic / procedural). */
+  types?: string[];
+  limit?: number;
+  /** Include VersionChain history (default true). */
+  includeArchived?: boolean;
+}
+
 function encodeEvidenceMetadata(evidence: MemoryEvidence[]): string {
   return Buffer.from(JSON.stringify(evidence), "utf-8").toString("base64");
 }
@@ -153,6 +172,17 @@ import { StrategyRegistry } from "./storage/strategy-registry.js";
 import type { StorageStrategy } from "./storage/strategy-registry.js";
 import { VersionChain } from "./storage/version-chain.js";
 import type { VersionEntry } from "./storage/version-chain.js";
+import {
+  diffSnapshots,
+  isValidAt,
+  RECORDED_AT_META_KEY,
+  VALID_FROM_META_KEY,
+  VALID_TO_META_KEY,
+  SUPERSEDED_AT_META_KEY,
+  type BiTemporalVersion,
+  type FieldDiff,
+  type TimeAxisRecord,
+} from "./storage/bi-temporal.js";
 import { EpisodicStrategy, SessionSnapshotStrategy, FactStrategy, PreferenceStrategy, SemanticStrategy, ProceduralStrategy, RecapStrategy, ErrorPatternCardStrategy } from "./storage/strategies/index.js";
 import { decodeErrorPatternCard, ERROR_PATTERN_TAG, encodeCardMetadata } from "./storage/strategies/error-pattern-card.js";
 import { GRACE_PERIOD_DAYS, HIT_WINDOW, RESOLUTION_MIN_CHARS, SIMILARITY_THRESHOLD } from "./storage/error-pattern-card/constants.js";
@@ -204,6 +234,8 @@ export class MemoryManager {
   private _defaultStrategy!: StorageStrategy;
   private _strategyInstances: StorageStrategy[] = [];
   private _strategyLastWrite: Map<string, string> = new Map();
+  /** v8.0.0-beta.2 (bi-temporal): false = update paths skip VersionChain archive. */
+  private _retainHistory = true;
   private _versionChain: VersionChain | null = null;
   // v7.6.0 (ADR-003): per-domain version chain for error pattern cards
   private _errorPatternChain: VersionChain | null = null;
@@ -230,9 +262,11 @@ export class MemoryManager {
     enableGating?: boolean; enableDecay?: boolean; enableGraph?: boolean;
     enableCompression?: boolean; factory?: ComponentFactory;
     enableProgressiveLoading?: boolean;  // v6.40.0: Progressive loading option
+    retainHistory?: boolean;             // v8.0.0-beta.2: default true
   }>) {
     this._factory = opts?.factory ?? getDefaultFactory();
     this.config = opts?.config ?? new MemoryConfig(opts);
+    this._retainHistory = opts?.retainHistory ?? true;
     // storagePath is the pre-existing README alias for workspace
     const requestedWorkspace = this.config.workspace || opts?.storagePath;
 
@@ -697,6 +731,15 @@ export class MemoryManager {
     const id = `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
     const timestamp = new Date().toISOString();
 
+    // v8.0.0-beta.2 (bi-temporal): stamp both axes at first write. New records
+    // start with coincident transaction time (recorded_at == created_at) and a
+    // valid_from derived from the event time (the same expression the
+    // single-axis since/until filter uses). valid_to / superseded_at stay
+    // absent until a correction path supersedes this version.
+    const validFrom = gate.eventTime ?? timestamp;
+    metadata[RECORDED_AT_META_KEY] = timestamp;
+    metadata[VALID_FROM_META_KEY] = validFrom;
+
     // 6.33.0: Strategy-based dispatch
     if (this._strategyRegistry) {
       // v7.6.0 (ADR-003/006): cards are strongly schema'd — route through the
@@ -721,6 +764,9 @@ export class MemoryManager {
         created_at: timestamp,
         metadata: { ...metadata, session_id: this.sessionId || undefined },
         tags,
+        // v8.0.0-beta.2 (bi-temporal): coincident axis starts on first write.
+        recorded_at: timestamp,
+        valid_from: validFrom,
       };
 
       try {
@@ -1172,6 +1218,29 @@ export class MemoryManager {
     return {
       ...(evidence ? { evidence } : {}),
       ...(eventTime ? { eventTime } : {}),
+    };
+  }
+
+  /** v8.0.0-beta.2 (bi-temporal): read the reserved time-axis keys back out. */
+  private _decodeBiTemporalFields(metadata: unknown): {
+    recorded_at?: string;
+    valid_from?: string;
+    valid_to?: string;
+    superseded_at?: string;
+  } {
+    if (!metadata || typeof metadata !== "object") return {};
+    const meta = metadata as Record<string, unknown>;
+    const pick = (key: string): string | undefined =>
+      typeof meta[key] === "string" && (meta[key] as string).trim() ? (meta[key] as string) : undefined;
+    const recordedAt = pick(RECORDED_AT_META_KEY);
+    const validFrom = pick(VALID_FROM_META_KEY);
+    const validTo = pick(VALID_TO_META_KEY);
+    const supersededAt = pick(SUPERSEDED_AT_META_KEY);
+    return {
+      ...(recordedAt ? { recorded_at: recordedAt } : {}),
+      ...(validFrom ? { valid_from: validFrom } : {}),
+      ...(validTo ? { valid_to: validTo } : {}),
+      ...(supersededAt ? { superseded_at: supersededAt } : {}),
     };
   }
 
@@ -2393,6 +2462,10 @@ export class MemoryManager {
 
   private _toGetResult(view: MemoryRecordView, lines?: [number, number]): MemoryGetResult {
     const decoded = this._decodeEvidenceFields(view.metadata);
+    // v8.0.0-beta.2 (S3): lazy backfill on read — legacy records expose
+    // recorded_at = created_at and valid_from = eventTime ?? created_at
+    // without rewriting the stored files.
+    const bitemporal = this._biTemporalOf(view.metadata, view.created_at);
     const allLines = view.text.split(/\r?\n/);
     const totalLines = allLines.length;
     let text = view.text;
@@ -2423,6 +2496,10 @@ export class MemoryManager {
       tags: view.tags,
       ...(decoded.evidence ? { evidence: decoded.evidence } : {}),
       ...(decoded.eventTime ? { eventTime: decoded.eventTime } : {}),
+      ...(bitemporal.recorded_at ? { recorded_at: bitemporal.recorded_at } : {}),
+      ...(bitemporal.valid_from ? { valid_from: bitemporal.valid_from } : {}),
+      ...(bitemporal.valid_to ? { valid_to: bitemporal.valid_to } : {}),
+      ...(bitemporal.superseded_at ? { superseded_at: bitemporal.superseded_at } : {}),
       ...(lineRange ? { lineRange } : {}),
       totalLines,
     };
@@ -2681,6 +2758,7 @@ export class MemoryManager {
       versionChain: this._versionChain!,
       errorPatternVersionChain: this._errorPatternChain!,
       workspace: this.workspace,
+      retainHistory: this._retainHistory,
     };
   }
 
@@ -2799,6 +2877,256 @@ export class MemoryManager {
       lastWriteAt: this._strategyLastWrite.get(entry.name) ?? null,
       path: entry.memoryTypes.includes("*") ? ("fallback" as const) : ("registry" as const),
     }));
+  }
+
+  // ── v8.0.0-beta.2 (bi-temporal): two-axis queries ────────────────────
+
+  /**
+   * Effective-time history as known at `knownAt` (default: now).
+   *
+   * A version matches when its valid window contains `validAt` AND it had
+   * been recorded by `knownAt` (`recorded_at <= knownAt`). Superseded versions
+   * deliberately remain queryable — a correction must not erase the old value
+   * (design §2.4); the knownAt bound only excludes versions not yet recorded.
+   *
+   * Returns **null** when nothing matches (Vision V-2: callers can tell
+   * "no data" from "data matched but expired"), never a fabricated empty hit.
+   */
+  queryAsOf(
+    validAt: string,
+    knownAt?: string,
+    opts?: BiTemporalQueryOptions,
+  ): BiTemporalVersion[] | null {
+    const at = typeof validAt === "string" ? validAt.trim() : "";
+    if (!at) return null;
+    const known =
+      typeof knownAt === "string" && knownAt.trim() ? knownAt.trim() : new Date().toISOString();
+    const limit = opts?.limit ?? 50;
+    const types = opts?.types && opts.types.length > 0 ? new Set(opts.types) : null;
+
+    const versions: BiTemporalVersion[] = [];
+    for (const view of this._recordViews()) {
+      if (types && !types.has(view.layer)) continue;
+      versions.push(this._liveVersion(view));
+      if (opts?.includeArchived !== false) {
+        versions.push(...this._archivedVersionsFor(view));
+      }
+    }
+
+    const matched = versions.filter(
+      (v) => isValidAt(v, at) && (!v.recorded_at || v.recorded_at <= known),
+    );
+    if (matched.length === 0) return null;
+    matched.sort(
+      (a, b) =>
+        (a.recorded_at ?? "").localeCompare(b.recorded_at ?? "") ||
+        (a.version ?? 0) - (b.version ?? 0),
+    );
+    return matched.slice(0, limit);
+  }
+
+  /** Current effective records: sugar for `queryAsOf(now, now)`. */
+  queryCurrent(opts?: BiTemporalQueryOptions): BiTemporalVersion[] | null {
+    const now = new Date().toISOString();
+    return this.queryAsOf(now, now, opts);
+  }
+
+  /**
+   * Correction history for a record (`pref:<key>` or a live record id):
+   * archived VersionChain entries with their decoded two axes. The newest
+   * chain entry mirrors the live record and is not repeated here.
+   */
+  getCorrections(recordId: string): Array<VersionEntry & TimeAxisRecord> {
+    const id = typeof recordId === "string" ? recordId.trim() : "";
+    if (!id) return [];
+    return this._versionsForId(id)
+      .filter((v) => v.source === "archive")
+      .map((v) => ({
+        version: v.version ?? 0,
+        content: v.text,
+        timestamp: v.recorded_at ?? "",
+        metadata: v.metadata,
+        ...(v.valid_from ? { valid_from: v.valid_from } : {}),
+        ...(v.valid_to ? { valid_to: v.valid_to } : {}),
+        ...(v.recorded_at ? { recorded_at: v.recorded_at } : {}),
+        ...(v.superseded_at ? { superseded_at: v.superseded_at } : {}),
+      }));
+  }
+
+  /** Field-level diff of a record's effective state at two valid-time points. */
+  diffAsOf(recordId: string, t1: string, t2: string): FieldDiff[] | null {
+    const id = typeof recordId === "string" ? recordId.trim() : "";
+    if (!id) return null;
+    const versions = this._versionsForId(id);
+    const pickAt = (at: string): BiTemporalVersion | null => {
+      if (!at) return null;
+      const matches = versions.filter((v) => isValidAt(v, at));
+      if (matches.length === 0) return null;
+      matches.sort((a, b) => (a.recorded_at ?? "").localeCompare(b.recorded_at ?? ""));
+      return matches[matches.length - 1];
+    };
+    const before = pickAt(typeof t1 === "string" ? t1.trim() : "");
+    const after = pickAt(typeof t2 === "string" ? t2.trim() : "");
+    if (before === null && after === null) return null;
+    const snapshot = (v: BiTemporalVersion | null): Record<string, unknown> =>
+      v === null
+        ? {}
+        : {
+            text: v.text,
+            memory_type: v.memory_type,
+            valid_from: v.valid_from ?? null,
+            valid_to: v.valid_to ?? null,
+            recorded_at: v.recorded_at ?? null,
+            superseded_at: v.superseded_at ?? null,
+            version: v.version ?? null,
+          };
+    return diffSnapshots(snapshot(before), snapshot(after));
+  }
+
+  /** Decode the two axes, with the lazy derivation for legacy records. */
+  private _biTemporalOf(metadata: unknown, createdAt?: string): TimeAxisRecord {
+    const decoded = this._decodeBiTemporalFields(metadata);
+    const evidence = this._decodeEvidenceFields(metadata);
+    const fallback = createdAt && createdAt.trim() ? createdAt : undefined;
+    const recordedAt = decoded.recorded_at ?? fallback;
+    const validFrom = decoded.valid_from ?? evidence.eventTime ?? fallback;
+    return {
+      ...(recordedAt ? { recorded_at: recordedAt } : {}),
+      ...(validFrom ? { valid_from: validFrom } : {}),
+      ...(decoded.valid_to ? { valid_to: decoded.valid_to } : {}),
+      ...(decoded.superseded_at ? { superseded_at: decoded.superseded_at } : {}),
+    };
+  }
+
+  /** Resolve the VersionChain key for a preference/card view (or null). */
+  private _chainKeyFor(view: MemoryRecordView): { isPref: boolean; key: string } | null {
+    const tag = view.tags.find((t) => t.startsWith("pref:") || t.startsWith("card:"));
+    if (!tag) return null;
+    const isPref = tag.startsWith("pref:");
+    return { isPref, key: tag.slice(isPref ? "pref:".length : "card:".length) };
+  }
+
+  private _chainFor(view: MemoryRecordView): VersionEntry[] {
+    const keyInfo = this._chainKeyFor(view);
+    if (!keyInfo) return [];
+    const chain = keyInfo.isPref
+      ? this._versionChain?.getHistory(keyInfo.key)
+      : this._errorPatternChain?.getHistory(keyInfo.key);
+    return chain ?? [];
+  }
+
+  private _liveVersion(view: MemoryRecordView): BiTemporalVersion {
+    // Preferences: the chain's newest entry mirrors the live value (R2-T1/F2
+    // archives the new value) and carries the latest write's stamps — use it
+    // (legacy updated prefs kept v1's metadata on the live entry). Cards
+    // archive the PREVIOUS value, so the chain says nothing about the live
+    // record; the S4 update path refreshes the live metadata instead.
+    const keyInfo = this._chainKeyFor(view);
+    let axis: TimeAxisRecord;
+    if (keyInfo?.isPref) {
+      const chain = this._chainFor(view);
+      const latest = chain.length > 0 ? chain[chain.length - 1] : undefined;
+      axis = latest
+        ? this._biTemporalOf(latest.metadata, latest.timestamp)
+        : this._biTemporalOf(view.metadata, view.created_at);
+    } else {
+      axis = this._biTemporalOf(view.metadata, view.created_at);
+    }
+    return {
+      id: view.id,
+      text: view.text,
+      memory_type: view.layer,
+      source: "live",
+      ...axis,
+      ...(view.metadata ? { metadata: view.metadata } : {}),
+    };
+  }
+
+  /**
+   * Archived versions for a live preference/card record.
+   * - Preferences archive the NEW value: the chain's last entry mirrors the
+   *   live record, so it is skipped; each remaining version ends where the
+   *   next one starts.
+   * - Cards archive the PREVIOUS value: every entry is history, and
+   *   consecutive duplicates (creation + its first pre-edit snapshot) collapse
+   *   to one state; the last state ends when the live record was written.
+   */
+  private _archivedVersionsFor(view: MemoryRecordView): BiTemporalVersion[] {
+    // retainHistory=false: updates do not archive, so nothing in the chain is
+    // a retained historical version (further, the creation anchor must not be
+    // surfaced as "history" once the live value has moved on).
+    if (this._retainHistory === false) return [];
+    const keyInfo = this._chainKeyFor(view);
+    if (keyInfo === null) return [];
+    const chain = this._chainFor(view);
+    if (chain.length === 0) return [];
+    const liveAxis = this._biTemporalOf(view.metadata, view.created_at);
+
+    const projected = chain.map((entry) => ({
+      entry,
+      axis: this._biTemporalOf(entry.metadata, entry.timestamp),
+    }));
+
+    let states = projected;
+    if (!keyInfo.isPref) {
+      // Card archive-old semantics: collapse consecutive duplicates
+      // (creation + its first pre-edit snapshot describe the same state).
+      const deduped: typeof projected = [];
+      for (const item of projected) {
+        const prev = deduped[deduped.length - 1];
+        if (
+          prev &&
+          prev.entry.content === item.entry.content &&
+          (prev.axis.valid_from ?? prev.entry.timestamp) === (item.axis.valid_from ?? item.entry.timestamp)
+        ) {
+          continue;
+        }
+        deduped.push(item);
+      }
+      states = deduped;
+    }
+
+    const out: BiTemporalVersion[] = [];
+    // Preferences: the LAST chain entry mirrors the live record (skip it) and
+    // the next entry supplies the previous state's end. Cards: every state is
+    // history; the final state ends when the live record was written.
+    const limit = keyInfo.isPref ? Math.max(0, states.length - 1) : states.length;
+    for (let i = 0; i < limit; i++) {
+      const { entry, axis } = states[i];
+      const nextAxis = states[i + 1]?.axis;
+      const effectiveEnd =
+        axis.valid_to ??
+        nextAxis?.valid_from ??
+        nextAxis?.recorded_at ??
+        (keyInfo.isPref ? undefined : liveAxis.valid_from);
+      if (effectiveEnd === undefined) continue;
+      // A zero/negative-width window is not history (e.g. an unedited card
+      // whose creation snapshot equals the live record).
+      if (axis.valid_from && effectiveEnd <= axis.valid_from) continue;
+      out.push({
+        id: view.id,
+        text: entry.content,
+        memory_type: keyInfo.isPref ? "preference" : "error_pattern_card",
+        source: "archive",
+        version: entry.version,
+        ...axis,
+        valid_to: effectiveEnd,
+        superseded_at: axis.superseded_at ?? effectiveEnd,
+        ...(entry.metadata ? { metadata: entry.metadata } : {}),
+      });
+    }
+    return out;
+  }
+
+  /** All versions (live + archived) for one record id / pref:key / card:id. */
+  private _versionsForId(id: string): BiTemporalVersion[] {
+    const views = this._recordViews();
+    const view =
+      id.startsWith("pref:") || id.startsWith("card:")
+        ? views.find((v) => v.tags.includes(id))
+        : views.find((v) => v.id === id);
+    if (!view) return [];
+    return [this._liveVersion(view), ...this._archivedVersionsFor(view)];
   }
 
   /** Get preference history */

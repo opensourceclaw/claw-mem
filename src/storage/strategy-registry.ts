@@ -17,6 +17,10 @@ export interface StrategyContext {
   /** v7.6.0 (ADR-003): per-domain version chain for error pattern cards */
   errorPatternVersionChain?: VersionChain;
   workspace: string;
+  /** v8.0.0-beta.2 (bi-temporal): when false, update paths skip VersionChain
+   *  archive (space over history; as-of history is not recoverable). Defaults
+   *  to true when the manager does not set it. */
+  retainHistory?: boolean;
 }
 
 /** Options for retrieval operations */
