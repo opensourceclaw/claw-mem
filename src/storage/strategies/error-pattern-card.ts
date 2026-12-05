@@ -3,6 +3,7 @@
 import type { StorageStrategy, StrategyContext, StoreResult, RetrieveOptions, StrategyStats } from "../strategy-registry.js";
 import type { MemoryRecord } from "../../types.js";
 import type { ErrorPatternCard, ErrorSignature, CardEffectiveness, CardType, SuccessStrategyPayload } from "../../types.js";
+import { RECORDED_AT_META_KEY, VALID_FROM_META_KEY } from "../bi-temporal.js";
 
 /** Fixed tags on every card entry (findByCardId anchor, category filter) */
 export const ERROR_PATTERN_TAG = "error_pattern_card";
@@ -98,14 +99,30 @@ export class ErrorPatternCardStrategy implements StorageStrategy {
 
     const existing = this.findByCardId(cardId, context);
     const storageMeta = record.metadata as Record<string, string>;
+    // v8.0.0-beta.2 (bi-temporal): card records bypass the generic store()
+    // stamping path, so the strategy stamps both axes itself. An edit takes
+    // effect now (valid_from = now); a creation starts at the card's createdAt.
+    const recordedAt = new Date().toISOString();
+    const validFrom = existing ? recordedAt : (record.recorded_at ?? record.created_at);
+    const stampedMeta: Record<string, string> = {
+      ...storageMeta,
+      [RECORDED_AT_META_KEY]: recordedAt,
+      [VALID_FROM_META_KEY]: validFrom,
+    };
 
     if (existing) {
-      // Edit: archive current version, then full-record update (content/tags/metadata)
-      chain.archive(cardId, existing);
+      // Card hit-chain integrity (locked by error-pattern-effectiveness.test):
+      // the edit archives the PREVIOUS value (archive-old semantics), so a
+      // hit's completion lands on the chain at the next commit. The bi-temporal
+      // layer adapts to this shape in memory_manager (see _archivedVersionsFor).
+      // retainHistory=false skips the archive (space over history).
+      if (context.retainHistory !== false) {
+        chain.archive(cardId, existing);
+      }
       const updated = context.semantic.updateRecord(existing.id!, {
         content: record.text,
         tags: record.tags,
-        metadata: storageMeta,
+        metadata: stampedMeta,
       });
       if (!updated) {
         throw new Error(`[ErrorPatternCardStrategy] semantic update failed for card ${cardId}`);
@@ -122,9 +139,9 @@ export class ErrorPatternCardStrategy implements StorageStrategy {
     context.semantic.store({
       content: record.text,
       tags: record.tags,
-      metadata: storageMeta,
+      metadata: stampedMeta,
     });
-    const version = chain.archive(cardId, record);
+    const version = chain.archive(cardId, { ...record, metadata: stampedMeta });
     return { id: record.id, strategy: this.name, version };
   }
 

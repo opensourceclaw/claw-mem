@@ -36,10 +36,23 @@ export class PreferenceStrategy implements StorageStrategy {
       // entry must equal the semantic current value; archiving `existing`
       // (the previous value) made the two sources diverge on every update.
       // The previous value is already the prior version in the chain.
-      context.versionChain.archive(prefKey, record);
+      // v8.0.0-beta.2 (bi-temporal): retainHistory=false keeps only the live
+      // value — the archive is skipped (space over history; as-of history is
+      // not recoverable).
+      if (context.retainHistory !== false) {
+        context.versionChain.archive(prefKey, record);
+      }
 
-      // Update in semantic storage
-      context.semantic.update(existing.id, record.text);
+      // Update in semantic storage. Refresh the live entry's time axes too:
+      // semantic.update() keeps the first write's metadata, which would leave
+      // stale valid_from/recorded_at when the chain is not written.
+      context.semantic.updateRecord(existing.id!, {
+        content: record.text,
+        metadata: {
+          ...((existing.metadata as Record<string, string> | undefined) ?? {}),
+          ...((record.metadata as Record<string, string> | undefined) ?? {}),
+        },
+      });
 
       const newVersion = context.versionChain.getLatestVersion(prefKey);
 

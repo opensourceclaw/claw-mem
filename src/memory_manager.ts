@@ -32,12 +32,8 @@ const WORKING_MAX_SIZE = 500;
 // comment parser splits on ";" and evidence spans may contain any character.
 const EVIDENCE_META_KEY = "_clawmem_evidence";
 const EVENT_TIME_META_KEY = "_clawmem_event_time";
-// v8.0.0-beta.2 (bi-temporal): reserved metadata keys for the two time axes.
-// Storage metadata is string-typed; values are ISO-8601.
-const RECORDED_AT_META_KEY = "_clawmem_recorded_at";
-const VALID_FROM_META_KEY = "_clawmem_valid_from";
-const VALID_TO_META_KEY = "_clawmem_valid_to";
-const SUPERSEDED_AT_META_KEY = "_clawmem_superseded_at";
+// v8.0.0-beta.2 (bi-temporal): the four reserved time-axis keys are exported
+// from storage/bi-temporal.ts so strategy write paths stamp the same names.
 const EVENT_TIME_RE = /^\d{4}(?:-\d{2}(?:-\d{2}(?:T[\d:.+-]+)?)?)?$/;
 
 // ADR-008 hard caps: bounded read-only navigation.
@@ -179,6 +175,10 @@ import type { VersionEntry } from "./storage/version-chain.js";
 import {
   diffSnapshots,
   isValidAt,
+  RECORDED_AT_META_KEY,
+  VALID_FROM_META_KEY,
+  VALID_TO_META_KEY,
+  SUPERSEDED_AT_META_KEY,
   type BiTemporalVersion,
   type FieldDiff,
   type TimeAxisRecord,
@@ -3016,15 +3016,22 @@ export class MemoryManager {
   }
 
   private _liveVersion(view: MemoryRecordView): BiTemporalVersion {
-    // `semantic.update()` only rewrites content (+ updated_at) and keeps the
-    // FIRST write's metadata, so a preference/card's live entry still carries
-    // v1's stamps. The chain's newest entry mirrors the live value (R2-T1/F2)
-    // and carries the latest write's stamps — use it as the axis source.
-    const chain = this._chainFor(view);
-    const latest = chain.length > 0 ? chain[chain.length - 1] : undefined;
-    const axis = latest
-      ? this._biTemporalOf(latest.metadata, latest.timestamp)
-      : this._biTemporalOf(view.metadata, view.created_at);
+    // Preferences: the chain's newest entry mirrors the live value (R2-T1/F2
+    // archives the new value) and carries the latest write's stamps — use it
+    // (legacy updated prefs kept v1's metadata on the live entry). Cards
+    // archive the PREVIOUS value, so the chain says nothing about the live
+    // record; the S4 update path refreshes the live metadata instead.
+    const keyInfo = this._chainKeyFor(view);
+    let axis: TimeAxisRecord;
+    if (keyInfo?.isPref) {
+      const chain = this._chainFor(view);
+      const latest = chain.length > 0 ? chain[chain.length - 1] : undefined;
+      axis = latest
+        ? this._biTemporalOf(latest.metadata, latest.timestamp)
+        : this._biTemporalOf(view.metadata, view.created_at);
+    } else {
+      axis = this._biTemporalOf(view.metadata, view.created_at);
+    }
     return {
       id: view.id,
       text: view.text,
@@ -3036,24 +3043,66 @@ export class MemoryManager {
   }
 
   /**
-   * Archived versions for a live preference/card record. The chain's LAST
-   * entry mirrors the live record (R2-T1/F2 archives the new value), so it is
-   * skipped to avoid double counting. An earlier version's effective validity
-   * ends where the next version's validity starts (derived, never guessed).
+   * Archived versions for a live preference/card record.
+   * - Preferences archive the NEW value: the chain's last entry mirrors the
+   *   live record, so it is skipped; each remaining version ends where the
+   *   next one starts.
+   * - Cards archive the PREVIOUS value: every entry is history, and
+   *   consecutive duplicates (creation + its first pre-edit snapshot) collapse
+   *   to one state; the last state ends when the live record was written.
    */
   private _archivedVersionsFor(view: MemoryRecordView): BiTemporalVersion[] {
+    // retainHistory=false: updates do not archive, so nothing in the chain is
+    // a retained historical version (further, the creation anchor must not be
+    // surfaced as "history" once the live value has moved on).
+    if (this._retainHistory === false) return [];
     const keyInfo = this._chainKeyFor(view);
     if (keyInfo === null) return [];
     const chain = this._chainFor(view);
-    if (chain.length < 2) return [];
+    if (chain.length === 0) return [];
+    const liveAxis = this._biTemporalOf(view.metadata, view.created_at);
+
+    const projected = chain.map((entry) => ({
+      entry,
+      axis: this._biTemporalOf(entry.metadata, entry.timestamp),
+    }));
+
+    let states = projected;
+    if (!keyInfo.isPref) {
+      // Card archive-old semantics: collapse consecutive duplicates
+      // (creation + its first pre-edit snapshot describe the same state).
+      const deduped: typeof projected = [];
+      for (const item of projected) {
+        const prev = deduped[deduped.length - 1];
+        if (
+          prev &&
+          prev.entry.content === item.entry.content &&
+          (prev.axis.valid_from ?? prev.entry.timestamp) === (item.axis.valid_from ?? item.entry.timestamp)
+        ) {
+          continue;
+        }
+        deduped.push(item);
+      }
+      states = deduped;
+    }
+
     const out: BiTemporalVersion[] = [];
-    for (let i = 0; i < chain.length - 1; i++) {
-      const entry = chain[i];
-      const next = chain[i + 1];
-      const axis = this._biTemporalOf(entry.metadata, entry.timestamp);
-      const nextAxis = this._biTemporalOf(next.metadata, next.timestamp);
+    // Preferences: the LAST chain entry mirrors the live record (skip it) and
+    // the next entry supplies the previous state's end. Cards: every state is
+    // history; the final state ends when the live record was written.
+    const limit = keyInfo.isPref ? Math.max(0, states.length - 1) : states.length;
+    for (let i = 0; i < limit; i++) {
+      const { entry, axis } = states[i];
+      const nextAxis = states[i + 1]?.axis;
       const effectiveEnd =
-        axis.valid_to ?? nextAxis.valid_from ?? nextAxis.recorded_at ?? next.timestamp;
+        axis.valid_to ??
+        nextAxis?.valid_from ??
+        nextAxis?.recorded_at ??
+        (keyInfo.isPref ? undefined : liveAxis.valid_from);
+      if (effectiveEnd === undefined) continue;
+      // A zero/negative-width window is not history (e.g. an unedited card
+      // whose creation snapshot equals the live record).
+      if (axis.valid_from && effectiveEnd <= axis.valid_from) continue;
       out.push({
         id: view.id,
         text: entry.content,
@@ -3069,12 +3118,13 @@ export class MemoryManager {
     return out;
   }
 
-  /** All versions (live + archived) for one record id / preference key. */
+  /** All versions (live + archived) for one record id / pref:key / card:id. */
   private _versionsForId(id: string): BiTemporalVersion[] {
     const views = this._recordViews();
-    const view = id.startsWith("pref:")
-      ? views.find((v) => v.tags.includes(id))
-      : views.find((v) => v.id === id);
+    const view =
+      id.startsWith("pref:") || id.startsWith("card:")
+        ? views.find((v) => v.tags.includes(id))
+        : views.find((v) => v.id === id);
     if (!view) return [];
     return [this._liveVersion(view), ...this._archivedVersionsFor(view)];
   }
