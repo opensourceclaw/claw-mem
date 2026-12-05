@@ -234,6 +234,8 @@ export class MemoryManager {
   private _defaultStrategy!: StorageStrategy;
   private _strategyInstances: StorageStrategy[] = [];
   private _strategyLastWrite: Map<string, string> = new Map();
+  /** v8.0.0-beta.2 (bi-temporal): false = update paths skip VersionChain archive. */
+  private _retainHistory = true;
   private _versionChain: VersionChain | null = null;
   // v7.6.0 (ADR-003): per-domain version chain for error pattern cards
   private _errorPatternChain: VersionChain | null = null;
@@ -260,9 +262,11 @@ export class MemoryManager {
     enableGating?: boolean; enableDecay?: boolean; enableGraph?: boolean;
     enableCompression?: boolean; factory?: ComponentFactory;
     enableProgressiveLoading?: boolean;  // v6.40.0: Progressive loading option
+    retainHistory?: boolean;             // v8.0.0-beta.2: default true
   }>) {
     this._factory = opts?.factory ?? getDefaultFactory();
     this.config = opts?.config ?? new MemoryConfig(opts);
+    this._retainHistory = opts?.retainHistory ?? true;
     // storagePath is the pre-existing README alias for workspace
     const requestedWorkspace = this.config.workspace || opts?.storagePath;
 
@@ -2458,7 +2462,10 @@ export class MemoryManager {
 
   private _toGetResult(view: MemoryRecordView, lines?: [number, number]): MemoryGetResult {
     const decoded = this._decodeEvidenceFields(view.metadata);
-    const bitemporal = this._decodeBiTemporalFields(view.metadata);
+    // v8.0.0-beta.2 (S3): lazy backfill on read — legacy records expose
+    // recorded_at = created_at and valid_from = eventTime ?? created_at
+    // without rewriting the stored files.
+    const bitemporal = this._biTemporalOf(view.metadata, view.created_at);
     const allLines = view.text.split(/\r?\n/);
     const totalLines = allLines.length;
     let text = view.text;
@@ -2751,6 +2758,7 @@ export class MemoryManager {
       versionChain: this._versionChain!,
       errorPatternVersionChain: this._errorPatternChain!,
       workspace: this.workspace,
+      retainHistory: this._retainHistory,
     };
   }
 
