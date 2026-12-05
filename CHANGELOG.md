@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Bi-temporal memory records (V8 plan 1.2)** — `MemoryRecord` gains four additive fields (`valid_from`, `valid_to`, `recorded_at`, `superseded_at`); first writes stamp both axes (`recorded_at == created_at`, `valid_from = eventTime ?? created_at`). Legacy readers ignore the new fields (zero migration).
 - **Two-axis queries** — `queryAsOf(validAt, knownAt?)` returns the effective-time history known by `knownAt`; superseded versions stay queryable (a correction never erases the old value, design §2.4). `queryCurrent()`, `getCorrections(recordId)`, `diffAsOf(recordId, t1, t2)` (field-level diff). `queryAsOf` returns `null` on no match (Vision V-2), never a fabricated empty hit.
 - **`src/storage/bi-temporal.ts`** — pure predicates (`isValidAt`, `wasKnownAt`, `diffSnapshots`) plus the shared reserved metadata keys.
-- **1.2b migration** — lazy backfill on read (`recorded_at = created_at`, `valid_from = eventTime ?? created_at`; stored files unchanged) plus `scripts/migrate-bitemporal.ts` (`--dry-run` / `--write` with pre-rewrite backup / `--rollback`). Drill on a real v7 workspace copy: 8 files / 529 records, 511 backfilled, dry-run 17ms, write 61ms, rollback byte-identical.
+- **1.2b migration** — lazy backfill on read (`recorded_at = created_at`, `valid_from = eventTime ?? created_at`; stored files unchanged) plus `scripts/migrate-bitemporal.ts` (`--dry-run` / `--write` with pre-rewrite backup / `--rollback`). Drill on a real v7 workspace copy: 8 files / 655 records, 511 backfilled, 144 already stamped; dry-run 34 ms, write 129 ms; rollback restored all 8 files byte-identically.
 
 ### Changed
 
