@@ -11,13 +11,19 @@
 // `_archive/` (clearHistory quarantine) and writeAtomic `*.tmp.<ts>` residue
 // are not live chain files and are skipped.
 //
-// Superseded semantics align with the writer shape (v8.0.0-beta.2): preference
-// seals the previous entry on every update, error-pattern-card seals only the
-// edit-archived entry (the creation-time archive of entry 1 is never sealed).
-// An entry therefore counts as superseded iff a seal key
-// (`_clawmem_valid_to` / `_clawmem_superseded_at`) is present — same probe
-// semantics as Karen's beta.2 recheck. Entries without seal keys (including
-// chain tails) count as nonSuperseded and are legal.
+// Superseded semantics align with the writer shape (v8.0.0-beta.2), judged by
+// two ordered rules:
+//   1. An entry carrying any seal key (`_clawmem_valid_to` /
+//      `_clawmem_superseded_at`) is superseded: all four keys must be present,
+//      and its `valid_to` must equal the successor's `valid_from` (fail-loud).
+//   2. An entry WITHOUT seal keys that still has a successor stamped by the
+//      β2 writer (successor carries `recorded_at` or `valid_from`) must have
+//      been sealed at supersede time — a missing seal is the pre-8d8f9ffc V-2
+//      defect class and is reported as `unsealedSuperseded`. The card chain's
+//      entry 1 (creation-time archive, never sealed by the writer) is the only
+//      lawful never-sealed non-tail entry and is exempt.
+// Everything else (chain tails, legacy zero-key chains) counts as
+// nonSuperseded and is legal.
 //
 // usage:
 //   npx tsx scripts/verify-bitemporal-keys.ts --workspace <dir>
@@ -36,7 +42,11 @@ const FOUR_KEYS = [RECORDED_AT, VALID_FROM, VALID_TO, SUPERSEDED_AT];
 
 const CHAIN_DIR_NAMES = ["preferences", "error-pattern-cards"];
 
+type ChainKind = "preference" | "card";
+type ViolationKind = "missing" | "misalign" | "unsealedSuperseded";
+
 interface Violation {
+  kind?: ViolationKind;
   file: string;
   entry: string;
   missing?: string;
@@ -50,6 +60,7 @@ interface Summary {
   fourKeyOk: boolean;
   alignmentOk: boolean;
   nonSuperseded: number;
+  unsealedSuperseded: number;
   violations: Violation[];
 }
 
@@ -75,20 +86,21 @@ function parseArgs(argv: string[]): { workspace: string } {
   return { workspace };
 }
 
-function listChainFiles(workspace: string): string[] {
-  const files: string[] = [];
+function listChainFiles(workspace: string): { file: string; kind: ChainKind }[] {
+  const files: { file: string; kind: ChainKind }[] = [];
   const memoryDir = path.join(workspace, "memory");
   for (const dirName of CHAIN_DIR_NAMES) {
     const dir = path.join(memoryDir, dirName);
     if (!fs.existsSync(dir)) continue;
+    const kind: ChainKind = dirName === "error-pattern-cards" ? "card" : "preference";
     for (const name of fs.readdirSync(dir)) {
       if (!name.endsWith(".json")) continue;
       const full = path.join(dir, name);
       if (!fs.statSync(full).isFile()) continue;
-      files.push(full);
+      files.push({ file: full, kind });
     }
   }
-  return files.sort();
+  return files.sort((a, b) => (a.file < b.file ? -1 : 1));
 }
 
 function entryMetadata(entry: unknown): Record<string, unknown> {
@@ -103,7 +115,7 @@ function entryLabel(entry: unknown, index: number): string {
   return typeof version === "number" ? String(version) : `#${index + 1}`;
 }
 
-function checkChain(filePath: string, versions: unknown[], summary: Summary): void {
+function checkChain(filePath: string, chainKind: ChainKind, versions: unknown[], summary: Summary): void {
   versions.forEach((entry, i) => {
     summary.entries += 1;
     const meta = entryMetadata(entry);
@@ -111,13 +123,25 @@ function checkChain(filePath: string, versions: unknown[], summary: Summary): vo
 
     const hasSeal = VALID_TO in meta || SUPERSEDED_AT in meta;
     if (!hasSeal) {
-      summary.nonSuperseded += 1;
+      // No seal keys: legal for chain tails, legacy zero-key chains, and the
+      // card chain's creation-time entry 1 — but a β2-stamped successor proves
+      // a supersede happened, so an unsealed entry there is the V-2 defect.
+      const hasSuccessor = i + 1 < versions.length;
+      const successorMeta = hasSuccessor ? entryMetadata(versions[i + 1]) : {};
+      const successorStamped = RECORDED_AT in successorMeta || VALID_FROM in successorMeta;
+      const cardFirstEntry = chainKind === "card" && i === 0;
+      if (hasSuccessor && successorStamped && !cardFirstEntry) {
+        summary.unsealedSuperseded += 1;
+        summary.violations.push({ file: filePath, entry: label, kind: "unsealedSuperseded" });
+      } else {
+        summary.nonSuperseded += 1;
+      }
     } else {
       summary.superseded += 1;
       const missing = FOUR_KEYS.filter((key) => !(key in meta));
       if (missing.length > 0) {
         summary.fourKeyOk = false;
-        summary.violations.push({ file: filePath, entry: label, missing: missing.join(",") });
+        summary.violations.push({ file: filePath, entry: label, kind: "missing", missing: missing.join(",") });
       }
     }
 
@@ -129,6 +153,7 @@ function checkChain(filePath: string, versions: unknown[], summary: Summary): vo
         summary.violations.push({
           file: filePath,
           entry: label,
+          kind: "misalign",
           misalign: `${VALID_TO}=${validTo} != successor.${VALID_FROM}=${String(successorFrom)}`,
         });
       }
@@ -146,13 +171,14 @@ function main(): void {
     fourKeyOk: true,
     alignmentOk: true,
     nonSuperseded: 0,
+    unsealedSuperseded: 0,
     violations: [],
   };
 
   const chainFiles = listChainFiles(workspace);
   summary.files = chainFiles.length;
 
-  for (const filePath of chainFiles) {
+  for (const { file: filePath, kind: chainKind } of chainFiles) {
     let raw: string;
     try {
       raw = fs.readFileSync(filePath, "utf-8");
@@ -172,7 +198,7 @@ function main(): void {
       summary.violations.push({ file: filePath, entry: "-", misalign: "missing or non-array versions[]" });
       continue;
     }
-    checkChain(filePath, versions, summary);
+    checkChain(filePath, chainKind, versions, summary);
   }
 
   console.log(JSON.stringify(summary));
