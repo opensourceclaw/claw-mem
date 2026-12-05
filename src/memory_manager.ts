@@ -32,6 +32,12 @@ const WORKING_MAX_SIZE = 500;
 // comment parser splits on ";" and evidence spans may contain any character.
 const EVIDENCE_META_KEY = "_clawmem_evidence";
 const EVENT_TIME_META_KEY = "_clawmem_event_time";
+// v8.0.0-beta.2 (bi-temporal): reserved metadata keys for the two time axes.
+// Storage metadata is string-typed; values are ISO-8601.
+const RECORDED_AT_META_KEY = "_clawmem_recorded_at";
+const VALID_FROM_META_KEY = "_clawmem_valid_from";
+const VALID_TO_META_KEY = "_clawmem_valid_to";
+const SUPERSEDED_AT_META_KEY = "_clawmem_superseded_at";
 const EVENT_TIME_RE = /^\d{4}(?:-\d{2}(?:-\d{2}(?:T[\d:.+-]+)?)?)?$/;
 
 // ADR-008 hard caps: bounded read-only navigation.
@@ -76,6 +82,14 @@ export interface MemoryGetResult {
   tags: string[];
   evidence?: MemoryEvidence[];
   eventTime?: string;
+  /** v8.0.0-beta.2 (bi-temporal): effective-time window start. */
+  valid_from?: string;
+  /** v8.0.0-beta.2 (bi-temporal): effective-time window end; absent = still valid. */
+  valid_to?: string;
+  /** v8.0.0-beta.2 (bi-temporal): when this version was recorded. */
+  recorded_at?: string;
+  /** v8.0.0-beta.2 (bi-temporal): when this version was superseded; absent = never. */
+  superseded_at?: string;
   lineRange?: [number, number];
   totalLines: number;
 }
@@ -697,6 +711,15 @@ export class MemoryManager {
     const id = `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
     const timestamp = new Date().toISOString();
 
+    // v8.0.0-beta.2 (bi-temporal): stamp both axes at first write. New records
+    // start with coincident transaction time (recorded_at == created_at) and a
+    // valid_from derived from the event time (the same expression the
+    // single-axis since/until filter uses). valid_to / superseded_at stay
+    // absent until a correction path supersedes this version.
+    const validFrom = gate.eventTime ?? timestamp;
+    metadata[RECORDED_AT_META_KEY] = timestamp;
+    metadata[VALID_FROM_META_KEY] = validFrom;
+
     // 6.33.0: Strategy-based dispatch
     if (this._strategyRegistry) {
       // v7.6.0 (ADR-003/006): cards are strongly schema'd — route through the
@@ -721,6 +744,9 @@ export class MemoryManager {
         created_at: timestamp,
         metadata: { ...metadata, session_id: this.sessionId || undefined },
         tags,
+        // v8.0.0-beta.2 (bi-temporal): coincident axis starts on first write.
+        recorded_at: timestamp,
+        valid_from: validFrom,
       };
 
       try {
@@ -1172,6 +1198,29 @@ export class MemoryManager {
     return {
       ...(evidence ? { evidence } : {}),
       ...(eventTime ? { eventTime } : {}),
+    };
+  }
+
+  /** v8.0.0-beta.2 (bi-temporal): read the reserved time-axis keys back out. */
+  private _decodeBiTemporalFields(metadata: unknown): {
+    recorded_at?: string;
+    valid_from?: string;
+    valid_to?: string;
+    superseded_at?: string;
+  } {
+    if (!metadata || typeof metadata !== "object") return {};
+    const meta = metadata as Record<string, unknown>;
+    const pick = (key: string): string | undefined =>
+      typeof meta[key] === "string" && (meta[key] as string).trim() ? (meta[key] as string) : undefined;
+    const recordedAt = pick(RECORDED_AT_META_KEY);
+    const validFrom = pick(VALID_FROM_META_KEY);
+    const validTo = pick(VALID_TO_META_KEY);
+    const supersededAt = pick(SUPERSEDED_AT_META_KEY);
+    return {
+      ...(recordedAt ? { recorded_at: recordedAt } : {}),
+      ...(validFrom ? { valid_from: validFrom } : {}),
+      ...(validTo ? { valid_to: validTo } : {}),
+      ...(supersededAt ? { superseded_at: supersededAt } : {}),
     };
   }
 
@@ -2393,6 +2442,7 @@ export class MemoryManager {
 
   private _toGetResult(view: MemoryRecordView, lines?: [number, number]): MemoryGetResult {
     const decoded = this._decodeEvidenceFields(view.metadata);
+    const bitemporal = this._decodeBiTemporalFields(view.metadata);
     const allLines = view.text.split(/\r?\n/);
     const totalLines = allLines.length;
     let text = view.text;
@@ -2423,6 +2473,10 @@ export class MemoryManager {
       tags: view.tags,
       ...(decoded.evidence ? { evidence: decoded.evidence } : {}),
       ...(decoded.eventTime ? { eventTime: decoded.eventTime } : {}),
+      ...(bitemporal.recorded_at ? { recorded_at: bitemporal.recorded_at } : {}),
+      ...(bitemporal.valid_from ? { valid_from: bitemporal.valid_from } : {}),
+      ...(bitemporal.valid_to ? { valid_to: bitemporal.valid_to } : {}),
+      ...(bitemporal.superseded_at ? { superseded_at: bitemporal.superseded_at } : {}),
       ...(lineRange ? { lineRange } : {}),
       totalLines,
     };

@@ -173,6 +173,18 @@ export interface MemoryRecord {
    * recorded). Original precision preserved; absent = fall back to created_at.
    */
   eventTime?: string;
+  /** v8.0.0-beta.2 (bi-temporal): effective-time window start.
+   *  Default derivation = eventTime ?? created_at. */
+  valid_from?: string;
+  /** v8.0.0-beta.2 (bi-temporal): effective-time window end.
+   *  Absent = still valid. Set when a correction supersedes this version. */
+  valid_to?: string;
+  /** v8.0.0-beta.2 (bi-temporal): when this version was recorded.
+   *  Legacy (v7) data backfills to created_at; new writes == created_at. */
+  recorded_at?: string;
+  /** v8.0.0-beta.2 (bi-temporal): when this version was superseded.
+   *  Absent = never superseded. */
+  superseded_at?: string;
 }
 
 /** Episodic memory dict (read from Markdown file). */
