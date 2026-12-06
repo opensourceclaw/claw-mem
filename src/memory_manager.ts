@@ -40,10 +40,12 @@ const EVENT_TIME_RE = /^\d{4}(?:-\d{2}(?:-\d{2}(?:T[\d:.+-]+)?)?)?$/;
 const SOURCE_MAX_REFS = 10;
 const SOURCE_MAX_CHARS = 2048;
 
-/** Optional write extras for evidence pointers / event time (ADR-007). */
+/** Optional write extras for evidence pointers / event time (ADR-007) / facts (rc.1). */
 export interface MemoryStoreExtras {
   evidence?: import("./types.js").MemoryEvidence[];
   eventTime?: string;
+  /** rc.1 (V8 plan 1.4): structured facts; evidence indexes must resolve against `evidence`. */
+  facts?: MemoryFact[];
 }
 
 /** Optional time semantics for retrieval (ADR-007 §3). */
@@ -78,6 +80,8 @@ export interface MemoryGetResult {
   tags: string[];
   evidence?: MemoryEvidence[];
   eventTime?: string;
+  /** rc.1 (V8 plan 1.4): decoded facts; absent = the record carries none (never `[]`). */
+  facts?: MemoryFact[];
   /** v8.0.0-beta.2 (bi-temporal): effective-time window start. */
   valid_from?: string;
   /** v8.0.0-beta.2 (bi-temporal): effective-time window end; absent = still valid. */
@@ -145,6 +149,36 @@ export interface BiTemporalQueryOptions {
   includeArchived?: boolean;
 }
 
+/** rc.1 (T2): exact-match facts query options (design §3.7). */
+export interface FactsQueryOptions {
+  subject?: string;
+  predicate?: string;
+  object?: string;
+  memory_type?: string;
+  asOfValid?: string;
+  asOfKnown?: string;
+  /** Positive integer, default 200. Applied after filtering. */
+  limit?: number;
+}
+
+/** One matched fact row; valid_from / valid_to are the RESOLVED window (fact-owned or inherited). */
+export interface FactsQueryRow {
+  memoryId: string;
+  index: number;
+  factId: string;
+  subject: string;
+  predicate: string;
+  object: string;
+  valid_from?: string;
+  valid_to?: string;
+  recorded_at?: string;
+  evidence?: number;
+}
+
+export type FactsQueryResult =
+  | { ok: true; facts: FactsQueryRow[]; matched: number; scanned: number }
+  | { ok: false; ruleId: string; reason: string };
+
 function encodeEvidenceMetadata(evidence: MemoryEvidence[]): string {
   return Buffer.from(JSON.stringify(evidence), "utf-8").toString("base64");
 }
@@ -175,6 +209,7 @@ import type { VersionEntry } from "./storage/version-chain.js";
 import {
   diffSnapshots,
   isValidAt,
+  wasKnownAt,
   RECORDED_AT_META_KEY,
   VALID_FROM_META_KEY,
   VALID_TO_META_KEY,
@@ -183,6 +218,16 @@ import {
   type FieldDiff,
   type TimeAxisRecord,
 } from "./storage/bi-temporal.js";
+import {
+  decodeFactsMetadata,
+  deriveFactId,
+  encodeFactsMetadata,
+  FACTS_META_KEY,
+  factIsValidAt,
+  resolveFactWindow,
+  validateFacts,
+  type MemoryFact,
+} from "./storage/facts.js";
 import { EpisodicStrategy, SessionSnapshotStrategy, FactStrategy, PreferenceStrategy, SemanticStrategy, ProceduralStrategy, RecapStrategy, ErrorPatternCardStrategy } from "./storage/strategies/index.js";
 import { decodeErrorPatternCard, ERROR_PATTERN_TAG, encodeCardMetadata } from "./storage/strategies/error-pattern-card.js";
 import { GRACE_PERIOD_DAYS, HIT_WINDOW, RESOLUTION_MIN_CHARS, SIMILARITY_THRESHOLD } from "./storage/error-pattern-card/constants.js";
@@ -719,13 +764,43 @@ export class MemoryManager {
       return false;
     }
 
-    // Persist evidence/time in reserved metadata keys; strip the convenience
-    // top-level metadata keys so they never reach storage in raw form.
+    // rc.1 (V8 plan 1.4): V-fact write gate, mirroring V-ref. The evidence
+    // count is the number of pointers about to be persisted — passing it is
+    // what keeps dangling fact.evidence indices out of storage (T1 review,
+    // receipt-jarvis-rc1-facts-core: without it the bound check is silently
+    // absent). Rejections share the V-ref trace sink (no second sink).
+    const rawFacts = extras.facts ?? metadata.facts;
+    // Facts are optional (design §3.3): an absent key skips the gate entirely.
+    // Only a PRESENT value (including null) is validated — `validateFacts`
+    // itself treats a non-array as malformed, so `undefined` must not be fed in.
+    const factsGate = rawFacts === undefined
+      ? ({ ok: true as const, facts: [] as MemoryFact[] })
+      : validateFacts(rawFacts, gate.evidence?.length ?? 0);
+    if (!factsGate.ok) {
+      this._traceEvidenceGate({
+        action: "reject",
+        ruleId: factsGate.ruleId,
+        reason: factsGate.reason,
+        input: {
+          contentPreview: content.slice(0, 120),
+          factsCount: Array.isArray(rawFacts) ? rawFacts.length : undefined,
+          evidenceCount: gate.evidence?.length ?? 0,
+        },
+        caller: "store",
+      });
+      return false;
+    }
+
+    // Persist evidence/time/facts in reserved metadata keys; strip the
+    // convenience top-level metadata keys so they never reach storage raw.
     const cleanMetadata: Record<string, unknown> = { ...metadata };
     delete cleanMetadata.evidence;
     delete cleanMetadata.eventTime;
+    delete cleanMetadata.facts;
     if (gate.evidence) cleanMetadata[EVIDENCE_META_KEY] = encodeEvidenceMetadata(gate.evidence);
     if (gate.eventTime) cleanMetadata[EVENT_TIME_META_KEY] = gate.eventTime;
+    // Empty facts never leave a key behind (F10: absent, not `[]`).
+    if (factsGate.facts.length > 0) cleanMetadata[FACTS_META_KEY] = encodeFactsMetadata(factsGate.facts);
     metadata = cleanMetadata;
 
     const id = `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -1219,6 +1294,13 @@ export class MemoryManager {
       ...(evidence ? { evidence } : {}),
       ...(eventTime ? { eventTime } : {}),
     };
+  }
+
+  /** rc.1 (T2): read the reserved facts envelope back out of record metadata. */
+  private _decodeFactsFields(metadata: unknown): { facts?: MemoryFact[] } {
+    if (!metadata || typeof metadata !== "object") return {};
+    const facts = decodeFactsMetadata((metadata as Record<string, unknown>)[FACTS_META_KEY]);
+    return facts ? { facts } : {};
   }
 
   /** v8.0.0-beta.2 (bi-temporal): read the reserved time-axis keys back out. */
@@ -2462,6 +2544,7 @@ export class MemoryManager {
 
   private _toGetResult(view: MemoryRecordView, lines?: [number, number]): MemoryGetResult {
     const decoded = this._decodeEvidenceFields(view.metadata);
+    const decodedFacts = this._decodeFactsFields(view.metadata);
     // v8.0.0-beta.2 (S3): lazy backfill on read — legacy records expose
     // recorded_at = created_at and valid_from = eventTime ?? created_at
     // without rewriting the stored files.
@@ -2496,6 +2579,7 @@ export class MemoryManager {
       tags: view.tags,
       ...(decoded.evidence ? { evidence: decoded.evidence } : {}),
       ...(decoded.eventTime ? { eventTime: decoded.eventTime } : {}),
+      ...(decodedFacts.facts ? { facts: decodedFacts.facts } : {}),
       ...(bitemporal.recorded_at ? { recorded_at: bitemporal.recorded_at } : {}),
       ...(bitemporal.valid_from ? { valid_from: bitemporal.valid_from } : {}),
       ...(bitemporal.valid_to ? { valid_to: bitemporal.valid_to } : {}),
@@ -2929,6 +3013,84 @@ export class MemoryManager {
   queryCurrent(opts?: BiTemporalQueryOptions): BiTemporalVersion[] | null {
     const now = new Date().toISOString();
     return this.queryAsOf(now, now, opts);
+  }
+
+  /**
+   * rc.1 (T2): exact-match facts query over the loaded record sample (design
+   * §3.7). Scan-based: no index, no ranking, no traversal. At least one of
+   * subject / predicate / object is required (guards against a whole-library
+   * dump). as-of filtering reuses the shared predicates — `wasKnownAt` for the
+   * record's transaction axis, `factIsValidAt` (→ `resolveFactWindow` →
+   * `isValidAt`) for the effective window; a fact window predating its
+   * record's valid_from is legal (design §3.5), so no record-level isValidAt
+   * bound is applied on top. Rows are in stable (memoryId, index) order,
+   * filtering happens before the limit cut. `scanned` counts records checked
+   * after the memory_type filter.
+   */
+  queryFacts(opts: FactsQueryOptions = {}): FactsQueryResult {
+    const pick = (v: unknown): string | undefined =>
+      typeof v === "string" && v.trim() ? v.trim() : undefined;
+    const subject = pick(opts.subject);
+    const predicate = pick(opts.predicate);
+    const object = pick(opts.object);
+    if (!subject && !predicate && !object) {
+      return {
+        ok: false,
+        ruleId: "f-query-empty",
+        reason: "at least one of subject / predicate / object is required",
+      };
+    }
+    const memoryType = pick(opts.memory_type);
+    const asOfValid = pick(opts.asOfValid);
+    const asOfKnown = pick(opts.asOfKnown);
+    const limit =
+      typeof opts.limit === "number" && Number.isInteger(opts.limit) && opts.limit > 0
+        ? opts.limit
+        : 200;
+
+    const rows: FactsQueryRow[] = [];
+    let scanned = 0;
+    for (const view of this._recordViews()) {
+      if (memoryType && this._viewMemoryType(view) !== memoryType) continue;
+      scanned += 1;
+      const axis = this._biTemporalOf(view.metadata, view.created_at);
+      if (asOfKnown && !wasKnownAt(axis, asOfKnown)) continue;
+      const facts = this._decodeFactsFields(view.metadata).facts;
+      if (!facts) continue;
+      for (let index = 0; index < facts.length; index++) {
+        const fact = facts[index];
+        if (subject && fact.subject !== subject) continue;
+        if (predicate && fact.predicate !== predicate) continue;
+        if (object && fact.object !== object) continue;
+        if (asOfValid && !factIsValidAt(fact, axis, asOfValid)) continue;
+        const window = resolveFactWindow(fact, axis);
+        rows.push({
+          memoryId: view.id,
+          index,
+          factId: deriveFactId(fact),
+          subject: fact.subject,
+          predicate: fact.predicate,
+          object: fact.object,
+          ...(window.valid_from ? { valid_from: window.valid_from } : {}),
+          ...(window.valid_to ? { valid_to: window.valid_to } : {}),
+          ...(axis.recorded_at ? { recorded_at: axis.recorded_at } : {}),
+          ...(fact.evidence !== undefined ? { evidence: fact.evidence } : {}),
+        });
+      }
+    }
+    rows.sort((a, b) => a.memoryId.localeCompare(b.memoryId) || a.index - b.index);
+    return { ok: true, facts: rows.slice(0, limit), matched: rows.length, scanned };
+  }
+
+  /** Map a storage view to its logical memory type (strategy markers live in tags). */
+  private _viewMemoryType(view: MemoryRecordView): string {
+    const tags = view.tags ?? [];
+    if (tags.includes("fact")) return "fact";
+    if (tags.includes("preference") || tags.some((t) => t.startsWith("pref:"))) return "preference";
+    if (tags.includes("session_snapshot")) return "session_snapshot";
+    if (tags.includes("session_recap")) return "session_recap";
+    if (tags.includes("error_pattern_card")) return "error_pattern_card";
+    return view.layer;
   }
 
   /**
