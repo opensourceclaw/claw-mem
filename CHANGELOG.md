@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.0.0-beta.3] - 2026-12-06
+
+### Added
+
+- **Deterministic conflict resolution core (V8 plan 1.3, T1)** — `src/storage/conflict-resolution.ts`: pure, deterministic, zero-LLM/IO/clock decision functions over the beta.2 bi-temporal axes. Three explicit strategies (`TEMPORAL_PRECEDENCE` default with `recorded_at` tie-break disclosure, `SOURCE_AUTHORITY` with `user > agent > derived > unknown` grades, `CONFIDENCE_RECENCY`), a total order ending at `memoryId` (ties impossible), sealed-candidate precedence (`valid_to`-aware: live values beat superseded ones; all-sealed groups pick the latest `valid_to` with `all-superseded` disclosure), and the legacy degradation disclosure `degraded-to-wallclock` for purely pre-beta.2 groups. `buildAuditEntry` freezes the §4 audit schema (additive-only); `enrichConflictGroup` keeps IO behind an injected lookup; `deriveConflictKey` hashes the sorted member-id set (12-hex prefix, never the detector prose); `epochMsToIso` locks the UTC/millisecond conversion. Golden suite `tests/conflict-resolution-golden.test.ts` (16 cases: G1–G14 plus V-1/V-2 locks).
+- **Observe-mode wiring (T2)** — bridge action `inference_resolve_conflicts` (observe-only; `mode: "enforce"` fails closed with an approval-required error; empty groups are guarded before any decision or audit write) and `src/storage/conflict-audit.ts`: append-only JSONL day files under `memory/conflicts/audit-<YYYYMMDD>.jsonl` (local-timezone naming, one `write` + `fsync` per entry, existing lines never rewritten), `auditId` as the 12-hex sha256 prefix of `conflictKey + decidedAt`, injected at the persistence side so the decision core stays clock-free. Bridge-layer end-to-end tests (`tests/conflict-observe-bridge.test.ts`) cover the audit schema through the real bridge path, prove memory bodies stay byte-identical across a call, and lock the enforce rejection, empty-group guard, and the legacy `keep_newer` non-participation declaration.
+- **Acceptance probe scripts** — `scripts/verify-bitemporal-keys.ts` (read-only four-key persistence + alignment check over live chain files, superseded judged by seal keys with card-chain first-entry exemption, `unsealedSuperseded` violation class, single-line JSON verdict) and `scripts/verify-version-sites.ts` (five-site version consistency: package.json, package-lock root + `packages[""]`, openclaw.plugin.json, `src/version.ts`, `dist/src/version.js` when present). Both run under Node's native type stripping and tsx, exit 0/1/2, zero new dependencies; chain-file discovery derives from the authoritative writer's instantiation points, not a parallel glob.
+
+### Fixed
+
+- **`inference_detect_contradictions` silent failure** — the action could never fetch data through a real manager: the no-ids branch was short-circuited by `search("")` on empty queries, and the ids branch used ids as full-text queries (ids are not content substrings). Pickup now reads the same record pool the search fallback scans, filters ids by equality, and only forwards caller-provided engine options (an explicit `minConfidence: undefined` used to override the 0.5 default and filter every report out). Params and response shape are unchanged; the action detects real contradictions end to end again (locked by `tests/bridge-detect-fetch.test.ts`).
+- **`verify-bitemporal-keys` blind spot** — entries that should have been sealed at supersede time but carry no seal keys (the pre-beta.2 V-2 defect shape) were classified as legal `nonSuperseded`; they are now reported as `unsealedSuperseded` violations, with the card chain's creation-time entry exempt by chain type. `deriveConflictKey` also aligns to the repo's 12-hex digest prefix convention.
+
 ## [8.0.0-beta.2] - 2026-12-05
 
 ### Added
