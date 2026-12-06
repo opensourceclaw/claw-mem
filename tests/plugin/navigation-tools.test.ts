@@ -33,6 +33,7 @@ const ORIGINAL_TOOLS = [
   "memory_entity_list",
   "memory_get_preference",
   "memory_rollback_preference",
+  "memory_facts_query",
 ];
 
 const NAVIGATION_TOOLS = ["memory_list", "memory_links", "memory_read", "memory_source"];
@@ -77,8 +78,8 @@ describe("ADR-008 navigation tool surface", () => {
     resetMemoryManager();
   });
 
-  it("locks the 21-tool surface: original 17 + four navigation tools", () => {
-    expect(tools.size).toBe(21);
+  it("locks the 22-tool surface: original 18 + four navigation tools", () => {
+    expect(tools.size).toBe(22);
     for (const name of ORIGINAL_TOOLS) expect(tools.has(name), name).toBe(true);
     for (const name of NAVIGATION_TOOLS) expect(tools.has(name), name).toBe(true);
   });
@@ -100,9 +101,9 @@ describe("ADR-008 navigation tool surface", () => {
     expect(params("memory_get_constitution").additionalProperties).toBe(false);
   });
 
-  it("tools.navigation=false keeps the original 17-tool surface", () => {
+  it("tools.navigation=false keeps the original 18-tool surface", () => {
     const disabled = registerPlugin(tmpDir, { tools: { navigation: false } });
-    expect(disabled.size).toBe(17);
+    expect(disabled.size).toBe(18);
     for (const name of ORIGINAL_TOOLS) expect(disabled.has(name), name).toBe(true);
     for (const name of NAVIGATION_TOOLS) expect(disabled.has(name), name).toBe(false);
   });
