@@ -58,3 +58,103 @@ export function appendConflictAudit(entries: ConflictAuditEntry[], workspace: st
   }
   return { auditFile, appended };
 }
+
+// ── scan-based read side (rc.1 design §7; no index by Vision Q6 ruling) ────
+
+export interface ReadConflictAuditOptions {
+  /** Exact-match filter on the audit entry's conflictKey. */
+  conflictKey?: string;
+  /** Closed-interval lower bound on `decidedAt` (ISO strings, lexicographic). */
+  from?: string;
+  /** Closed-interval upper bound on `decidedAt` (ISO strings, lexicographic). */
+  to?: string;
+  /** Positive integer, default 200. Applied AFTER filtering. */
+  limit?: number;
+}
+
+export interface ReadConflictAuditResult {
+  entries: ConflictAuditEntry[];
+  filesScanned: number;
+  tornLines: number;
+}
+
+const AUDIT_FILE_PATTERN = /^audit-.+\.jsonl$/;
+
+function entryMatchesFilters(
+  entry: ConflictAuditEntry,
+  opts: ReadConflictAuditOptions,
+): boolean {
+  if (opts.conflictKey !== undefined && entry.conflictKey !== opts.conflictKey) return false;
+  if (opts.from !== undefined || opts.to !== undefined) {
+    // Entries without a string decidedAt never match a time-filtered query.
+    if (typeof entry.decidedAt !== "string") return false;
+    if (opts.from !== undefined && entry.decidedAt < opts.from) return false;
+    if (opts.to !== undefined && entry.decidedAt > opts.to) return false;
+  }
+  return true;
+}
+
+/**
+ * Scan-based, strictly read-only query over `memory/conflicts/audit-*.jsonl`
+ * (rc.1 design §7). Files are read in ascending filename order (= oldest day
+ * first); entries are returned NEWEST → OLDEST (file order reversed, line
+ * order reversed within each file). Filtering happens before the `limit` cut.
+ *
+ * Fault tolerance: lines are split on `\n`; blank fragments are skipped
+ * silently; a fragment that fails to parse as a JSON object counts as a torn
+ * line and is skipped — a torn tail never discards the intact entries in
+ * front of it within the same file. A missing audit directory yields the zero
+ * result without throwing and without creating anything. No write, delete,
+ * rename, or mkdir call exists in this function body.
+ */
+export function readConflictAudit(workspace: string, opts: ReadConflictAuditOptions = {}): ReadConflictAuditResult {
+  const dir = path.join(workspace, "memory", "conflicts");
+  let names: string[];
+  try {
+    names = fs.readdirSync(dir);
+  } catch {
+    return { entries: [], filesScanned: 0, tornLines: 0 };
+  }
+  const files = names.filter((name) => AUDIT_FILE_PATTERN.test(name)).sort();
+
+  const limit =
+    typeof opts.limit === "number" && Number.isInteger(opts.limit) && opts.limit > 0
+      ? opts.limit
+      : 200;
+
+  const entries: ConflictAuditEntry[] = [];
+  let tornLines = 0;
+
+  for (let fi = files.length - 1; fi >= 0; fi--) {
+    let raw: string;
+    try {
+      raw = fs.readFileSync(path.join(dir, files[fi]), "utf-8");
+    } catch {
+      continue;
+    }
+    const fragments = raw.split("\n");
+    for (let li = fragments.length - 1; li >= 0; li--) {
+      const trimmed = fragments[li].trim();
+      if (!trimmed) continue;
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(trimmed);
+      } catch {
+        tornLines += 1;
+        continue;
+      }
+      if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+        tornLines += 1;
+        continue;
+      }
+      const entry = parsed as ConflictAuditEntry;
+      if (entryMatchesFilters(entry, opts)) entries.push(entry);
+    }
+  }
+
+  return {
+    entries: entries.slice(0, limit),
+    filesScanned: files.length,
+    tornLines,
+  };
+}
