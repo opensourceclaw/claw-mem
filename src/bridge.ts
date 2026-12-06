@@ -787,49 +787,45 @@ export async function handleRequest(req: JsonRpcRequest, mm?: MemoryManager): Pr
       case "inference_detect_contradictions": {
         const { InferenceEngine } = await import("./inference/index.js");
 
-        // Get memories to check
-        let memories: Array<{
-          id: string;
-          content: string;
-          metadata?: Record<string, unknown>;
-          timestamp?: number;
-          confidence?: number;
-        }> = [];
+        // Get memories to check — from the record pool via the public tier
+        // getters, the same pool search's own fallback scans
+        // (memory_manager.ts:2021-2027). The pre-fix pickup (search-by-text
+        // for both branches) could never resolve data against a real manager:
+        // search("") short-circuits on empty queries
+        // (memory_manager.ts:1931) and ids are not content substrings, so
+        // this action always returned { contradictions: [], count: 0 }.
+        const wanted = params.memoryIds
+          ? new Set((params.memoryIds as string[]).map((id) => String(id)))
+          : null;
+        let records = [
+          ...(manager.episodic.getAll() as unknown as Array<Record<string, unknown>>),
+          ...(manager.semantic.getAll() as unknown as Array<Record<string, unknown>>),
+          ...(manager.procedural.getAll() as unknown as Array<Record<string, unknown>>),
+        ];
+        if (wanted) records = records.filter((r) => wanted.has(String(r.id ?? r.timestamp)));
+        records = records.slice(0, (params.limit as number) ?? 100);
 
-        if (params.memoryIds) {
-          // Check specific memories
-          const ids = params.memoryIds as string[];
-          for (const id of ids) {
-            const raw = manager.search(id, undefined, 1);
-            if (Array.isArray(raw) && raw.length > 0) {
-              const r = raw[0] as any;
-              memories.push({
-                id: (r.id as string) || id,
-                content: (r.content as string) || (r.text as string) || "",
-                metadata: r.metadata as Record<string, unknown> | undefined,
-                timestamp: r.timestamp ? new Date(r.timestamp as string).getTime() : Date.now(),
-                confidence: 0.8,
-              });
-            }
-          }
-        } else {
-          // Check all memories (limited)
-          const raw = manager.search("", undefined, (params.limit as number) ?? 100);
-          memories = (Array.isArray(raw) ? raw : []).map((r: any) => ({
-            id: (r.id as string) || String(r.timestamp),
-            content: (r.content as string) || (r.text as string) || "",
-            metadata: r.metadata,
-            timestamp: r.timestamp ? new Date(r.timestamp).getTime() : Date.now(),
-            confidence: 0.8,
-          }));
-        }
+        const memories = records.map((r) => ({
+          id: String(r.id ?? r.timestamp),
+          content: String(r.content ?? ""),
+          metadata: r.metadata as Record<string, unknown> | undefined,
+          timestamp: r.timestamp ? new Date(r.timestamp as string).getTime() : Date.now(),
+          confidence: 0.8,
+        }));
 
         const engine = new InferenceEngine();
-        const reports = await engine.detectContradictions(memories, {
-          minConfidence: params.minConfidence as number | undefined,
-          includeSuggestions: Boolean(params.includeSuggestions ?? true),
-          maxResults: params.maxResults as number | undefined,
-        });
+        // Only pass options the caller actually provided: the engine merges
+        // `{ ...DEFAULT_CONTRADICTION_OPTIONS, ...options }`, so an explicit
+        // `minConfidence: undefined` here would override the 0.5 default and
+        // filter every report out (`confidence >= undefined` is always false).
+        const engineOptions: {
+          minConfidence?: number;
+          includeSuggestions: boolean;
+          maxResults?: number;
+        } = { includeSuggestions: Boolean(params.includeSuggestions ?? true) };
+        if (params.minConfidence !== undefined) engineOptions.minConfidence = params.minConfidence as number;
+        if (params.maxResults !== undefined) engineOptions.maxResults = params.maxResults as number;
+        const reports = await engine.detectContradictions(memories, engineOptions);
 
         result = {
           contradictions: reports,
