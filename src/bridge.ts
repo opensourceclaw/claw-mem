@@ -13,6 +13,14 @@ import { parseCardIntentText, buildCardInputFromParams } from "./storage/error-p
 import { MemoryManager, getMemoryManager } from "./memory_manager.js";
 import type { SessionSnapshot } from "./session/snapshot-types.js";
 import { SnapshotStore } from "./session/snapshot-store.js";
+import {
+  enrichConflictGroup,
+  resolveConflict,
+  buildAuditEntry,
+  deriveConflictKey,
+  type ResolutionStrategy,
+} from "./storage/conflict-resolution.js";
+import { appendConflictAudit, deriveAuditId } from "./storage/conflict-audit.js";
 
 // Lazy import for benchmarks to avoid loading during tests
 let _runAll: ((opts: any) => Promise<any[]>) | null = null;
@@ -827,6 +835,98 @@ export async function handleRequest(req: JsonRpcRequest, mm?: MemoryManager): Pr
           contradictions: reports,
           count: reports.length,
         };
+        break;
+      }
+
+      // v8.0.0-beta.3 (V8 plan 1.3, T2): deterministic conflict resolution,
+      // observe mode only. NOTE (Vision V-5): the detector's keep_newer /
+      // keep_higher_confidence / ask_user suggestions are the LEGACY
+      // suggestion surface and do NOT participate in 1.3 decisions — this
+      // action is the only resolution path (beta.3-design.md §2/§4).
+      // Zero mutation of memory bodies: observe appends an audit line, never
+      // seals/deletes/overwrites a memory (enforce is fail-closed below).
+      case "inference_resolve_conflicts": {
+        const mode = params.mode === undefined ? "observe" : (params.mode as string);
+        if (mode !== "observe") {
+          throw new Error(
+            `mode "${String(mode)}" is not available: enforce requires separate Peter approval (beta.3 is observe-only per PLAN ticket risk constraint)`,
+          );
+        }
+        const strategy = (params.strategy as ResolutionStrategy | undefined) ?? "TEMPORAL_PRECEDENCE";
+
+        // Data pickup: record shapes map 1:1 to the detect action, but the
+        // mirrored search-by-text path cannot resolve ids against a real
+        // manager (empty-query short-circuit at memory_manager.ts:1931; ids
+        // are not content substrings), so this reads the same full pool via
+        // the public tier getters — the identical pool search's own fallback
+        // scans (memory_manager.ts:2021-2027).
+        const { ContradictionDetector } = await import("./inference/index.js");
+        const wanted = params.memoryIds
+          ? new Set((params.memoryIds as string[]).map((id) => String(id)))
+          : null;
+        let records = [
+          ...(manager.episodic.getAll() as unknown as Array<Record<string, unknown>>),
+          ...(manager.semantic.getAll() as unknown as Array<Record<string, unknown>>),
+          ...(manager.procedural.getAll() as unknown as Array<Record<string, unknown>>),
+        ];
+        if (wanted) records = records.filter((r) => wanted.has(String(r.id ?? r.timestamp)));
+        records = records.slice(0, (params.limit as number) ?? 100);
+
+        const poolById = new Map<string, Record<string, unknown>>();
+        const memories = records.map((r) => {
+          const id = String(r.id ?? r.timestamp);
+          poolById.set(id, r);
+          return {
+            id,
+            content: String(r.content ?? ""),
+            metadata: r.metadata as Record<string, unknown> | undefined,
+            timestamp: r.timestamp ? new Date(r.timestamp as string).getTime() : Date.now(),
+            confidence: 0.8,
+          };
+        });
+
+        const reports = new ContradictionDetector().detectDirect(memories as any);
+        const groups = reports.filter((r: any) => Array.isArray(r.conflicts) && r.conflicts.length > 0);
+
+        // Empty-group guard (T1 deviation 6 responsibility): no conflicts →
+        // no decision call, no audit file, nothing appended.
+        if (groups.length === 0) {
+          result = { decisions: [], auditEntries: [], auditFile: null };
+          break;
+        }
+
+        const decisions: unknown[] = [];
+        const auditEntries: unknown[] = [];
+        for (const report of groups as any[]) {
+          const candidates = enrichConflictGroup(report.conflicts, (memoryId: string) => {
+            const r = poolById.get(memoryId);
+            if (!r) return null;
+            return {
+              createdAt: typeof r.timestamp === "string" ? r.timestamp : undefined,
+              provenance: (r.provenance as { source: string; author?: string } | undefined) ?? null,
+              metadata: (r.metadata as Record<string, unknown> | undefined) ?? {},
+            };
+          });
+          const decision = resolveConflict(candidates, strategy);
+          const decidedAt = new Date().toISOString();
+          const conflictKey = deriveConflictKey(report.conflicts.map((c: any) => String(c.memoryId)));
+          // subject/attribute are display-only, lifted from the report prose
+          // (V-1: never a machine contract — the conflictKey above is
+          // member-derived). Unparseable prose degrades to a placeholder.
+          const prose = report.description.match(/'(.+?)' has conflicting values for '(.+?)'/);
+          const auditId = deriveAuditId(conflictKey, decidedAt);
+          decisions.push(decision);
+          auditEntries.push(
+            buildAuditEntry(decision, "observe", decidedAt, auditId, {
+              conflictKey,
+              subject: prose ? prose[1] : "(unparsed description)",
+              attribute: prose ? prose[2] : "(unparsed description)",
+            }),
+          );
+        }
+
+        const { auditFile } = appendConflictAudit(auditEntries as any, manager.workspace);
+        result = { decisions, auditEntries, auditFile };
         break;
       }
 
