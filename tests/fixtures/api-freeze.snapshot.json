@@ -1,0 +1,317 @@
+{
+  "capturedFrom": "331e0b57091e046a77d5acfae99400fe0621fd8b",
+  "bridgeActions": [
+    "benchmark_last",
+    "benchmark_run",
+    "build_context",
+    "classify_failure_signal",
+    "cleanup_expired_signals",
+    "delete",
+    "delete_constitution_rule",
+    "detect_cross_domain_correlation",
+    "end_session",
+    "entity_list",
+    "entity_resolve",
+    "entity_search",
+    "entity_stats",
+    "export",
+    "facts_query",
+    "generate_signal_summary",
+    "get",
+    "get_constitution",
+    "get_critical_rules",
+    "get_cross_domain_signals",
+    "get_debt_stats",
+    "get_dispatch_history",
+    "get_dispatch_stats",
+    "get_preference",
+    "get_preference_history",
+    "get_tech_debts",
+    "hybrid_search",
+    "import",
+    "inference_conflict_audit_query",
+    "inference_derive",
+    "inference_detect_contradictions",
+    "inference_resolve_conflicts",
+    "inference_stats",
+    "list_error_pattern_rejections",
+    "list_strategies",
+    "match_error_pattern",
+    "optimizer_assess",
+    "optimizer_history",
+    "optimizer_stats",
+    "optimizer_suggest",
+    "ping",
+    "promote_constitution_rule",
+    "query_error_pattern_cards",
+    "record_error_pattern_hit",
+    "rollback_preference",
+    "scan_and_suggest_rule",
+    "search",
+    "session_close",
+    "session_get_latest",
+    "session_get_unclosed",
+    "session_snapshot",
+    "start_session",
+    "status",
+    "store",
+    "store_cross_domain_signal",
+    "store_dispatch_history",
+    "store_error_pattern_card",
+    "store_tech_debt",
+    "transcript_end",
+    "transcript_get",
+    "transcript_get_path",
+    "transcript_search",
+    "transcript_start",
+    "update_debt_priority",
+    "update_debt_status"
+  ],
+  "tools": [
+    {
+      "name": "memory_delete_constitution_rule",
+      "paramKeys": [
+        "entryId"
+      ]
+    },
+    {
+      "name": "memory_entity_list",
+      "paramKeys": [
+        "limit",
+        "offset"
+      ]
+    },
+    {
+      "name": "memory_entity_search",
+      "paramKeys": [
+        "name"
+      ]
+    },
+    {
+      "name": "memory_error_pattern_card_store",
+      "paramKeys": [
+        "author",
+        "card_id",
+        "resolution",
+        "root_cause_category",
+        "source",
+        "symptom",
+        "text",
+        "trigger",
+        "verification"
+      ]
+    },
+    {
+      "name": "memory_facts_query",
+      "paramKeys": [
+        "asOfKnown",
+        "asOfValid",
+        "limit",
+        "memory_type",
+        "object",
+        "predicate",
+        "subject"
+      ]
+    },
+    {
+      "name": "memory_failure_classify",
+      "paramKeys": [
+        "context",
+        "error_message"
+      ]
+    },
+    {
+      "name": "memory_forget",
+      "paramKeys": [
+        "id"
+      ]
+    },
+    {
+      "name": "memory_get",
+      "paramKeys": [
+        "id",
+        "lines"
+      ]
+    },
+    {
+      "name": "memory_get_constitution",
+      "paramKeys": []
+    },
+    {
+      "name": "memory_get_preference",
+      "paramKeys": [
+        "pref_key"
+      ]
+    },
+    {
+      "name": "memory_links",
+      "paramKeys": [
+        "direction",
+        "id"
+      ]
+    },
+    {
+      "name": "memory_list",
+      "paramKeys": [
+        "layer",
+        "limit",
+        "prefix"
+      ]
+    },
+    {
+      "name": "memory_promote_constitution_rule",
+      "paramKeys": [
+        "content",
+        "tags"
+      ]
+    },
+    {
+      "name": "memory_read",
+      "paramKeys": [
+        "id",
+        "lines"
+      ]
+    },
+    {
+      "name": "memory_rollback_preference",
+      "paramKeys": [
+        "pref_key",
+        "version"
+      ]
+    },
+    {
+      "name": "memory_search",
+      "paramKeys": [
+        "limit",
+        "query"
+      ]
+    },
+    {
+      "name": "memory_session_get_latest",
+      "paramKeys": [
+        "sessionId"
+      ]
+    },
+    {
+      "name": "memory_session_snapshot",
+      "paramKeys": [
+        "snapshot"
+      ]
+    },
+    {
+      "name": "memory_source",
+      "paramKeys": [
+        "refs"
+      ]
+    },
+    {
+      "name": "memory_store",
+      "paramKeys": [
+        "memory_type",
+        "metadata",
+        "text"
+      ]
+    },
+    {
+      "name": "memory_transcript_get",
+      "paramKeys": [
+        "sessionId"
+      ]
+    },
+    {
+      "name": "memory_transcript_search",
+      "paramKeys": [
+        "limit",
+        "query"
+      ]
+    }
+  ],
+  "indexExports": [
+    "AuditTrail",
+    "BM25",
+    "BUILTIN_SYNONYMS",
+    "BaseRetriever",
+    "BaseStorage",
+    "CausalGraph",
+    "ClawMemError",
+    "ComponentFactory",
+    "CompressionDisabledError",
+    "CompressionError",
+    "ConfigManager",
+    "ConfigurationError",
+    "ContextFormatter",
+    "ContextInjector",
+    "DEFAULT_DRIFT_HISTORY_CONFIG",
+    "DEFAULT_GOVERNANCE_CONFIG",
+    "DEFAULT_MEMORY_BRIDGE_CONFIG",
+    "DEFAULT_MEMORY_MONITOR_CONFIG",
+    "DataPortability",
+    "DecisionLineage",
+    "DefaultGovernancePolicy",
+    "DeletionPropagator",
+    "DependencyError",
+    "DriftHistoryStore",
+    "EntityChaining",
+    "EntityRelationshipGraph",
+    "EpisodicStorage",
+    "FriendlyError",
+    "GroundTruthStore",
+    "HybridRouter",
+    "IMPORTANCE_WEIGHTS",
+    "ImportanceScorer",
+    "InMemoryIndex",
+    "IndexNotFoundError",
+    "IndexNotReadyError",
+    "InvalidThresholdError",
+    "KeywordRetriever",
+    "MemoryCapability",
+    "MemoryConfig",
+    "MemoryContextBridge",
+    "MemoryCorruptedError",
+    "MemoryGovernance",
+    "MemoryGovernanceManager",
+    "MemoryLayer",
+    "MemoryManager",
+    "MemoryMonitor",
+    "MemoryNotFoundError",
+    "MemoryRelationshipEnhancer",
+    "POLICY_COMPOSITION_FILE",
+    "ProceduralStorage",
+    "QueryCache",
+    "QueryTooLongError",
+    "QueryType",
+    "RetrievalError",
+    "SIMILARITY_THRESHOLD",
+    "SemanticStorage",
+    "StorageCorruptedError",
+    "StorageError",
+    "StorageFullError",
+    "SummarizeStrategy",
+    "SynonymExpander",
+    "ThreeTierRetriever",
+    "TruncateStrategy",
+    "ValidationError",
+    "WorkspaceNotFoundError",
+    "appendExperimentRecord",
+    "apply",
+    "describeActivePolicies",
+    "detectIntent",
+    "emptyRunSample",
+    "formatMemoryContext",
+    "getConfig",
+    "getDefaultFactory",
+    "getMemoryManager",
+    "getQueryCache",
+    "handleRequest",
+    "injectMemoriesToPrompt",
+    "isRootCauseCategory",
+    "listExperimentRecords",
+    "plugin",
+    "reloadConfig",
+    "resetDefaultFactory",
+    "resetMemoryManager",
+    "resetQueryCache",
+    "tokenize",
+    "triggerSimilarity"
+  ]
+}
