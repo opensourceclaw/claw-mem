@@ -1,5 +1,7 @@
 # claw-mem
 
+[English](./README.md) | [简体中文](./README.zh-CN.md)
+
 <div align="center">
 
 **Intelligent Memory for Agent**
@@ -27,7 +29,7 @@ claw-mem is an **intelligent memory** for Agent. It enables Agent like OpenClaw,
 | **Concept-Mediated Graph** | Semantic connections between memories, transcending keyword search |
 | **Three-Tier Storage** | STM / LTM / Archive layered management |
 | **Error Pattern Cards** | Curated "never-repeat-this-mistake" cards with attribution, effectiveness tracking, and validation gates |
-| **High Performance** | <1ms startup, <10ms retrieval, <1MB memory footprint |
+| **High Performance** | Retrieval p95 < 10ms on hermetic fixtures (300-fact leg; Node v24.22.2); in-process construction ~3–20ms (median 3.4ms) |
 | **Local-First** | No external dependencies, data stored locally |
 
 ### Why claw-mem?
@@ -36,7 +38,7 @@ Traditional AI agents have no persistent memory. Each conversation starts fresh.
 
 - **Continuity**: Agents remember across sessions
 - **Intelligence**: Only stores meaningful content
-- **Speed**: Sub-millisecond retrieval for real-time responses
+- **Speed**: Single-digit-millisecond retrieval on hermetic fixtures (p95 < 10ms; see Performance notes) for real-time responses
 - **Simplicity**: Single package, no infrastructure required
 
 
@@ -58,7 +60,7 @@ We compare claw-mem against the top 3 open-source AI agent memory solutions in t
 | **Confidence Scoring** | Retention score in `metadata.retention` (JSON string); no `score`/`confidence` field on results | Via retrieval score | Via embedding | Via graph reasoning |
 | **Multi-agent Support** | Yes (fork/isolate modes) | Yes (scopes) | Yes (agent runtime) | Yes |
 | **Subagent Lifecycle** | Yes (memory merge on completion) | Limited | Yes | Limited |
-| **Startup Time** | <1ms | Depends on cloud | 2-5s (Docker) | Depends on cloud |
+| **Startup Time** | ~3–20ms in-process (median 3.4ms) | Depends on cloud | 2-5s (Docker) | Depends on cloud |
 | **Retrieval Latency** | <10ms | 10-50ms (cloud) | 50-200ms | 20-100ms |
 | **Memory Footprint** | <1MB | Depends on deployment | ~500MB (Docker) | ~200MB |
 | **External Dependencies** | None | Vector DB, Redis | PostgreSQL, Docker | Neo4j (optional) |
@@ -100,8 +102,8 @@ We compare claw-mem against the top 3 open-source AI agent memory solutions in t
 
 | Metric | claw-mem | Mem0 | Letta | Zep |
 |--------|-----------|------|-------|-----|
-| Startup | <1ms | 1-5s | 2-5s | 1-3s |
-| Retrieval | <10ms | 10-50ms | 50-200ms | 20-100ms |
+| Startup | ~3–20ms in-process (median 3.4ms) | 1-5s | 2-5s | 1-3s |
+| Retrieval | p95 < 10ms (hermetic fixture) | 10-50ms | 50-200ms | 20-100ms |
 | Footprint | <1MB | 50-500MB | ~500MB | ~200MB |
 
 **Analysis**: claw-mem significantly outperforms competitors on startup and retrieval latency due to its local-first architecture.
@@ -363,6 +365,106 @@ manager.getStrategyStats();    // [{ name, memoryTypes, count, lastWriteAt, path
 strategies that share a backing store) and the last write observed by the running
 manager (`null` until a write is seen). `path` is `"fallback"` for the wildcard
 strategy and `"registry"` for the rest.
+
+### Bi-temporal Memory (v8.0.0-beta.2)
+
+Every record carries **four timestamps on two axes**:
+
+| Axis | Timestamps | Meaning |
+|------|-----------|---------|
+| Effective time | `valid_from`, `valid_to` | When the value was true in the world |
+| Transaction time | `recorded_at`, `superseded_at` | When claw-mem recorded / replaced this version |
+
+```typescript
+// Current-effective view (= queryAsOf(now, now))
+manager.queryCurrent();
+
+// Point-in-time: what was true at validAt, as known at knownAt?
+manager.queryAsOf('2026-12-01T10:00:00.000', '2026-12-05T00:00:00.000');
+
+// Correction history is immutable — superseded values stay queryable:
+manager.getCorrections('pref:theme');
+
+// Stable field-level diff between two projections:
+diffSnapshots(snapshotA, snapshotB); // [{ field, before, after }]
+```
+
+Semantics:
+
+- **A correction never erases history** — `queryAsOf(T1)` still answers with
+  the old value; the `knownAt` bound only excludes versions that had not been
+  recorded yet.
+- `queryAsOf` returns `null` when nothing matches ("no data"), never a
+  fabricated empty hit.
+- `includeArchived` (default `true`) controls whether VersionChain history
+  entries participate in as-of answers.
+
+### Conflict Resolution (v8.0.0-beta.3)
+
+When records disagree on the same `(subject, attribute)`, resolution is
+**deterministic and zero-LLM**:
+
+- Strategies: `TEMPORAL_PRECEDENCE` (default), `SOURCE_AUTHORITY`,
+  `CONFIDENCE_RECENCY`.
+- Default mode is **observe**: memory bodies are never mutated. Every decision
+  appends an audit entry with a frozen 12-field schema (`auditId`,
+  `conflictKey`, `subject`, `attribute`, `strategy`, `mode`, `winnerMemoryId`,
+  `loserMemoryIds`, `basis`, `tieBreak`, `decidedAt`, `axes`) to
+  `memory/conflicts/audit-<YYYYMMDD>.jsonl`.
+- `enforce` mode is fail-closed and requires separate product-owner approval.
+
+```typescript
+// Through the JSON-RPC bridge (the only resolution path):
+// { method: "inference_resolve_conflicts", params: { memoryIds: [...] } }
+// → { decisions, auditEntries, auditFile }
+```
+
+### Facts & Evidence (v8.0.0-rc.1)
+
+Records may carry structured fact units and evidence pointers:
+
+```typescript
+memory.store('Peter lives in Shanghai', 'episodic', ['person:peter'], {}, {
+  evidence: [{ span: 'Peter lives in Shanghai', sourceRefs: ['session-2026-12-07'] }],
+  eventTime: '2026-12-07',
+  facts: [{ subject: 'peter', predicate: 'lives_in', object: 'Shanghai', evidence: 0 }],
+});
+
+// Exact-match query over the fact envelope (scan-based, no index):
+manager.queryFacts({ subject: 'peter', predicate: 'lives_in' });
+```
+
+- A fact's `evidence` index must resolve against the record's `evidence[]`
+  (enforced by the write gate — dangling indices never reach storage).
+- Facts follow the bi-temporal windows too (`valid_from` / `valid_to` per fact,
+  with `asOfValid` / `asOfKnown` on `queryFacts`).
+
+Known limits (frozen at rc.1, revisit scheduled for rc.3):
+
+- **No fact producer** — facts are written by callers; there is no automatic
+  extraction.
+- `evidence` is optional per record.
+- **Facts do NOT feed the contradiction detector** — detection reads prose
+  only. Wiring facts into structured contradiction detection is rc.3 scope.
+
+### Performance Notes
+
+Two separately-scoped numbers (do not conflate them):
+
+- **Published promise**: retrieval p95 < 10ms — measured on **hermetic
+  fixtures** (300-fact leg; seeded PRNG; Node v24.22.2).
+- **CI tripwire**: `benchmarks/operational-cost.ts` gates at avg ≤ 10ms /
+  p95 ≤ 20ms — an alert line against regressions, **not** the promise.
+- **In-process construction**: ~3–20ms (median 3.4ms; a round that includes
+  first cold module load can reach 20ms). The plugin hot-activation delta is
+  untested — **not claimed at rc.2**.
+- **Scale curve (honest disclosure)**: retrieval is scan-based; at a
+  ~9,000-record fixture the same harness measures p95 ≈ 156ms. The <10ms
+  promise is scoped to the hermetic 300-fact leg, not to production-scale
+  libraries.
+- **No uncapped "<1ms startup" claim exists in this document.** Regression
+  methodology: same-session interleaved A/B (rc.1 dist vs rc.2 dist) or ≥5
+  runs with medians — cross-session single runs can drift ≈2× on noise alone.
 
 ---
 
