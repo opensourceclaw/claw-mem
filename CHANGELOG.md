@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.0.0-rc.1] - 2026-12-07
+
+### Added
+
+- **Facts schema core (V8 plan 1.4, T1)** — `MemoryFact` / `MemoryRecord.facts?` in `src/types.ts` plus `src/storage/facts.ts`: the eight `f-fact-*` validation rules in a fixed first-failure order (malformed, component-missing, predicate-format, component-too-long, cap, window-malformed, evidence-unresolved, duplicate), the frozen `{"v":1}` base64 envelope (write strict, read wide with read-side key stripping), the NUL-separated 12-hex `deriveFactId`, and `resolveFactWindow` / `factIsValidAt` reusing `isValidAt`. Zero IO, zero clock, zero LLM; golden suite `tests/unit/memory-facts-schema.test.ts` (15 cases).
+- **Manager wiring (T2)** — the store gate validates facts after V-ref with the real evidence count (a dangling `fact.evidence` index cannot land), persisted under `_clawmem_facts`; `memory_get` decorates decoded facts only when present (never `[]`); `queryFacts` does exact matching (case-sensitive), reuses `wasKnownAt` / `factIsValidAt` for as-of filtering, returns stable `(memoryId, index)` order and filters before the limit cut. Manager-layer suite `tests/unit/memory-facts-vref.test.ts` (14 cases, F1-F8 through the real `store()`).
+- **Bridge read surface (T4)** — `facts_query` returns the manager result object verbatim (the empty guard is a business result, not a JSON-RPC error); `inference_conflict_audit_query` scans `memory/conflicts/audit-*.jsonl` with torn-line tolerance and no index. `tests/bridge-rc1-surface.test.ts` (6 cases).
+- **Plugin tool (T5)** — `memory_facts_query` in the resident group (not behind `tools.navigation`); tool surface 21 → 22 and 17 → 18 with navigation disabled, `contracts.tools` synced. `tests/plugin/facts-tool.test.ts`.
+- **API freeze (T6)** — `tests/api/api-freeze.test.ts` + `tests/fixtures/api-freeze.snapshot.json` lock 68 bridge actions, 22 tools with their parameter key sets, and 86 index exports, with a sha256 byte lock and an idempotent generator (`scripts/gen-api-freeze.ts`).
+- **v7 → rc.1 compatibility (T7)** — `tests/compat/v7-to-rc1.test.ts` plus a fully synthetic v7 daily-note fixture: v7 records read without degradation, carry no fabricated facts (`undefined`, not `[]`), keep lazy bi-temporal axes, coexist across generations, and stay isolated from new facts-bearing writes.
+
+### Notes
+
+- **Zero live facts coverage at release.** rc.1 ships the schema, gate, read and query surfaces; no producer exists yet (Peter, 2026-12-06: producers move to rc.2's 1.5 integration).
+- **Evidence back-pointer is optional** (Q2, ratified 2026-12-06): the plan's "every fact must point back" literal is scoped to "capability ready".
+- **Conflict-audit query is scan-based.** No index; beta.3's "Indexing/CLI queries are rc.1 scope" promise is fulfilled for the query half only.
+- Four carried cleanups move to rc.2: `queryFacts` ordering via `localeCompare`, the `extras.facts=null` comment/behavior mismatch, the `gen-api-freeze` `capturedFrom` self-reference, and the `!tests/fixtures/*.md` allowlist negation (fixtures currently land via `git add -f`).
+
 ## [8.0.0-beta.3] - 2026-12-06
 
 ### Added
