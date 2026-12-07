@@ -20,7 +20,7 @@ import {
   deriveConflictKey,
   type ResolutionStrategy,
 } from "./storage/conflict-resolution.js";
-import { appendConflictAudit, deriveAuditId } from "./storage/conflict-audit.js";
+import { appendConflictAudit, readConflictAudit, deriveAuditId } from "./storage/conflict-audit.js";
 
 // Lazy import for benchmarks to avoid loading during tests
 let _runAll: ((opts: any) => Promise<any[]>) | null = null;
@@ -923,6 +923,28 @@ export async function handleRequest(req: JsonRpcRequest, mm?: MemoryManager): Pr
 
         const { auditFile } = appendConflictAudit(auditEntries as any, manager.workspace);
         result = { decisions, auditEntries, auditFile };
+        break;
+      }
+
+      // v8.0.0-rc.1 (T4, design §3.7): exact-match facts query. The result
+      // object is passed through verbatim — `{ok:false, ruleId:"f-query-empty"}`
+      // is a normal business outcome (the empty-guard), NOT a JSON-RPC error,
+      // same family as `inference_detect_contradictions` returning count:0.
+      // No caching, no indexing, no post-processing (ordering lives in the
+      // manager).
+      case "facts_query": {
+        result = manager.queryFacts(params as import("./memory_manager.js").FactsQueryOptions);
+        break;
+      }
+
+      // v8.0.0-rc.1 (T4, design §7): scan-based read over the conflict audit
+      // JSONL day files. A missing directory returns the zero result inside
+      // the reader — no extra handling here.
+      case "inference_conflict_audit_query": {
+        result = readConflictAudit(
+          manager.workspace,
+          params as import("./storage/conflict-audit.js").ReadConflictAuditOptions,
+        );
         break;
       }
 
