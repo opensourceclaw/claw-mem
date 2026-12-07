@@ -1,16 +1,24 @@
 // OperationalCostBenchmark - Performance and cost measurement (v6.32.0)
+//
+// Threshold note (v8.0.0-rc.2, design §3.3): the search-latency tripwires
+// below are a CI ALERT LINE against regressions, NOT the published promise.
+// The README commitment is p95 < 10ms on hermetic fixtures; the binding
+// regression criterion ("≤ +20% vs the rc.1 baseline") lives in
+// benchmarks/rc2-facts-perf.cjs, not here. If CI trips on the 20ms line,
+// suspect fixture size / machine load first — do NOT widen the threshold
+// (rc.2-design.md §2.3).
 
 import * as fs from "fs";
 import * as path from "path";
 import { BenchmarkCore, BenchmarkConfig, BenchmarkDetail } from "./core.js";
 import { BenchmarkData } from "./data-generator.js";
 
-/** Pass/fail thresholds */
+/** Pass/fail thresholds (search pair tightened 50/100 → 10/20 at rc.2) */
 const THRESHOLDS: Record<string, { min?: number; max?: number }> = {
   store_latency_avg: { max: 50 },
   store_latency_p95: { max: 100 },
-  search_latency_avg: { max: 50 },
-  search_latency_p95: { max: 100 },
+  search_latency_avg: { max: 10 },
+  search_latency_p95: { max: 20 },
   storage_size_kb_per_1k: { max: 500 },
   estimated_token_cost_per_search: { max: 500 },
 };
