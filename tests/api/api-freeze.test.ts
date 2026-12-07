@@ -1,7 +1,7 @@
 /**
  * rc.1 API freeze (T6) — Z1 semantic match + Z2 byte lock (design §5, §8).
  *
- * Frozen surface: bridge action names (65), plugin tools + parameter KEY sets
+ * Frozen surface: bridge action names (68), plugin tools + parameter KEY sets
  * (22), and runtime exports of src/index.ts (86). Parameter/return TYPES,
  * optionality and nested shapes are deliberately NOT frozen (Vision V-3 / Q4).
  *
@@ -30,7 +30,7 @@ interface RegisteredTool {
 const SNAPSHOT_PATH = path.resolve(__dirname, "../fixtures/api-freeze.snapshot.json");
 
 /** Byte lock of the committed snapshot (shasum -a 256 after generation). */
-const SNAPSHOT_SHA256 = "ed7165b45161c435f9930267a0a16c898830cd5de0c0b7be47aa1dcd56a19473";
+const SNAPSHOT_SHA256 = "d3ec4339805d0ea864e02aefd14a3a88197cf34d9c046bf5d451946c7a0a6c5b";
 
 interface ApiFreezeSnapshot {
   capturedFrom: string;
@@ -63,7 +63,9 @@ function registerPlugin(tmpDir: string): Map<string, RegisteredTool> {
 function scanBridgeActions(): string[] {
   const source = fs.readFileSync(path.resolve(__dirname, "../../src/bridge.ts"), "utf-8");
   const actions = new Set<string>();
-  for (const match of source.matchAll(/case "([a-z_]+)":/g)) actions.add(match[1]);
+  // `[^"]+` covers dotted actions (system.health / stats / integrityCheck);
+  // a narrower class would leave them outside the freeze (T6 errata).
+  for (const match of source.matchAll(/case "([^"]+)":/g)) actions.add(match[1]);
   return [...actions].sort();
 }
 

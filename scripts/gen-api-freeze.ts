@@ -40,11 +40,16 @@ const { execFileSync } = require("node:child_process");
 const ROOT = path.resolve(__dirname, "..");
 const SNAPSHOT_PATH = path.join(ROOT, "tests", "fixtures", "api-freeze.snapshot.json");
 
-/** Bridge action names: `case "([a-z_]+)":` in the source, unique + sorted. */
+/**
+ * Bridge action names: every `case "<name>":` label in the source, unique +
+ * sorted. The name class is `[^"]+` (not `[a-z_]+`) so dotted actions
+ * (`system.health`, `system.stats`, `system.integrityCheck`) are frozen too —
+ * a narrower class silently left a backdoor in the freeze surface (T6 errata).
+ */
 function bridgeActions(): string[] {
   const source = fs.readFileSync(path.join(ROOT, "src", "bridge.ts"), "utf-8");
   const actions = new Set<string>();
-  for (const match of source.matchAll(/case "([a-z_]+)":/g)) actions.add(match[1]);
+  for (const match of source.matchAll(/case "([^"]+)":/g)) actions.add(match[1]);
   return [...actions].sort();
 }
 
