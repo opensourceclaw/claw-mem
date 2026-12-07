@@ -1,6 +1,6 @@
 {
   "id": "claw-mem",
-  "version": "8.0.0-beta.3",
+  "version": "8.0.0-rc.1",
   "kind": "memory",
   "name": "Claw Memory System",
   "description": "Persistent memory storage and retrieval for AI agents",
