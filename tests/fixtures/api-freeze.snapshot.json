@@ -1,5 +1,5 @@
 {
-  "capturedFrom": "331e0b57091e046a77d5acfae99400fe0621fd8b",
+  "capturedFrom": "ea486874d470e35ef9dba218a5b0705cd107656e",
   "bridgeActions": [
     "benchmark_last",
     "benchmark_run",
@@ -59,6 +59,9 @@
     "store_dispatch_history",
     "store_error_pattern_card",
     "store_tech_debt",
+    "system.health",
+    "system.integrityCheck",
+    "system.stats",
     "transcript_end",
     "transcript_get",
     "transcript_get_path",
