@@ -770,6 +770,33 @@ export default definePluginEntry({
       });
 
     // ========================================================================
+    // Facts Tools (v8.0.0-rc.1)
+    // ========================================================================
+    // Resident group: a query tool belongs with memory_search, not behind the
+    // navigation switch — hiding the read face would contradict Q3/Q6. All
+    // parameters are optional; the empty guard lives in the manager and
+    // returns {ok:false, ruleId:"f-query-empty"} as a normal result.
+
+    api.registerTool({
+      name: "memory_facts_query",
+      description: "Query structured facts (subject–predicate–object) across memories.",
+      parameters: Type.Object({
+        subject: Type.Optional(Type.String()),
+        predicate: Type.Optional(Type.String()),
+        object: Type.Optional(Type.String()),
+        memory_type: Type.Optional(Type.String()),
+        asOfValid: Type.Optional(Type.String()),
+        asOfKnown: Type.Optional(Type.String()),
+        limit: Type.Optional(Type.Number()),
+      }),
+      async execute(_id: string, params: any) {
+        if (!bridge.isReady()) return toToolResult({ error: "Bridge not initialized" });
+        try { return toToolResult(await bridge.call("facts_query", params)); }
+        catch (error) { return toToolResult({ error: (error as Error).message }); }
+      },
+      });
+
+    // ========================================================================
     // Preference Tools (v6.38.0)
     // ========================================================================
 

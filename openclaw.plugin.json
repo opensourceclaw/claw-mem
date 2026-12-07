@@ -64,7 +64,8 @@
       "memory_list",
       "memory_links",
       "memory_read",
-      "memory_source"
+      "memory_source",
+      "memory_facts_query"
     ]
   },
   "reload": {

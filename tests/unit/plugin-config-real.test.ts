@@ -109,7 +109,7 @@ describe("real plugin config — openclaw.plugin.json (fixture-free)", () => {
     // Reconciliation (not a one-way subset): every declared/registered tool is
     // accounted for on exactly one side.
     expect([...declared, ...INTERNAL_TOOL_EXEMPTIONS].sort()).toEqual([...registered.keys()].sort());
-    expect(registered.size).toBe(21);
+    expect(registered.size).toBe(22);
   });
 
   it("the reconciliation is not vacuous (dropping a declaration breaks it)", () => {

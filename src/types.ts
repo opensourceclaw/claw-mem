@@ -157,6 +157,22 @@ export interface MemoryEvidence {
   sourceRefs: string[];
 }
 
+/**
+ * rc.1 (V8 plan 1.4): one subject–predicate–object unit carried by a record.
+ * Persisted as base64(JSON({"v":1,"facts":[...]})) under `_clawmem_facts`;
+ * the optional `evidence` index points into the record's `evidence[]` (Q2:
+ * optional, but a dangling index never reaches storage).
+ */
+export interface MemoryFact {
+  subject: string;
+  predicate: string;
+  object: string;
+  valid_from?: string;
+  valid_to?: string;
+  /** Index into the record's evidence[] (ADR-007). Optional (Q2). */
+  evidence?: number;
+}
+
 /** Memory record as stored in all backends. */
 export interface MemoryRecord {
   id: string;
@@ -168,6 +184,11 @@ export interface MemoryRecord {
   tags: string[];
   /** v7.10.0 (ADR-007): optional span-level evidence pointers. Absent = legacy record. */
   evidence?: MemoryEvidence[];
+  /**
+   * rc.1 (V8 plan 1.4): decoded facts (read-side field, mirrors `evidence?`).
+   * Absent = record carries no facts.
+   */
+  facts?: MemoryFact[];
   /**
    * v7.10.0 (ADR-007): when the event happened (≠ created_at, when it was
    * recorded). Original precision preserved; absent = fall back to created_at.
