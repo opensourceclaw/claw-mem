@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.0.0-rc.2] - 2026-12-07
+
+### Added
+
+- **Four-capability end-to-end integration (V8 plan 1.5, design §2.1)** — `tests/integration/four-capability-e2e.test.ts`: the ①–⑦ chain (write A → supersede B → current/as-of/known-state queries → observe-path contradiction C → frozen audit fields → masked reproducibility → facts→evidence→transcript back-reference) plus the frozen negative assertion "the detector does not consume `facts[]`" (the rc.3 red/green baseline).
+- **8 × 4 strategy-temporal matrix (design §2.2)** — `tests/integration/strategy-temporal-matrix.test.ts`: all 32 cells executable with per-cell semantic reasons, 0 N/A (cap 11). Includes measured ground-truth cells: recap/session-snapshot overwrite paths are unreachable through `store()` (the manager rewrites `metadata.session_id`), so their real behaviour is append; error-pattern-card has no eventTime channel and its axis is wall-clock-bound.
+- **Performance baseline, dual-scale (design §2.3 / V-9)** — `benchmarks/rc2-facts-perf.cjs` gains the ≥9,000-record leg (`--facts 9000`: median avg 83.55ms / p95 155.6ms, honestly reported — the <10ms promise stays scoped to the hermetic 300-fact leg); new `benchmarks/rc2-ab-compare.cjs` runs the SAME-SESSION interleaved rc.1↔rc.2 A/B (V-9 hard requirement): medians over 5 runs, avg +13.1% / p95 +3.2% — PASS within the ±20% binding bandwidth.
+- **Manifest `actions` contract (design §4.2 #3 / V-8)** — `openclaw.plugin.json` now documents the bridge action face: all 68 `handleRequest` switch cases (the design's "65" was a counting-scope note; the rc.1 api-freeze lock already pins 68). `tests/unit/manifest-actions-contract.test.ts` derives the count from `src/bridge.ts` so the manifest cannot silently drift; rc.2 adds zero actions (rc.1 API freeze holds).
+- **README documentation debt cleared (design §4.1/§4.2)** — new sections "Bi-temporal Memory", "Conflict Resolution", "Facts & Evidence", "Performance Notes"; bilingual `README.zh-CN.md` aligned section-by-section with the English original.
+
+### Changed
+
+- **`operational-cost` search tripwires tightened (design §3.3)** — `search_latency_avg` 50 → 10, `search_latency_p95` 100 → 20. These are CI alert lines, NOT the published promise; the binding criterion (≤ +20% vs the rc.1 same-session baseline) lives in `benchmarks/rc2-facts-perf.cjs` methodology. On frequent CI false reds, suspect fixture size / machine load first — do not widen the gate.
+- **Performance claims rescoped (Peter ruling 2026-12-07 21:50, design §3.2)** — the uncapped "<1ms startup" claim is removed everywhere; published scope is now "retrieval p95 < 10ms (hermetic fixtures; Node v24.22.2)" plus "in-process construction ~3–20ms (median 3.4ms); plugin hot-activation delta untested, not claimed at rc.2".
+
+### Notes
+
+- **Erratum — strategy count.** `docs/plan/v8-plan/v8-plan.md` lines 17 / 68 / 103 say "9 strategy types"; the actual implementation is **8** (episodic / semantic / procedural / fact / preference / recap / error-pattern-card / session-snapshot). The count was ruled 8 by measurement in the v8.0.0-beta.1 design (`beta.1-design.md:77`, `:157-159` D4); the plan's "9" is a typo. rc.2 adds no ninth type; README and API docs use 8 throughout. (Peter-approved erratum, 2026-12-07 21:55; the plan text itself is not retro-editable.)
+- **Design-scope counting note (bridge actions).** rc.2-design §4.2/V-8 says "bridge action set (now 65)"; the authoritative count at the same baseline commit (`1ef6c1e6`, unchanged by rc.2) is **68** — the number already locked by rc.1's `tests/api/api-freeze.test.ts`. The manifest contract is derived from the code count, not the design prose.
+- **Measured overwrite-path finding (recorded, not fixed)** — through `manager.store()`, `metadata.session_id` is rewritten from `this.sessionId` (undefined → the literal string `"undefined"` after round-trip), so `RecapStrategy` / `SessionSnapshotStrategy` same-session overwrite lookups never match and both degrade to append. Source is frozen at rc.1; the matrix tests document the behaviour as-is for a later fix ticket.
+- **Reserved key `_clawmem_recorded_at` cannot be set by callers.** `store()` assigns `metadata = cleanMetadata` first (`src/memory_manager.ts:804`) and then unconditionally stamps `metadata[RECORDED_AT_META_KEY] = timestamp` with the storage-time clock (`src/memory_manager.ts:815`; key exported at `src/storage/bi-temporal.ts:7`), so a caller-supplied `_clawmem_recorded_at` is discarded and replaced — the field cannot be backfilled to fabricate an earlier recording time. It is written alongside `valid_from` (`= gate.eventTime ?? timestamp`, `src/memory_manager.ts:816`), while `valid_to` / `superseded_at` stay absent until a correction path supersedes the version; reads accept the key only as a non-empty string (`src/memory_manager.ts:1317`).
+
 ## [8.0.0-rc.1] - 2026-12-07
 
 ### Added
