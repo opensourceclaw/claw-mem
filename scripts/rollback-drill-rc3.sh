@@ -153,7 +153,7 @@ const ok2 = m.store(
   ["rollback-drill"],
   { source: "rollback-drill" },
   {
-    eventTime: "2026-12-22T00:00:00.000Z",
+    eventTime: "2026-12-22",
     facts: [{ subject: "rollback-drill", predicate: "survives_downgrade", object: "true" }],
   },
 );
@@ -310,10 +310,10 @@ JSEOF
 # ── STEP 1: install leg (v7.12.1) + dist-tags gate ─────────────────────────
 S1_LOG="${OUT_DIR}/step1-install-v7.log"
 DIST_FILE="${OUT_DIR}/step1-dist-tags.json"
-{
-  echo "+ npm view @opensourceclaw/claw-mem dist-tags --json"
-  npm view @opensourceclaw/claw-mem dist-tags --json 2>&1
-} > "${DIST_FILE}" 2>&1
+# Trace goes to stderr only; DIST_FILE must contain pure JSON (defect-1 fix,
+# Karen receipt §一: leading "+ npm view" polluted JSON.parse).
+echo "+ npm view @opensourceclaw/claw-mem dist-tags --json" >&2
+npm view @opensourceclaw/claw-mem dist-tags --json > "${DIST_FILE}" 2>&1
 DIST_RC=$?
 if [ ${DIST_RC} -ne 0 ]; then
   { echo "probe=npm view dist-tags --json"; echo "exit=${DIST_RC}"; cat "${DIST_FILE}"; } >> "${UN_NET}"
