@@ -11,6 +11,7 @@
 *让 Agent 真正拥有记忆*
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![Version](https://img.shields.io/badge/Version-8.0.0-blue.svg)](https://github.com/opensourceclaw/claw-mem/releases/tag/v8.0.0)
 [![CI](https://github.com/opensourceclaw/claw-mem/actions/workflows/ci.yml/badge.svg)](https://github.com/opensourceclaw/claw-mem/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/opensourceclaw/claw-mem/branch/main/graph/badge.svg)](https://codecov.io/gh/opensourceclaw/claw-mem)
 
@@ -296,6 +297,15 @@ npm test
 # 查看版本
 node -p "require('./package.json').version"
 ```
+
+### 从 v7 迁移到 v8
+
+从 v7 线升级是**增量式**的;现有 v7 数据文件不需要破坏性重写。
+
+- **旧记录上的双时相字段是可选的。** 缺少 `valid_from`、`valid_to`、`recorded_at` 或 `superseded_at` 的 v7 记录仍可读取;这些轴在读取时惰性推导(`recorded_at = created_at`,`valid_from = eventTime ?? created_at`)。除非运行迁移脚本,否则已存储文件不变。
+- **可选主动迁移。** `ts-node --transpile-only scripts/migrate-bitemporal.ts --dry-run --workspace <dir>` 预览数量;`--write` 会先备份每个被改动的文件再补齐字段;`--rollback <backupDir> --workspace <dir>` 逐字节还原迁移前文件。
+- **回滚已演练。** `scripts/rollback-drill-rc3.sh` 跑五步 v7.12.1 ↔ v8 循环(安装 v7.12.1 → 写入含 facts 与双时相键的 v8 记录 → v7 读回/写回 → 反向迁移 → 再前进到 v8)。演练两轮独立完整重放均通过且结构对账一致;证据与按设计保留的已知限制见 `release-notes/v8.0.0.md`。
+- **v8 新能力按需启用。** facts 由调用方写入(`facts[]` + `evidence[]`,无自动生产者),冲突消解默认 `observe` 且不改写记忆正文,v8 API 冻结维持 68 个 bridge action / 22 个插件工具 / 86 个导出。
 
 ---
 

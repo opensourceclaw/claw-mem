@@ -5,6 +5,39 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.0.0] - 2026-12-24
+
+General availability of the V8 line. **No runtime code changes since `v8.0.0-rc.3`** — GA is the version bump (four version-site files) plus the release artifacts (`CHANGELOG.md`, bilingual README badges/migration guide, and `release-notes/v8.0.0.md`). The V8 line delivered across beta.1 → rc.3:
+
+### Added
+
+- **Eight storage strategies as first-class concepts (beta.1)** — `EpisodicStrategy` (wildcard fallback) and `RecapStrategy` (`session_recap`) joined the registry; `getStrategyStats()` reports per-strategy counts, last write and path; retrieval-path isolation tests lock strategy boundaries. No schema changes.
+- **Bi-temporal memory (beta.2)** — four additive fields on `MemoryRecord` (`valid_from`, `valid_to`, `recorded_at`, `superseded_at`), two-axis queries (`queryCurrent`, `queryAsOf`, `getCorrections`, `diffAsOf`), and lazy 1.2b migration plus `scripts/migrate-bitemporal.ts` (`--dry-run` / `--write` with backup / `--rollback`).
+- **Deterministic conflict resolution (beta.3)** — pure, zero-LLM resolution strategies (`TEMPORAL_PRECEDENCE` default, `SOURCE_AUTHORITY`, `CONFIDENCE_RECENCY`), observe-mode bridge action `inference_resolve_conflicts`, append-only audit JSONL under `memory/conflicts/audit-*.jsonl`, and acceptance probe scripts.
+- **Structured facts and evidence (rc.1)** — `MemoryFact` / `facts[]` with evidence back-references, V-ref write-gate validation, `queryFacts` exact matching with bi-temporal windows, `facts_query` bridge action, `memory_facts_query` plugin tool, and v7 → rc.1 compatibility coverage.
+- **API freeze (rc.1)** — `tests/api/api-freeze.test.ts` with a sha256 byte lock pins **68 bridge actions / 22 plugin tools / 86 exports**; unfreezing requires an ADR and Peter's approval.
+- **Integration, contract and performance baseline (rc.2)** — four-capability end-to-end suite, 8 × 4 strategy-temporal matrix, dual-scale performance harness (`benchmarks/rc2-facts-perf.cjs`, `benchmarks/rc2-ab-compare.cjs`), code-derived manifest `actions` contract, and bilingual README coverage.
+- **GA admission rollback drill (rc.3)** — five-step `scripts/rollback-drill-rc3.sh` (install v7.12.1 → write v8 records → v7 read/write-back → reverse migration → re-advance) passed two independent full replays with identical structural checks and an envelope byte-identity assertion.
+- **Release-notes structure gate (PR #44)** — `release-notes/TEMPLATE.md`, `scripts/check-release-structure.mjs`, and backfilled release notes enforce the Highlights → Changes → Tests → Upgrade Notes skeleton alongside the English-only CJK gate.
+
+### Changed
+
+- **Published performance scope** — retrieval `p95 < 10ms` is scoped to the hermetic 300-fact fixture (Node v24.22.2); the ≥9,000-record scale leg is reported honestly and is not a product promise. CI `operational-cost` tripwires tightened to avg ≤ 10ms / p95 ≤ 20ms as alert lines only.
+- **Version declaration sites** — `package.json`, `package-lock.json` (root and `packages[""]`), `openclaw.plugin.json`, and `src/version.ts` → `8.0.0`; `verify-version-sites.ts --expected 8.0.0` reports five sites agree.
+- **README documentation** — bilingual version badge moved to `v8.0.0`, added the v7 → v8 migration section, and aligned the Chinese README with the English sections.
+
+### Fixed
+
+- **`inference_detect_contradictions` silent failure (beta.3)** — the action now reads the real record pool and detects contradictions end to end.
+- **`verify-bitemporal-keys` blind spot (beta.3)** — superseded entries without seal keys are now reported as `unsealedSuperseded`.
+- **Release gate / dependency advisories (rc.3 → GA)** — rollback drill STEP1 JSON capture and STEP2 `eventTime` fixture defects fixed; `vite ^8.4.4`, `semver ^7.8.6`, `domutils >=4.0.3`, and `hono ^4.13.26` overrides close the production audit findings (`npm audit --production` → 0).
+
+### Notes
+
+- **Known limitations are fully disclosed** in `release-notes/v8.0.0.md`: A1–A3 (functional boundaries), B1–B2 (recorded, not fixed strategy behaviour — same-session recap/snapshot overwrite degrades to append; error-pattern-card has no `eventTime` channel), and C1–C4 (process/release facts). The post-GA B1/B2 fix ticket is parked and tracked.
+- **Data migration is additive** — v7 records remain readable; reverse migration and rollback are covered by the rc.3 rollback drill (two independent replays).
+- **`latest` moves only at GA** — rc releases moved the `rc` dist-tag; publishing `v8.0.0` without `--tag` moves `latest` from `7.12.1` to `8.0.0`.
+
 ## [8.0.0-rc.2] - 2026-12-07
 
 ### Added
