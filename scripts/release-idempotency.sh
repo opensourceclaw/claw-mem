@@ -10,6 +10,12 @@
 #   the landed title+body are CJK-gated by check-release-cjk.mjs as well.
 #   claw-mem moved from --generate-notes to this path in v7.11.0.
 #
+#   Notes are hand-written per release, so skeleton drift is possible
+#   (rc.3 added H2 sections vs rc.1/rc.2 and CI stayed green). New notes
+#   files must also pass check-release-structure.mjs (skeleton:
+#   release-notes/TEMPLATE.md), preflight-only — structure lives in the
+#   file, so there is nothing to re-check after create.
+#
 # usage: release-idempotency.sh <tag>
 # gh resolved via PATH (mockable in tests). GH_TOKEN env required by gh itself.
 
@@ -38,6 +44,8 @@ if [ "$BEFORE" -eq 0 ]; then
   # a bad note must fail the job while no release exists yet.
   node "$SCRIPT_DIR/check-release-cjk.mjs" --file "$NOTES" \
     || { echo "FATAL: CJK preflight failed for $NOTES — release not created" >&2; exit 1; }
+  node "$SCRIPT_DIR/check-release-structure.mjs" --file "$NOTES" \
+    || { echo "FATAL: structure preflight failed for $NOTES — release not created" >&2; exit 1; }
   echo "release absent → create with notes file $NOTES"
   # BC-4 family rule: pre-release tags (vX.Y.Z-beta.N / -rc.N) MUST be marked
   # --prerelease; a stable vX.Y.Z Release is created without the flag. The tag
