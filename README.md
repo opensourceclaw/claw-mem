@@ -9,7 +9,7 @@
 *Make Agent Truly Remember*
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Version](https://img.shields.io/badge/Version-7.12.0-blue.svg)](https://github.com/opensourceclaw/claw-mem/releases/tag/v7.12.0)
+[![Version](https://img.shields.io/badge/Version-8.0.0-blue.svg)](https://github.com/opensourceclaw/claw-mem/releases/tag/v8.0.0)
 [![CI](https://github.com/opensourceclaw/claw-mem/actions/workflows/ci.yml/badge.svg)](https://github.com/opensourceclaw/claw-mem/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/opensourceclaw/claw-mem/branch/main/graph/badge.svg)](https://codecov.io/gh/opensourceclaw/claw-mem)
 
@@ -299,6 +299,15 @@ npm test
 # Check version
 node -p "require('./package.json').version"
 ```
+
+### Migrating from v7 to v8
+
+Upgrading from the v7 line is **additive**; existing v7 data files do not need a destructive rewrite.
+
+- **Bi-temporal fields are optional on old records.** v7 records without `valid_from`, `valid_to`, `recorded_at` or `superseded_at` remain readable; the axes are derived lazily on read (`recorded_at = created_at`, `valid_from = eventTime ?? created_at`). Stored files are unchanged unless you run the migration script.
+- **Optional eager migration.** `ts-node --transpile-only scripts/migrate-bitemporal.ts --dry-run --workspace <dir>` previews counts; `--write` backs up every touched file before stamping it; `--rollback <backupDir> --workspace <dir>` restores the pre-migration files byte-for-byte.
+- **Rollback is drilled.** `scripts/rollback-drill-rc3.sh` runs the five-step v7.12.1 ↔ v8 cycle (install v7.12.1 → write v8 records with facts and bi-temporal keys → v7 read/write-back → reverse migration → re-advance to v8). The drill passed two independent full replays with identical structural checks; see `release-notes/v8.0.0.md` for evidence and the known limitations that remain open by design.
+- **New v8 surfaces are opt-in.** Facts are caller-written (`facts[]` + `evidence[]`; no automatic producer), conflict resolution defaults to `observe` and never mutates memory bodies, and the v8 API freeze stays at 68 bridge actions / 22 plugin tools / 86 exports.
 
 ---
 
