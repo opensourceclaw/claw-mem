@@ -57,14 +57,14 @@ for (const line of lines) {
     if (!seenComment) {
       if (/^\s{0,3}<!--/.test(line)) {
         seenComment = true;
-        if (/-->/.test(line)) {
+        if (/--(!?)>/.test(line)) {
           seenComment = false;
           inComment = false;
         } else inComment = true;
         continue;
       }
     } else if (inComment) {
-      if (/-->/.test(line)) {
+      if (/--(!?)>/.test(line)) {
         inComment = false;
         seenComment = false;
       }

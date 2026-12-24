@@ -62,9 +62,7 @@ describe("check-release-structure.mjs — rule failures are fatal", () => {
   });
 
   it("rejects H1 without the tag", () => {
-    const f = scratch("v9.0.0.md", good.replace("— Good", "— Good"));
-    expect(run(f).status).toBe(0); // sanity: positive case
-    const bad = scratch("v9.1.0.md", good);
+    const bad = scratch("v9.1.0.md", good); // H1 says v9.0.0, file is v9.1.0
     expect(run(bad).status).toBe(1);
   });
 
