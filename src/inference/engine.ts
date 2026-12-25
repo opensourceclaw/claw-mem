@@ -25,6 +25,7 @@ import {
 import { KnowledgeDeriver } from "./knowledge-deriver.js";
 import { ContradictionDetector } from "./contradiction-detector.js";
 import { ChainVisualizer } from "./chain-visualizer.js";
+import type { MemoryFact } from "../types.js";
 
 /** Memory identifier type */
 export type MemoryId = string;
@@ -36,6 +37,8 @@ export interface MemoryForInference {
   metadata?: Record<string, unknown>;
   timestamp?: number;
   confidence?: number;
+  /** v8.0.1 A3: decoded record facts (subject-predicate-object) for structured contradiction detection. */
+  facts?: MemoryFact[];
 }
 
 /** InferenceEngine constructor options */
