@@ -299,13 +299,12 @@ describe("four-capability e2e chain (rc.2 design §2.1)", () => {
   });
 });
 
-// Frozen negative assertion (design §2.1, rc.1 §3.6): the detector does not
-// consume facts[] — changing the facts payload (present/absent/object value)
-// must not change the detection result or the audit entry. This is the
-// red/green baseline for the rc.3 facts→structured-contradiction wiring: if
-// rc.3 makes the detector facts-aware, THIS test flips red by design.
-describe("negative: detector ignores facts[] (rc.3 red/green baseline)", () => {
-  it("with vs without facts[]: identical masked detection and audit", async () => {
+// v8.0.1 A3: the former rc.2 negative assertion ("detector ignores facts[]")
+// is superseded — the detector now consumes facts[] alongside prose. The
+// facts fixture adds one structured B↔C report while the prose report and its
+// deduped conflict-audit entry stay identical to the no-facts baseline.
+describe("facts-aware detector (v8.0.1 A3; supersedes the rc.2 negative assertion)", () => {
+  it("with facts[] adds a facts-derived report while prose detection and audit stay intact", async () => {
     const withFacts = buildFixture(true);
     const withoutFacts = buildFixture(false);
     try {
@@ -314,11 +313,26 @@ describe("negative: detector ignores facts[] (rc.3 red/green baseline)", () => {
 
       const reportWith = await detectViaBridge(withFacts.manager);
       const reportWithout = await detectViaBridge(withoutFacts.manager);
-      expect((reportWith.count as number) > 0).toBe(true);
-      expect(reportWithout.count).toBe(reportWith.count);
-      expect(maskUnstable(reportWithout.contradictions)).toBe(
-        maskUnstable(reportWith.contradictions),
+      expect(reportWithout.count).toBe(1); // prose-only baseline
+      expect(reportWith.count).toBe(2); // + structured facts report (B↔C, overlapping windows)
+
+      const proseWithout = (reportWithout.contradictions as Array<Record<string, unknown>>).find(
+        (r) => String(r.description).includes("'Peter'") && String(r.description).includes("lives_in"),
       );
+      const proseWith = (reportWith.contradictions as Array<Record<string, unknown>>).find(
+        (r) => String(r.description).includes("'Peter'") && String(r.description).includes("lives_in"),
+      );
+      expect(proseWith).toBeDefined();
+      expect(maskUnstable(proseWithout)).toBe(maskUnstable(proseWith));
+
+      const factsReport = (reportWith.contradictions as Array<Record<string, unknown>>).find(
+        (r) => String(r.description).includes("'peter'") && String(r.description).includes("lives_in"),
+      );
+      expect(factsReport).toBeDefined();
+      const claims = (factsReport!.conflicts as Array<Record<string, unknown>>)
+        .map((c) => String(c.claim))
+        .sort();
+      expect(claims).toEqual(["lives_in: Chengdu", "lives_in: Shanghai"]);
 
       const auditWith = await resolveViaBridge(withFacts.manager, [cWith.id, withFacts.b.id], 2);
       const auditWithout = await resolveViaBridge(
@@ -326,6 +340,9 @@ describe("negative: detector ignores facts[] (rc.3 red/green baseline)", () => {
         [cWithout.id, withoutFacts.b.id],
         3,
       );
+      // Duplicate prose/fact groups over the same member set collapse to one
+      // member-derived conflictKey entry.
+      expect(auditWith.auditEntries).toHaveLength(1);
       expect(maskUnstable(auditWith.decisions)).toBe(maskUnstable(auditWithout.decisions));
       expect(maskUnstable(auditWith.auditEntries)).toBe(maskUnstable(auditWithout.auditEntries));
     } finally {
@@ -335,10 +352,9 @@ describe("negative: detector ignores facts[] (rc.3 red/green baseline)", () => {
     }
   });
 
-  it("mutating the facts object value alone does not change detection", async () => {
-    // Same prose, but the fact's object deliberately DISAGREES with the text
-    // (Shanghai) — detection must still report exactly the same B↔C prose
-    // contradiction, proving the detector reads prose, not facts.
+  it("a single record carrying facts cannot form a conflict pair", async () => {
+    // One record whose fact object disagrees with its own prose (Shanghai vs
+    // Chengdu) is not a cross-record contradiction; the fact is stored intact.
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "claw-mem-rc2-e2e-neg-"));
     fs.writeFileSync(path.join(tmpDir, "MEMORY.md"), "# MEMORY.md\n\n", "utf-8");
     resetMemoryManager();
