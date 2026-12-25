@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.0.1] - 2026-12-25
+
+### Fixed
+
+- **B1 — explicit `metadata.session_id` is preserved through `manager.store()` / `storeBatch()`** — an explicit string `metadata.session_id` is respected; only an absent/non-string value falls back to `this.sessionId`, and no `session_id: undefined` key is persisted or round-tripped as the literal `"undefined"`. `RecapStrategy` / `SessionSnapshotStrategy` same-session overwrite lookups are reachable again. Reverse fixtures in `tests/unit/strategy-b1-session-id.test.ts` (red on base, green after fix).
+- **B2 — `error-pattern-card` eventTime channel** — `storeErrorPatternCard()` accepts an optional `eventTime` (additive `ErrorPatternCardInput.eventTime`, existing ISO-8601 rule, JSON-intent / flat bridge passthrough) and stamps `valid_from = eventTime ?? wall-clock`; an edit with `eventTime` seals the archived version at that time. Internal write-path fix: no new bridge action, plugin tool, or export surface, **no ADR required**; API freeze snapshot unchanged.
+- **A3 — `inference_detect_contradictions` consumes `facts[]`** — same `(subject, predicate)` with mutually exclusive object values across different records conflicts only when effective-time windows overlap and `superseded_at` is not set; deterministic and zero-LLM, reusing the existing `ContradictionReport` / `ConflictItem` and frozen 12-field conflict-audit schema (duplicate prose/facts groups over the same member-derived `conflictKey` collapse to one audit entry). Live coverage chain: bridge store (V-ref write gate) → `queryFacts` / `facts_query` → detector → frozen audit schema (`tests/integration/a3-facts-detector-live-coverage.test.ts`).
+
+### Notes
+
+- **Not included / still open**: the automatic facts producer remains out of scope (v8.1.0 candidate); A3 closes only the detector-consumption half.
+- **Follow-ups from code review (non-blocking)**: B1 currently treats an explicit `session_id: ""` as explicit (v8.1 discussion: whether empty string should be treated as absent); A3 mixed-precision date-only (`YYYY-MM`) windows compare lexicographically as prefixes (conservative, observation).
+- **Verification**: full suite **117 files / 1235 tests passed**; `tsc --noEmit` exit 0; `npm audit --production` 0 vulnerabilities; `verify-version-sites.ts --expected 8.0.1` five sites agree; API freeze snapshot sha256 unchanged.
+
 ## [8.0.0] - 2026-12-24
 
 General availability of the V8 line. **No runtime code changes since `v8.0.0-rc.3`** — GA is the version bump (four version-site files) plus the release artifacts (`CHANGELOG.md`, bilingual README badges/migration guide, and `release-notes/v8.0.0.md`). The V8 line delivered across beta.1 → rc.3:
