@@ -8,13 +8,24 @@
     - `## Highlights` is the first H2; `## Upgrade Notes` is the last H2
     - the four core H2s appear in order: Highlights → Changes → Tests →
       Upgrade Notes
+    - Changes subsection heading paths MUST be expanded to the actual files
+      changed for that topic (from the release diff). Placeholders such as
+      `...` or `REPLACE-` are fatal at release time.
     - English only (checked separately by check-release-cjk.mjs)
 
-  Soft conventions:
-    - `### <Topic> (path/to/files)` under Changes, one topic per section
-    - extra H2 sections (e.g. "Known limitations", dependency disclosures)
-      are allowed between Highlights and Upgrade Notes — prefer folding them
-      under Changes or Upgrade Notes when they fit
+  Style rules (checked by scripts/check-release-structure.mjs; the visual
+  baseline is release-notes/v8.0.0.md — read it before writing new notes):
+    - bullet lead: `- **<outcome phrase>** — <detail>`; bold-lead ratio >= 70%
+      across bullets under Highlights / Changes / Tests / Upgrade Notes
+      (fewer than 5 bullets is skipped by the gate)
+    - long-line prose: do not hand-wrap paragraphs at ~80 columns; the house
+      style keeps each bullet/paragraph on one line (long lines are expected)
+    - disclosure section name: `### Known limitations (declared, not hidden)`
+      at the end of Changes
+    - Changes heading pattern: `### <Topic> (real/path-a.ts, real/path-b.ts)`,
+      one topic per section
+    - extra H2 sections are allowed between Highlights and Upgrade Notes —
+      prefer folding them under Changes or Upgrade Notes when they fit
     - Tests section cites the measured commit sha
 -->
 
@@ -29,11 +40,11 @@
 
 ## Changes
 
-### Topic one (`src/...`, `tests/...`)
+### Topic one (REPLACE-WITH-REAL-PATHS)
 
 What changed and the evidence for it.
 
-### Topic two (`docs/...`)
+### Topic two (REPLACE-WITH-REAL-PATHS-TOO)
 
 What changed and the evidence for it.
 
