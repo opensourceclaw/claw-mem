@@ -80,6 +80,10 @@ export function parseCardIntentText(text: string): ParseCardResult {
   const author = typeof get("author") === "string" && (get("author") as string).trim()
     ? (get("author") as string).trim()
     : undefined;
+  const rawEventTime = get("eventTime");
+  const eventTime = typeof rawEventTime === "string" && rawEventTime.trim()
+    ? rawEventTime.trim()
+    : undefined;
 
   const missing: string[] = [];
   if (!trigger) missing.push("trigger");
@@ -102,6 +106,7 @@ export function parseCardIntentText(text: string): ParseCardResult {
       resolution,
       ...(verification ? { verification } : {}),
       provenance: { source, ...(author ? { author } : {}) },
+      ...(eventTime ? { eventTime } : {}),
     },
   };
 }
@@ -125,8 +130,8 @@ export function suggestCardId(trigger: string): string | undefined {
 /**
  * Assemble a card input from flat JSON-RPC params (bridge store face):
  * card_id / trigger / symptom / root_cause_category / resolution /
- * verification / source / author. provenance.source defaults to "remember"
- * when absent — rsi must pass source="rsi:analyze" explicitly.
+ * verification / source / author / eventTime (or event_time). provenance.source
+ * defaults to "remember" when absent — rsi must pass source="rsi:analyze".
  */
 export function buildCardInputFromParams(
   params: Record<string, unknown>,
@@ -145,6 +150,10 @@ export function buildCardInputFromParams(
     ? params.source.trim()
     : "remember";
   const author = typeof params.author === "string" && params.author.trim() ? params.author.trim() : undefined;
+  const rawEventTime = params.eventTime ?? params.event_time;
+  const eventTime = typeof rawEventTime === "string" && rawEventTime.trim()
+    ? rawEventTime.trim()
+    : undefined;
 
   const missing: string[] = [];
   if (!trigger) missing.push("trigger");
@@ -161,6 +170,7 @@ export function buildCardInputFromParams(
       resolution,
       ...(verification ? { verification } : {}),
       provenance: { source, ...(author ? { author } : {}) },
+      ...(eventTime ? { eventTime } : {}),
     },
   };
 }

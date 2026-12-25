@@ -134,6 +134,8 @@ export interface ErrorPatternCardInput {
   /** v7.8.0 additive（M1：与 ErrorPatternCard 同步，V1' 覆盖 Input 侧双向校验）。 */
   cardType?: CardType;
   successStrategy?: SuccessStrategyPayload;
+  /** v8.0.1 additive (B2): optional effective-time start (same ISO-8601 format as MemoryRecord.eventTime). */
+  eventTime?: string;
 }
 
 // ============================================================================
