@@ -21,6 +21,7 @@ import {
   type ResolutionStrategy,
 } from "./storage/conflict-resolution.js";
 import { appendConflictAudit, readConflictAudit, deriveAuditId } from "./storage/conflict-audit.js";
+import { decodeFactsMetadata, FACTS_META_KEY } from "./storage/facts.js";
 
 // Lazy import for benchmarks to avoid loading during tests
 let _runAll: ((opts: any) => Promise<any[]>) | null = null;
@@ -44,6 +45,17 @@ async function getBenchmarkFunctions() {
     _getLastBenchmarkResults = benchmark.getLastBenchmarkResults;
   }
   return { runAll: _runAll!, getLastBenchmarkResults: _getLastBenchmarkResults! };
+}
+
+/** v8.0.1 A3: decode the reserved facts envelope for inference pickup. */
+function recordFactsForInference(
+  record: Record<string, unknown>,
+): import("./types.js").MemoryFact[] | undefined {
+  const metadata =
+    record.metadata && typeof record.metadata === "object"
+      ? (record.metadata as Record<string, unknown>)
+      : undefined;
+  return decodeFactsMetadata(metadata?.[FACTS_META_KEY]);
 }
 
 export interface JsonRpcRequest {
@@ -805,13 +817,17 @@ export async function handleRequest(req: JsonRpcRequest, mm?: MemoryManager): Pr
         if (wanted) records = records.filter((r) => wanted.has(String(r.id ?? r.timestamp)));
         records = records.slice(0, (params.limit as number) ?? 100);
 
-        const memories = records.map((r) => ({
-          id: String(r.id ?? r.timestamp),
-          content: String(r.content ?? ""),
-          metadata: r.metadata as Record<string, unknown> | undefined,
-          timestamp: r.timestamp ? new Date(r.timestamp as string).getTime() : Date.now(),
-          confidence: 0.8,
-        }));
+        const memories = records.map((r) => {
+          const facts = recordFactsForInference(r);
+          return {
+            id: String(r.id ?? r.timestamp),
+            content: String(r.content ?? ""),
+            metadata: r.metadata as Record<string, unknown> | undefined,
+            timestamp: r.timestamp ? new Date(r.timestamp as string).getTime() : Date.now(),
+            confidence: 0.8,
+            ...(facts ? { facts } : {}),
+          };
+        });
 
         const engine = new InferenceEngine();
         // Only pass options the caller actually provided: the engine merges
@@ -872,12 +888,14 @@ export async function handleRequest(req: JsonRpcRequest, mm?: MemoryManager): Pr
         const memories = records.map((r) => {
           const id = String(r.id ?? r.timestamp);
           poolById.set(id, r);
+          const facts = recordFactsForInference(r);
           return {
             id,
             content: String(r.content ?? ""),
             metadata: r.metadata as Record<string, unknown> | undefined,
             timestamp: r.timestamp ? new Date(r.timestamp as string).getTime() : Date.now(),
             confidence: 0.8,
+            ...(facts ? { facts } : {}),
           };
         });
 
@@ -893,7 +911,20 @@ export async function handleRequest(req: JsonRpcRequest, mm?: MemoryManager): Pr
 
         const decisions: unknown[] = [];
         const auditEntries: unknown[] = [];
+        // v8.0.1 A3: prose and facts[] can report the same member set for the
+        // same subject/attribute; conflictKey is member-derived, so collapse
+        // duplicate group keys to one decision/audit entry.
+        const seenGroupKeys = new Set<string>();
         for (const report of groups as any[]) {
+          const conflictKey = deriveConflictKey(report.conflicts.map((c: any) => String(c.memoryId)));
+          // subject/attribute are display-only, lifted from the report prose
+          // (V-1: never a machine contract — the conflictKey above is
+          // member-derived). Unparseable prose degrades to a placeholder.
+          const prose = report.description.match(/'(.+?)' has conflicting values for '(.+?)'/);
+          const groupKey = `${conflictKey}:${(prose ? prose[1] : "").toLowerCase()}:${(prose ? prose[2] : "").toLowerCase()}`;
+          if (seenGroupKeys.has(groupKey)) continue;
+          seenGroupKeys.add(groupKey);
+
           const candidates = enrichConflictGroup(report.conflicts, (memoryId: string) => {
             const r = poolById.get(memoryId);
             if (!r) return null;
@@ -905,11 +936,6 @@ export async function handleRequest(req: JsonRpcRequest, mm?: MemoryManager): Pr
           });
           const decision = resolveConflict(candidates, strategy);
           const decidedAt = new Date().toISOString();
-          const conflictKey = deriveConflictKey(report.conflicts.map((c: any) => String(c.memoryId)));
-          // subject/attribute are display-only, lifted from the report prose
-          // (V-1: never a machine contract — the conflictKey above is
-          // member-derived). Unparseable prose degrades to a placeholder.
-          const prose = report.description.match(/'(.+?)' has conflicting values for '(.+?)'/);
           const auditId = deriveAuditId(conflictKey, decidedAt);
           decisions.push(decision);
           auditEntries.push(
