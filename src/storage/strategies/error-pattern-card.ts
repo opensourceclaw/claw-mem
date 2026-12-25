@@ -100,12 +100,18 @@ export class ErrorPatternCardStrategy implements StorageStrategy {
     const existing = this.findByCardId(cardId, context);
     const storageMeta = record.metadata as Record<string, string>;
     // v8.0.0-beta.2 (bi-temporal): card records bypass the generic store()
-    // stamping path, so the strategy stamps both axes itself. An edit takes
-    // effect now (valid_from = now); a creation starts at the card's createdAt.
+    // stamping path, so the strategy stamps both axes itself. v8.0.1 B2:
+    // honor an explicit eventTime (valid_from = eventTime ?? wall-clock);
+    // an edit without eventTime takes effect now, a creation without one
+    // starts at the card's createdAt.
+    const eventTime = typeof record.eventTime === "string" && record.eventTime
+      ? record.eventTime
+      : undefined;
     const recordedAt = new Date().toISOString();
-    const validFrom = existing ? recordedAt : (record.recorded_at ?? record.created_at);
+    const validFrom = eventTime ?? (existing ? recordedAt : (record.recorded_at ?? record.created_at));
     const stampedMeta: Record<string, string> = {
       ...storageMeta,
+      ...(eventTime ? { _clawmem_event_time: eventTime } : {}),
       [RECORDED_AT_META_KEY]: recordedAt,
       [VALID_FROM_META_KEY]: validFrom,
     };
