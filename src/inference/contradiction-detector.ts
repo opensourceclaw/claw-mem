@@ -16,6 +16,9 @@ import {
 } from "./types.js";
 import type { MemoryForInference, MemoryId } from "./engine.js";
 import { SelfReflection, createAction, type ReflectionMetrics } from "claw-gov";
+import { resolveFactWindow } from "../storage/facts.js";
+import type { TimeAxisRecord } from "../storage/bi-temporal.js";
+import type { MemoryFact } from "../types.js";
 
 /** Attribute value extracted from memory */
 interface AttributeValue {
@@ -25,6 +28,19 @@ interface AttributeValue {
   content: string;
   confidence: number;
   timestamp: number;
+}
+
+interface FactValue extends AttributeValue {
+  window: TimeAxisRecord;
+}
+
+/** Half-open [valid_from, valid_to) overlap on the effective-time axis. */
+function factWindowsOverlap(a: TimeAxisRecord, b: TimeAxisRecord): boolean {
+  const aStart = a.valid_from ?? "";
+  const bStart = b.valid_from ?? "";
+  const aEnd = a.valid_to ?? "\uffff";
+  const bEnd = b.valid_to ?? "\uffff";
+  return aStart < bEnd && bStart < aEnd;
 }
 
 /**
@@ -106,7 +122,118 @@ export class ContradictionDetector {
       });
     }
 
+    // v8.0.1 A3: also consume structured facts[] (subject-predicate-object).
+    reports.push(...this.detectFacts(memories));
+
     return reports;
+  }
+
+  /**
+   * v8.0.1 A3: facts-derived contradictions. Same (subject, predicate) with
+   * mutually exclusive object values across different records conflicts only
+   * when their effective-time windows overlap and neither record is
+   * superseded. Deterministic, zero-LLM; emits the existing ContradictionReport
+   * / ConflictItem shape so the frozen conflict-audit path needs no new fields.
+   */
+  private detectFacts(memories: MemoryForInference[]): ContradictionReport[] {
+    const groups = new Map<string, { subject: string; predicate: string; values: FactValue[] }>();
+
+    for (const memory of memories) {
+      if (!Array.isArray(memory.facts) || memory.facts.length === 0) continue;
+      const axis = this.factAxisFor(memory);
+      if (axis.superseded_at) continue; // superseded records are not active conflict candidates
+      for (const rawFact of memory.facts) {
+        const fact = rawFact as Partial<MemoryFact> | null | undefined;
+        if (
+          !fact ||
+          typeof fact.subject !== "string" ||
+          typeof fact.predicate !== "string" ||
+          typeof fact.object !== "string"
+        ) {
+          continue;
+        }
+        const subject = fact.subject.trim();
+        const predicate = fact.predicate.trim();
+        const object = fact.object.trim();
+        if (!subject || !predicate || !object) continue;
+        const window = resolveFactWindow(fact as MemoryFact, axis);
+        const key = `${subject}\u0000${predicate}`;
+        let group = groups.get(key);
+        if (!group) {
+          group = { subject, predicate, values: [] };
+          groups.set(key, group);
+        }
+        group.values.push({
+          raw: object,
+          // Facts are exact-match entities (trim-only normalization); do not
+          // case-fold like the prose regex values.
+          normalized: object,
+          memoryId: memory.id,
+          content: memory.content,
+          confidence: memory.confidence ?? 0.8,
+          timestamp: memory.timestamp ?? Date.now(),
+          window,
+        });
+      }
+    }
+
+    const reports: ContradictionReport[] = [];
+    for (const group of groups.values()) {
+      const values = group.values;
+      const involved = values.filter((value, index) =>
+        values.some(
+          (other, otherIndex) =>
+            otherIndex !== index &&
+            other.memoryId !== value.memoryId &&
+            other.normalized !== value.normalized &&
+            factWindowsOverlap(value.window, other.window),
+        ),
+      );
+      if (involved.length < 2) continue;
+      if (new Set(involved.map((v) => v.normalized)).size <= 1) continue;
+
+      const confidence = this.calculateContradictionConfidence(involved);
+      const severity = this.getSeverity(confidence);
+      const ordered = [...involved].sort(
+        (a, b) => a.memoryId.localeCompare(b.memoryId) || a.normalized.localeCompare(b.normalized),
+      );
+      const conflicts: ConflictItem[] = ordered.map((v) => ({
+        memoryId: v.memoryId,
+        content: v.content,
+        claim: `${group.predicate}: ${v.raw}`,
+        confidence: v.confidence,
+        timestamp: v.timestamp,
+      }));
+      reports.push({
+        id: crypto.randomUUID(),
+        type: ContradictionType.DIRECT,
+        severity,
+        description: `'${group.subject}' has conflicting values for '${group.predicate}'`,
+        conflicts,
+        confidence,
+        timestamp: Date.now(),
+      });
+    }
+    return reports;
+  }
+
+  /** Effective-time window + supersession state for a fact-carrying memory. */
+  private factAxisFor(memory: MemoryForInference): TimeAxisRecord & { superseded_at?: string } {
+    const meta =
+      memory.metadata && typeof memory.metadata === "object"
+        ? (memory.metadata as Record<string, unknown>)
+        : {};
+    const pick = (key: string): string | undefined =>
+      typeof meta[key] === "string" && (meta[key] as string).trim() ? (meta[key] as string) : undefined;
+    const fallback =
+      typeof memory.timestamp === "number" && Number.isFinite(memory.timestamp)
+        ? new Date(memory.timestamp).toISOString()
+        : undefined;
+    return {
+      valid_from: pick("_clawmem_valid_from") ?? pick("_clawmem_event_time") ?? fallback,
+      valid_to: pick("_clawmem_valid_to"),
+      superseded_at: pick("_clawmem_superseded_at"),
+    };
   }
 
   /**
