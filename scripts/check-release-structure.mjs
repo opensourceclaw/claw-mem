@@ -26,6 +26,29 @@ import * as path from "node:path";
 const USAGE = "usage: check-release-structure.mjs --file <notes-file>";
 const CORE = ["Highlights", "Changes", "Tests", "Upgrade Notes"];
 const TEMPLATE = path.join("release-notes", "TEMPLATE.md");
+// Style arm (v8.0.1 C-2): only new release notes are subject to the style
+// checks. Existing notes published before this arm was introduced are
+// grandfathered (no retroactive failures); TEMPLATE.md is author guidance.
+const STYLE_EXEMPT_FILES = new Set([
+  "TEMPLATE.md",
+  "v7.11.0.md",
+  "v7.12.0.md",
+  "v7.12.1.md",
+  "v8.0.0-beta.1.md",
+  "v8.0.0-beta.2.md",
+  "v8.0.0-beta.3.md",
+  "v8.0.0-rc.1.md",
+  "v8.0.0-rc.2.md",
+  "v8.0.0-rc.3.md",
+  "v8.0.1.md",
+]);
+const STYLE_PLACEHOLDER_RE = /\.\.\.|REPLACE-/;
+const STYLE_BOLD_MIN_RATIO = 0.7;
+const STYLE_BOLD_MIN_BULLETS = 5;
+const STYLE_WRAP_MAX_LINE = 85;
+const STYLE_WRAP_MIN_RUN = 6;
+const STYLE_WRAP_NON_PUNCT_RATIO = 0.8;
+const SENTENCE_END_RE = /[.。!?！？;；:：,，]$/;
 
 const [flag, file] = process.argv.slice(2);
 if (flag !== "--file" || !file) {
@@ -119,6 +142,87 @@ if (h2.length === 0) {
     else if (at < cursor) errors.push(`H2 "## ${name}" appears out of order`);
     else cursor = at;
   }
+}
+
+// Style arm (v8.0.1 C-2): placeholder paths in Changes headings, low
+// bold-lead ratio on top-level bullets (>=5 bullets), and a non-blocking
+// hard-wrap heuristic. Legacy notes are grandfathered (see STYLE_EXEMPT_FILES).
+const warnings = [];
+if (!STYLE_EXEMPT_FILES.has(path.basename(file))) {
+  let currentH2 = null;
+  let inStyleFence = false;
+  let fenceMarkStyle = null;
+  let bulletTotal = 0;
+  let bulletBold = 0;
+  let shortRun = [];
+  const flushShortRun = () => {
+    if (shortRun.length >= STYLE_WRAP_MIN_RUN) {
+      const nonPunct = shortRun.filter((l) => !SENTENCE_END_RE.test(l.trimEnd())).length;
+      if (nonPunct / shortRun.length >= STYLE_WRAP_NON_PUNCT_RATIO) {
+        warnings.push(
+          `possible hard-wrapped prose (>=${STYLE_WRAP_MIN_RUN} consecutive lines <=${STYLE_WRAP_MAX_LINE} chars, >=${Math.round(STYLE_WRAP_NON_PUNCT_RATIO * 100)}% without sentence punctuation)`,
+        );
+      }
+    }
+    shortRun = [];
+  };
+
+  for (const line of lines) {
+    const fence = line.match(/^\s{0,3}(`{3,}|~{3,})/);
+    if (fence) {
+      if (!inStyleFence) {
+        inStyleFence = true;
+        fenceMarkStyle = fence[1][0];
+      } else if (line.trimStart().startsWith(fenceMarkStyle)) {
+        inStyleFence = false;
+        fenceMarkStyle = null;
+      }
+      flushShortRun();
+      continue;
+    }
+    if (inStyleFence) continue;
+
+    const h2Match = line.match(/^##\s+(.+?)\s*$/);
+    if (h2Match) {
+      currentH2 = h2Match[1];
+    } else if (currentH2 !== null && headingMatches(currentH2, "Changes")) {
+      const h3Match = line.match(/^###\s+(.+?)\s*$/);
+      if (h3Match) {
+        for (const group of h3Match[1].match(/\(([^)]*)\)/g) ?? []) {
+          if (STYLE_PLACEHOLDER_RE.test(group)) {
+            errors.push(
+              `style placeholder: Changes heading contains an unreplaced path placeholder (${h3Match[0]}); expand to real paths from the diff`,
+            );
+          }
+        }
+      }
+    }
+
+    if (currentH2 !== null && CORE.some((name) => headingMatches(currentH2, name))) {
+      if (/^- /.test(line)) {
+        bulletTotal += 1;
+        if (/^- \*\*/.test(line)) bulletBold += 1;
+      }
+    }
+
+    if (line.trim() === "" || line.length > STYLE_WRAP_MAX_LINE) {
+      flushShortRun();
+    } else {
+      shortRun.push(line);
+    }
+  }
+  flushShortRun();
+
+  if (bulletTotal >= STYLE_BOLD_MIN_BULLETS && bulletBold / bulletTotal < STYLE_BOLD_MIN_RATIO) {
+    const pct = ((bulletBold / bulletTotal) * 100).toFixed(1);
+    errors.push(
+      `style bold-lead: top-level bullet bold-lead ratio ${pct}% (${bulletBold}/${bulletTotal}) is below ${Math.round(STYLE_BOLD_MIN_RATIO * 100)}%`,
+    );
+  }
+}
+
+for (const warning of warnings) {
+  console.error(`style warning: ${warning}`);
 }
 
 if (errors.length > 0) {
