@@ -247,6 +247,16 @@ let _silent = false;
 export function setSilent(v: boolean): void { _silent = v; }
 function log(msg: string): void { if (!_silent) console.log(msg); }
 
+/** v8.0.1 B1: explicit metadata.session_id wins; only absent/non-string falls back. */
+function resolveRecordSessionId(
+  metadata: Record<string, unknown> | undefined,
+  fallback: string | null,
+): string | undefined {
+  const explicit = metadata?.session_id;
+  if (typeof explicit === "string") return explicit;
+  return fallback || undefined;
+}
+
 export class MemoryManager {
   config: MemoryConfig;
   workspace: string;
@@ -803,6 +813,14 @@ export class MemoryManager {
     if (factsGate.facts.length > 0) cleanMetadata[FACTS_META_KEY] = encodeFactsMetadata(factsGate.facts);
     metadata = cleanMetadata;
 
+    // v8.0.1 B1: preserve an explicit metadata.session_id; fall back to
+    // this.sessionId only when the caller did not provide one. Never leave a
+    // `session_id: undefined` key that would round-trip as the literal
+    // string "undefined" in the Markdown metadata comment.
+    const sessionId = resolveRecordSessionId(metadata, this.sessionId);
+    if (sessionId !== undefined) metadata.session_id = sessionId;
+    else delete metadata.session_id;
+
     const id = `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
     const timestamp = new Date().toISOString();
 
@@ -837,7 +855,7 @@ export class MemoryManager {
         text: content,
         memory_type: memoryType as any,
         created_at: timestamp,
-        metadata: { ...metadata, session_id: this.sessionId || undefined },
+        metadata: { ...metadata },
         tags,
         // v8.0.0-beta.2 (bi-temporal): coincident axis starts on first write.
         recorded_at: timestamp,
@@ -893,7 +911,7 @@ export class MemoryManager {
       content, tags, metadata,
       id,
       timestamp,
-      session_id: this.sessionId || undefined,
+      session_id: sessionId,
     };
 
     try {
@@ -1006,6 +1024,18 @@ export class MemoryManager {
     } else if (input.successStrategy) {
       return this._rejectCardGate("V1'", 'successStrategy is only valid with cardType "success-strategy" (dual-state guard)', input);
     }
+    const rawEventTime = (input as { eventTime?: unknown }).eventTime;
+    let eventTime: string | undefined;
+    if (rawEventTime !== undefined) {
+      if (typeof rawEventTime !== "string" || !EVENT_TIME_RE.test(rawEventTime)) {
+        return this._rejectCardGate(
+          "event-time-format",
+          `eventTime must be ISO-8601 (YYYY / YYYY-MM / YYYY-MM-DD): ${JSON.stringify(rawEventTime)}`,
+          input,
+        );
+      }
+      eventTime = rawEventTime;
+    }
     const effIn = (input as unknown as Record<string, unknown>).effectiveness as
       { hitCount?: number; avoidedCount?: number; attempts?: unknown } | undefined;
     // v7.11 (SIM): attempts are host-written only — reject caller-supplied
@@ -1074,7 +1104,7 @@ export class MemoryManager {
       }
     }
 
-    const committed = this._commitCard(card);
+    const committed = this._commitCard(card, eventTime);
     if (!committed.ok) {
       return { ok: false, reason: committed.reason, ruleId: "V1" };
     }
@@ -1866,22 +1896,31 @@ export class MemoryManager {
   // ── error pattern card internals (v7.6.0, ADR-003/005) ───────────
 
   /** Serialize a card into the storage-face MemoryRecord (single source for create/edit/hit/demotion). */
-  private _cardToRecord(card: import("./types.js").ErrorPatternCard): import("./types.js").MemoryRecord {
+  private _cardToRecord(
+    card: import("./types.js").ErrorPatternCard,
+    eventTime?: string,
+  ): import("./types.js").MemoryRecord {
+    const metadata = encodeCardMetadata(card);
+    if (eventTime) metadata[EVENT_TIME_META_KEY] = eventTime;
     return {
       id: `card_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
       text: card.resolution,
       memory_type: "error_pattern_card",
       created_at: card.createdAt,
-      metadata: encodeCardMetadata(card),
+      metadata,
       tags: [ERROR_PATTERN_TAG, `category:${card.rootCauseCategory}`, `card:${card.cardId}`],
+      ...(eventTime ? { eventTime } : {}),
     };
   }
 
   /** Commit a card through the strategy (archive old version when editing). */
-  private _commitCard(card: import("./types.js").ErrorPatternCard): {
+  private _commitCard(
+    card: import("./types.js").ErrorPatternCard,
+    eventTime?: string,
+  ): {
     ok: boolean; reason: string; version: number; edited: boolean;
   } {
-    const record = this._cardToRecord(card);
+    const record = this._cardToRecord(card, eventTime);
     try {
       const strategy = this._strategyRegistry!.resolve("error_pattern_card");
       const result = strategy.store(record, this._buildStrategyContext());
@@ -1968,14 +2007,20 @@ export class MemoryManager {
   storeBatch(contents: Array<{ content: string; tags?: string[]; metadata?: Record<string, unknown> }>): number {
     if (contents.length === 0) return 0;
 
-    const records = contents.map((c) => ({
-      content: c.content,
-      tags: c.tags ?? [],
-      metadata: c.metadata ?? {},
-      id: `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
-      timestamp: new Date().toISOString(),
-      session_id: this.sessionId || undefined,
-    }));
+    const records = contents.map((c) => {
+      const metadata = { ...(c.metadata ?? {}) };
+      const sessionId = resolveRecordSessionId(metadata, this.sessionId);
+      if (sessionId !== undefined) metadata.session_id = sessionId;
+      else delete metadata.session_id;
+      return {
+        content: c.content,
+        tags: c.tags ?? [],
+        metadata,
+        id: `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
+        timestamp: new Date().toISOString(),
+        session_id: sessionId,
+      };
+    });
 
     try {
       this._episodic.storeBatch(records);

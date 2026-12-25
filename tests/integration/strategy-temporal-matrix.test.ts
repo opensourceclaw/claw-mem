@@ -75,8 +75,8 @@ beforeAll(async () => {
   ).toBe(true);
   // preference v1: same pref_key later triggers supersede + version chain.
   expect(manager.store("dark", "preference", [], { pref_key: "theme" }, { eventTime: TA } as any)).toBe(true);
-  // recap/snapshot v1: the same session_id later re-stores (see the measured
-  // append note on those cells — the overwrite path is unreachable).
+  // recap/snapshot v1: the same session_id later re-stores (v8.0.1 B1 keeps
+  // the explicit session_id, so the overwrite branch is now reachable).
   expect(manager.store("[recap] v1", "session_recap", [], { session_id: "sess-matrix" }, { eventTime: TA } as any)).toBe(true);
   expect(
     manager.storeErrorPatternCard({
@@ -85,6 +85,7 @@ beforeAll(async () => {
       rootCauseCategory: "state-defect",
       resolution: "[card] v1 resolution",
       provenance: { source: "matrix-test" },
+      eventTime: TA,
     }),
   ).toMatchObject({ ok: true, version: 1 });
   expect(manager.store("[snapshot] v1", "session_snapshot", [], { session_id: "sess-snap" }, { eventTime: TA } as any)).toBe(true);
@@ -116,6 +117,7 @@ beforeAll(async () => {
       rootCauseCategory: "state-defect",
       resolution: "[card] v2 resolution",
       provenance: { source: "matrix-test" },
+      eventTime: TB,
     }),
   ).toMatchObject({ ok: true, version: 2, edited: true });
   expect(manager.store("[snapshot] v2", "session_snapshot", [], { session_id: "sess-snap" }, { eventTime: TB } as any)).toBe(true);
@@ -234,15 +236,12 @@ describe("8 × 4 strategy-temporal matrix (32 cells, 0 N/A)", () => {
     expect(diff.some((d) => d.field === "text" && d.before === "dark" && d.after === "light")).toBe(true);
   });
 
-  it("recap (memory_type session_recap, layer: episodic) — measured: append, overwrite path unreachable", () => {
+  it("recap (memory_type session_recap, layer: episodic) — same-session overwrite branch reached (B1 fixed)", () => {
     const types = ["episodic"];
-    // MEASURED ground truth (probe, 2026-12-07): the same-session overwrite
-    // path never fires through manager.store — the manager rewrites
-    // metadata.session_id with this.sessionId (undefined → the literal
-    // string "undefined" on round-trip), so RecapStrategy.findBySessionId
-    // (which reads the TOP-LEVEL entry.session_id, only stamped by the
-    // unreachable overwrite branch) never matches. Actual behaviour is
-    // append. rc.2 freezes the source; the matrix records behaviour as-is.
+    // v8.0.1 B1: manager.store preserves the explicit session_id, so
+    // RecapStrategy.findBySessionId matches and the overwrite branch reuses
+    // the same record id (the episodic file remains append-visible, so both
+    // bi-temporal versions stay queryable by valid_from).
     expect(axisCurrent(types)).toContain("[recap] v1");
     expect(axisCurrent(types)).toContain("[recap] v2");
     expect(axisAsOf(types)).toContain("[recap] v1");
@@ -256,21 +255,19 @@ describe("8 × 4 strategy-temporal matrix (32 cells, 0 N/A)", () => {
     expect(diff.some((d) => d.field === "text" && d.before !== d.after)).toBe(true);
   });
 
-  it("error-pattern-card (memory_type error_pattern_card, layer: semantic) — card chain keeps v1, but axis is wall-clock", () => {
+  it("error-pattern-card (memory_type error_pattern_card, layer: semantic) — eventTime channel drives bi-temporal windows (B2 fixed)", () => {
     const types = ["semantic"];
     // A: the live card carries the v2 resolution.
     expect(axisCurrent(types)).toContain("[card] v2 resolution");
     expect(axisCurrent(types)).not.toContain("[card] v1 resolution");
-    // B: EMPTY at TMID. storeErrorPatternCard has no eventTime channel, so
-    // the card's valid window is stamped from the real wall clock (creation
-    // / edit time, "today"); TMID (2026-12-02) precedes the window → no hit.
-    // The chain still retains v1 (supersede contract) — it answers at times
-    // INSIDE its wall-clock window, not at TMID.
-    expect(axisAsOf(types)).not.toContain("[card] v1 resolution");
+    // B: v8.0.1 B2 — storeErrorPatternCard accepts eventTime; v1 (TA..TB)
+    // answers at TMID, v2 (valid_from=TB) does not.
+    expect(axisAsOf(types)).toContain("[card] v1 resolution");
     expect(axisAsOf(types)).not.toContain("[card] v2 resolution");
-    // C: same reason — the card's valid window (real clock) excludes TMID.
-    expect(axisKnown(types)).not.toContain("[card] v1 resolution");
-    // D: as-of projection is empty, current shows v2 → diff reports it.
+    // C: v1 was recorded before KNOWN_AT, v2 after — plus the valid-time window.
+    expect(axisKnown(types)).toContain("[card] v1 resolution");
+    expect(axisKnown(types)).not.toContain("[card] v2 resolution");
+    // D: as-of projection shows v1, current shows v2 → diff reports the move.
     const diff = diffSnapshots(
       { text: axisAsOf(types).find((t) => t.startsWith("[card]")) ?? "" },
       { text: axisCurrent(types).find((t) => t.startsWith("[card]")) ?? "" },
@@ -278,13 +275,11 @@ describe("8 × 4 strategy-temporal matrix (32 cells, 0 N/A)", () => {
     expect(diff.some((d) => d.field === "text")).toBe(true);
   });
 
-  it("session-snapshot (memory_type session_snapshot, layer: episodic) — measured: append, overwrite path unreachable", () => {
+  it("session-snapshot (memory_type session_snapshot, layer: episodic) — same-session overwrite branch reached (B1 fixed)", () => {
     const types = ["episodic"];
-    // MEASURED ground truth (probe, 2026-12-07): same as recap — the
-    // manager-owned metadata.session_id rewrite makes
-    // SessionSnapshotStrategy.findBySessionId never match through the
-    // store() path, so the in-place overwrite is dead code and the actual
-    // behaviour is append. Recorded as-is under the rc.1 freeze.
+    // v8.0.1 B1: explicit session_id survives manager.store(), so
+    // SessionSnapshotStrategy.findBySessionId matches and the overwrite
+    // branch reuses the same record id (storage remains append-visible).
     expect(axisCurrent(types)).toContain("[snapshot] v1");
     expect(axisCurrent(types)).toContain("[snapshot] v2");
     expect(axisAsOf(types)).toContain("[snapshot] v1");
