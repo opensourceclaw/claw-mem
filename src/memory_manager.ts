@@ -22,6 +22,7 @@ import { InMemoryIndex } from "./storage/index.js";
 interface MemoryEntry { id: string; content: string; }
 import { MemoryConfig } from "./config.js";
 import { RetentionScoreEngine, type RetentionState } from "./retention/retention-engine.js";
+import { stripBackticks } from "./utils/backticks.js";
 
 /** v6.36.0: Maximum working memory size to prevent unbounded growth */
 const WORKING_MAX_SIZE = 500;
@@ -1299,7 +1300,7 @@ export class MemoryManager {
    * ids resolve through TranscriptStorage (including `_archive/`).
    */
   private _isResolvableSourceRef(ref: string): boolean {
-    const cleaned = ref.replace(/^`+|`+$/g, "");
+    const cleaned = stripBackticks(ref);
     const looksLikePath = /[\\/]/.test(cleaned) || /\.md$/i.test(cleaned);
     if (!looksLikePath) {
       return (this._transcript?.getTranscriptByIds([cleaned]).length ?? 0) > 0;
