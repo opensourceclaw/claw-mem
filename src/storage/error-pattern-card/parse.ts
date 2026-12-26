@@ -7,6 +7,7 @@
 
 import type { ErrorPatternCardInput } from "../../types.js";
 import { isRootCauseCategory } from "../../types.js";
+import { stripCodeFence } from "../../utils/backticks.js";
 
 export type ParseCardResult =
   | { kind: "card"; input: ErrorPatternCardInput }
@@ -37,7 +38,7 @@ export function parseCardIntentText(text: string): ParseCardResult {
 
   let raw: unknown;
   try {
-    raw = JSON.parse(payload.replace(/^```(json)?|```$/g, ""));
+    raw = JSON.parse(stripCodeFence(payload));
   } catch {
     return {
       kind: "card-incomplete",
