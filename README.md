@@ -227,6 +227,16 @@ because the prompts ask for JSON / `label: N` output the benchmark's matcher
 does not parse; the table shows the format-normalised exact match. Details and
 runtime: [benchmarks/memoryagentbench](benchmarks/memoryagentbench/README.md).
 
+#### Comparison with Mem0 / Letta / Zep
+
+Against the benchmark paper's Table 3 rows (arXiv:2507.05257v4, all with a
+GPT-4o-mini backbone): Mem0 21.1, Letta (listed as "MemGPT") 28.3, Zep 24.0
+overall. claw-mem's row above computes to 48.7 (AR 64.3 / TTL 52.8 / LRU 47.1 /
+SF 30.5). Same benchmark and scoring, different reader — indicative, not a
+controlled ranking. The paper's same-protocol BM25 RAG baseline is 41.5. Full
+table and caveats:
+[benchmarks/memoryagentbench/COMPARISON.md](benchmarks/memoryagentbench/COMPARISON.md).
+
 > **Correction (2026-12-27):** the v6.26.x “100%” table for ConvoMem / LoCoMo /
 > LongMemEval came from synthetic smoke-test fixtures and a runner that passed
 > the gold fact as the query. It is not a LoCoMo result and is retracted — see

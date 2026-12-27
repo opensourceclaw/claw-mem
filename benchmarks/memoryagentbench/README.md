@@ -112,6 +112,16 @@ judge: recall 28.6%, precision 25.2%, fluency 96.0%, combined
 F1 23.7%. 4/100 reader calls were content-filter rejections (empty summaries,
 fluency 0 — which is why fluency is not 100).
 
+## Comparison with Mem0 / Letta / Zep
+
+[COMPARISON.md](COMPARISON.md) lines up this round against the published
+MemoryAgentBench Table 3 rows (arXiv:2507.05257v4): with a GPT-4o-mini backbone
+Mem0 scores 21.1, Letta (listed as "MemGPT") 28.3 and Zep 24.0 overall.
+claw-mem's run computes to 48.7 (AR 64.3 / TTL 52.8 / LRU 47.1 / SF 30.5) with
+`qwen3.8-flash` — same benchmark and scoring, different reader, so indicative
+rather than a controlled ranking. The paper's same-protocol BM25 RAG baseline
+is 41.5. Machine-readable values: `results/comparison.json`.
+
 ## Runtime (same machine)
 
 Mac mini (Apple silicon), Node v26.15.1, claw-mem 8.0.1 @ `11e81f96`.
