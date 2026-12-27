@@ -18,10 +18,8 @@ upstream dataset, prompts and answer-check templates.
 
 1. **Ingest** — for each of the 500 instances, a fresh workspace gets every
    `haystack_sessions` turn as an episodic memory:
-   `{role}: {content}` with metadata `timestamp` = session date,
-   `session_id`, `has_answer` (official turn label). Newlines are collapsed to
-   spaces — claw-mem's episodic storage is line-based and truncates multi-line
-   content to its last line (see *Known limits*).
+   `{role}: {content}` (verbatim, newlines included) with metadata
+   `timestamp` = session date, `session_id`, `has_answer` (official turn label).
 2. **Retrieve** — `MemoryManager.search(question, undefined, topK)` with the
    question text only (same path as the OpenClaw `memory_search` tool).
 3. **Answer** — the official LongMemEval generation prompt (verbatim
@@ -36,27 +34,27 @@ upstream dataset, prompts and answer-check templates.
 The reader and judge are `qwen4-max`, not the paper's `gpt-4o` judge — compare
 with other systems only as an indication.
 
-## Results — claw-mem v8.0.1 + #59 search-window fix (2026-12-27)
+## Results — claw-mem v8.0.1 + #59/#60 fixes (2026-12-27)
 
 | top-k | Overall acc. | Task-averaged | Abstention | Turn recall@k | Session recall@k (any / all) |
 |------:|-------------:|--------------:|-----------:|--------------:|-----------------------------:|
-| 5  | 46.2 | 51.4 | 90.0 | 36.6 | 83.4 / 55.0 |
-| 10 | 53.0 | 58.1 | 86.7 | 43.0 | 90.0 / 68.6 |
-| 25 | 61.4 | 66.2 | 80.0 | 51.6 | 96.0 / 84.0 |
+| 5  | 45.4 | 49.9 | 90.0 | 36.8 | 83.6 / 55.0 |
+| 10 | 53.2 | 57.4 | 90.0 | 43.0 | 90.2 / 68.8 |
+| 25 | 62.2 | 65.5 | 80.0 | 52.0 | 96.0 / 84.4 |
 
-These numbers are from `main` after the issue #59 fix (`search()` now scans the
-full episodic store).
+These numbers are from `main` after the issue #59 (search window) and #60
+(multi-line storage) fixes.
 
 Per-type accuracy (k=5 / k=10 / k=25):
 
 | Question type | n | k=5 | k=10 | k=25 |
 |---------------|--:|----:|-----:|-----:|
-| single-session-user | 70 | 75.7 | 80.0 | 90.0 |
-| single-session-assistant | 56 | 73.2 | 76.8 | 82.1 |
-| single-session-preference | 30 | 36.7 | 43.3 | 53.3 |
-| knowledge-update | 78 | 67.9 | 80.8 | 84.6 |
-| temporal-reasoning | 133 | 38.3 | 46.6 | 52.6 |
-| multi-session | 133 | 16.5 | 21.1 | 34.6 |
+| single-session-user | 70 | 77.1 | 80.0 | 90.0 |
+| single-session-assistant | 56 | 73.2 | 78.6 | 82.1 |
+| single-session-preference | 30 | 26.7 | 33.3 | 43.3 |
+| knowledge-update | 78 | 70.5 | 84.6 | 85.9 |
+| temporal-reasoning | 133 | 35.3 | 45.9 | 57.1 |
+| multi-session | 133 | 16.5 | 21.8 | 34.6 |
 
 Per-question rows (question, answer, hypothesis, judge label,
 retrieved session ids): `results/lme-qa-k{5,10,25}.json`; aggregates in
@@ -69,12 +67,10 @@ covered by the retrieved sessions.
 
 ## Known limits found while running this (v8.0.1)
 
-- **Multi-line content is truncated to its last line.** The episodic store is
-  line-based (`memory/YYYY-MM-DD.md`, one record per line) and its reader only
-  reconstructs the line that carries the trailing `<!-- ts:… -->` marker. A
-  stored `"a\n\nb"` reads back as `"b"` (92.5% of retrieved LongMemEval turns
-  lost their role prefix before the harness collapsed newlines). The harness
-  collapses newlines at ingest; the underlying storage bug is unfixed.
+- ~~**Multi-line content is truncated to its last line.**~~ fixed by #60:
+  the episodic reader accumulates lines until the trailing `<!-- ts:… -->`
+  marker (a stored `"a\n\nb"` now reads back intact). The harness stores turns
+  verbatim.
 - ~~**500-record search window.**~~ fixed by #59: `episodic.getRecent(500)`
   capped `search()` / `buildIndex()`; 182 / 500 LongMemEval instances had more
   than 500 turns (5 of them lost an official `has_answer` turn). Pre-fix

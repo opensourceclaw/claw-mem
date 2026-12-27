@@ -47,14 +47,13 @@ dialog ids present in the retrieved top-k (the official `recall@k`).
 
 | top-k | Single Hop | Multi Hop | Temporal | Open-Domain | Adversarial | **Overall** | Evidence recall |
 |------:|-----------:|----------:|---------:|------------:|------------:|------------:|----------------:|
-| 5  | 48.3 | 21.8 | 47.3 | 26.6 | 92.8 | **53.3** | 52.2 |
-| 10 | 52.7 | 27.2 | 45.8 | 23.6 | 93.0 | **55.6** | 58.1 |
-| 25 | 57.5 | 33.6 | 48.6 | 25.4 | 92.4 | **58.9** | 66.4 |
-| 50 | 60.5 | 37.2 | 45.0 | 23.3 | 91.9 | **59.9** | 73.2 |
+| 5  | 48.5 | 21.8 | 47.4 | 27.1 | 93.0 | **53.5** | 52.2 |
+| 10 | 52.9 | 27.2 | 46.9 | 25.8 | 93.7 | **56.1** | 58.1 |
+| 25 | 57.3 | 35.1 | 47.1 | 26.7 | 93.3 | **59.1** | 66.4 |
+| 50 | 60.3 | 38.2 | 45.3 | 25.4 | 92.6 | **60.3** | 73.2 |
 
-These numbers are from `main` after the issue #59 fix (`search()` now scans the
-full episodic store; pre-fix the 500-record window hid the oldest turns of 6/10
-conversations).
+These numbers are from `main` after the issue #59 (search window) and #60
+(multi-line storage) fixes.
 
 Per-question results (question, prediction, F1, evidence, retrieved `dia_id`s):
 `results/locomo-qa-k{5,10,25,50}.json`; aggregates in `results/summary.json`.

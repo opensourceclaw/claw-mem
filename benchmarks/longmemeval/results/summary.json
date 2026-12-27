@@ -4,7 +4,7 @@
   "datasetSha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
   "source": "https://github.com/xiaowu0162/LongMemEval @ 9e0b455f4ef0e2ab8f2e582289761153549043fc",
   "clawMemVersion": "8.0.1",
-  "clawMemCommit": "37ce53126a0849032f3668f1429f5d53c2ffa826",
+  "clawMemCommit": "a3bfeea9f32f88332030c35ffb1e486a3c60a831",
   "readerModel": "qwen4-max",
   "judgeModel": "qwen4-max",
   "date": "2026-12-27"
@@ -12,16 +12,16 @@
  "by_topk": {
   "5": {
    "n": 500,
-   "overall_accuracy": 0.462,
-   "task_averaged_accuracy": 0.5141,
+   "overall_accuracy": 0.454,
+   "task_averaged_accuracy": 0.499,
    "abstention_accuracy": 0.9,
    "by_type": {
-    "single-session-user": 0.7571,
-    "single-session-preference": 0.3667,
+    "single-session-user": 0.7714,
+    "single-session-preference": 0.2667,
     "single-session-assistant": 0.7321,
     "multi-session": 0.1654,
-    "temporal-reasoning": 0.3835,
-    "knowledge-update": 0.6795
+    "temporal-reasoning": 0.3534,
+    "knowledge-update": 0.7051
    },
    "type_counts": {
     "single-session-user": 70,
@@ -31,46 +31,21 @@
     "temporal-reasoning": 133,
     "knowledge-update": 78
    },
-   "turn_level_recall": 0.366,
-   "session_recall_any": 0.834,
+   "turn_level_recall": 0.368,
+   "session_recall_any": 0.836,
    "session_recall_all": 0.55
   },
   "10": {
    "n": 500,
-   "overall_accuracy": 0.53,
-   "task_averaged_accuracy": 0.5809,
-   "abstention_accuracy": 0.8667,
+   "overall_accuracy": 0.532,
+   "task_averaged_accuracy": 0.5736,
+   "abstention_accuracy": 0.9,
    "by_type": {
     "single-session-user": 0.8,
-    "single-session-preference": 0.4333,
-    "single-session-assistant": 0.7679,
-    "multi-session": 0.2105,
-    "temporal-reasoning": 0.4662,
-    "knowledge-update": 0.8077
-   },
-   "type_counts": {
-    "single-session-user": 70,
-    "single-session-preference": 30,
-    "single-session-assistant": 56,
-    "multi-session": 133,
-    "temporal-reasoning": 133,
-    "knowledge-update": 78
-   },
-   "turn_level_recall": 0.43,
-   "session_recall_any": 0.9,
-   "session_recall_all": 0.686
-  },
-  "25": {
-   "n": 500,
-   "overall_accuracy": 0.614,
-   "task_averaged_accuracy": 0.6622,
-   "abstention_accuracy": 0.8,
-   "by_type": {
-    "single-session-user": 0.9,
-    "single-session-preference": 0.5333,
-    "single-session-assistant": 0.8214,
-    "multi-session": 0.3459,
-    "temporal-reasoning": 0.5263,
+    "single-session-preference": 0.3333,
+    "single-session-assistant": 0.7857,
+    "multi-session": 0.218,
+    "temporal-reasoning": 0.4586,
     "knowledge-update": 0.8462
    },
    "type_counts": {
@@ -81,9 +56,34 @@
     "temporal-reasoning": 133,
     "knowledge-update": 78
    },
-   "turn_level_recall": 0.516,
+   "turn_level_recall": 0.43,
+   "session_recall_any": 0.902,
+   "session_recall_all": 0.688
+  },
+  "25": {
+   "n": 500,
+   "overall_accuracy": 0.622,
+   "task_averaged_accuracy": 0.6552,
+   "abstention_accuracy": 0.8,
+   "by_type": {
+    "single-session-user": 0.9,
+    "single-session-preference": 0.4333,
+    "single-session-assistant": 0.8214,
+    "multi-session": 0.3459,
+    "temporal-reasoning": 0.5714,
+    "knowledge-update": 0.859
+   },
+   "type_counts": {
+    "single-session-user": 70,
+    "single-session-preference": 30,
+    "single-session-assistant": 56,
+    "multi-session": 133,
+    "temporal-reasoning": 133,
+    "knowledge-update": 78
+   },
+   "turn_level_recall": 0.52,
    "session_recall_any": 0.96,
-   "session_recall_all": 0.84
+   "session_recall_all": 0.844
   }
  }
 }
