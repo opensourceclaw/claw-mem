@@ -1,0 +1,89 @@
+{
+ "meta": {
+  "datasetFile": "longmemeval_s_cleaned.json",
+  "datasetSha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "source": "https://github.com/xiaowu0162/LongMemEval @ 9e0b455f4ef0e2ab8f2e582289761153549043fc",
+  "clawMemVersion": "8.0.1",
+  "clawMemCommit": "0083b13d3bc83dae6629df4ac83db509bd30e1f0",
+  "readerModel": "qwen4-max",
+  "judgeModel": "qwen4-max",
+  "date": "2026-12-27"
+ },
+ "by_topk": {
+  "5": {
+   "n": 500,
+   "overall_accuracy": 0.45,
+   "task_averaged_accuracy": 0.4996,
+   "abstention_accuracy": 0.9,
+   "by_type": {
+    "single-session-user": 0.7571,
+    "single-session-preference": 0.3333,
+    "single-session-assistant": 0.7143,
+    "multi-session": 0.1579,
+    "temporal-reasoning": 0.3684,
+    "knowledge-update": 0.6667
+   },
+   "type_counts": {
+    "single-session-user": 70,
+    "single-session-preference": 30,
+    "single-session-assistant": 56,
+    "multi-session": 133,
+    "temporal-reasoning": 133,
+    "knowledge-update": 78
+   },
+   "turn_level_recall": 0.368,
+   "session_recall_any": 0.836,
+   "session_recall_all": 0.546
+  },
+  "10": {
+   "n": 500,
+   "overall_accuracy": 0.53,
+   "task_averaged_accuracy": 0.5691,
+   "abstention_accuracy": 0.9,
+   "by_type": {
+    "single-session-user": 0.8143,
+    "single-session-preference": 0.3333,
+    "single-session-assistant": 0.7857,
+    "multi-session": 0.2331,
+    "temporal-reasoning": 0.4662,
+    "knowledge-update": 0.7821
+   },
+   "type_counts": {
+    "single-session-user": 70,
+    "single-session-preference": 30,
+    "single-session-assistant": 56,
+    "multi-session": 133,
+    "temporal-reasoning": 133,
+    "knowledge-update": 78
+   },
+   "turn_level_recall": 0.432,
+   "session_recall_any": 0.902,
+   "session_recall_all": 0.682
+  },
+  "25": {
+   "n": 500,
+   "overall_accuracy": 0.624,
+   "task_averaged_accuracy": 0.6728,
+   "abstention_accuracy": 0.8667,
+   "by_type": {
+    "single-session-user": 0.9,
+    "single-session-preference": 0.5333,
+    "single-session-assistant": 0.8393,
+    "multi-session": 0.3383,
+    "temporal-reasoning": 0.5414,
+    "knowledge-update": 0.8846
+   },
+   "type_counts": {
+    "single-session-user": 70,
+    "single-session-preference": 30,
+    "single-session-assistant": 56,
+    "multi-session": 133,
+    "temporal-reasoning": 133,
+    "knowledge-update": 78
+   },
+   "turn_level_recall": 0.516,
+   "session_recall_any": 0.96,
+   "session_recall_all": 0.832
+  }
+ }
+}

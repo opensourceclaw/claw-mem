@@ -161,7 +161,20 @@ Reader 模型：`qwen4-max`（temperature 0，max 32 tokens，关闭思考）—
 
 v8.0.1 已知限制（详见 harness README）：`search()` 的候选集只取最近 500 条 episodic 记录，而 10 段 LoCoMo 对话中有 6 段超过 500 轮；语义检索需要 embedding provider，默认未启用。
 
-> **更正（2026-12-27）**：v6.26.x 的 ConvoMem / LoCoMo / LongMemEval “100%” 表格来自合成冒烟夹具、且用 gold fact 当检索 query 的 runner，不是 LoCoMo 结果，已撤回——见 issue #52。ConvoMem 与 LongMemEval 的重测待进行。
+### LongMemEval（官方数据集与官方 judge，v8.0.1）
+
+在 LongMemEval_S（Wu 等，ICLR 2025）上用官方
+[xiaowu0162/LongMemEval](https://github.com/xiaowu0162/LongMemEval) 数据集、生成 prompt 与答案检查模板评估：`longmemeval_s_cleaned.json`，500 道题、6 类题型（含 30 道 abstention），数据集 SHA-256 `d6f21ea9…`。协议：全部 haystack 轮次写入全新 workspace 的 episodic 记忆，只用问题文本检索，官方生成 prompt 与官方 judge prompt。reader 与 judge 为 `qwen4-max`（不是论文的 `gpt-4o` judge）。harness 与逐题结果见 [benchmarks/longmemeval](benchmarks/longmemeval)。
+
+| top-k | 总体准确率 | 任务平均 | Abstention |
+|------:|-----------:|---------:|-----------:|
+| 5  | 45.0 | 50.0 | 90.0 |
+| 10 | 53.0 | 56.9 | 90.0 |
+| 25 | 62.4 | 67.3 | 86.7 |
+
+v8.0.1 已知限制：按行存储的 episodic 存储会把多行内容截断到只剩最后一行（harness 在写入前压平换行）；500 条候选窗口影响 182/500 个实例；语义检索需要 embedding provider，默认未启用。
+
+> **更正（2026-12-27）**：v6.26.x 的 ConvoMem / LoCoMo / LongMemEval “100%” 表格来自合成冒烟夹具、且用 gold fact 当检索 query 的 runner，不是 LoCoMo 结果，已撤回——见 issue #52。ConvoMem 的重测待进行。
 
 ---
 
