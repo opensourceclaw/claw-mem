@@ -15,7 +15,7 @@ vi.mock("../../src/bridge", () => ({
   handleRequest: handleRequestMock,
 }));
 
-import plugin, { toToolResult } from "../../src/plugin";
+import plugin, { toToolResult } from "../../openclaw_plugin/index";
 
 describe("MCP tool-result envelope", () => {
   let tmpDir: string;

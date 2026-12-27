@@ -14,6 +14,6 @@
     "moduleResolution": "NodeNext",
     "sourceMap": true
   },
-  "include": ["src/**/*.ts", "benchmarks/**/*.ts", "pi_plugin/**/*.ts"],
+  "include": ["src/**/*.ts", "openclaw_plugin/**/*.ts", "benchmarks/**/*.ts", "pi_plugin/**/*.ts"],
   "exclude": ["node_modules", "dist", "tests"]
 }

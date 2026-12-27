@@ -8,7 +8,7 @@ import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
 import { fileURLToPath } from "url";
-import plugin from "../../src/plugin";
+import plugin from "../../openclaw_plugin/index";
 import { resetMemoryManager } from "../../src/memory_manager.js";
 import { VERSION } from "../../src/version";
 
@@ -74,9 +74,9 @@ describe("real plugin config — openclaw.plugin.json (fixture-free)", () => {
   });
 
   it("entry and exports resolve to the built plugin entry", () => {
-    expect(manifest.entry).toBe("./dist/src/plugin.js");
-    expect(manifest.exports["."]).toBe("./dist/src/plugin.js");
-    expect(manifest.exports["./plugin"]).toBe("./dist/src/plugin.js");
+    expect(manifest.entry).toBe("./dist/openclaw_plugin/index.js");
+    expect(manifest.exports["."]).toBe("./dist/openclaw_plugin/index.js");
+    expect(manifest.exports["./plugin"]).toBe("./dist/openclaw_plugin/index.js");
     expect(manifest.exports["./types"]).toBe("./dist/src/types.d.ts");
   });
 

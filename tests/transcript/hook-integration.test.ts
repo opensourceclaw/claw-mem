@@ -8,7 +8,7 @@ import * as path from "path";
 import * as os from "os";
 
 // Real import from src/
-import plugin from "../../src/plugin.js";
+import plugin from "../../openclaw_plugin/index.js";
 
 interface MockApi {
   id: string;
