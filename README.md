@@ -173,10 +173,32 @@ candidate set from the 500 most recent episodic records, and 6 of the 10 LoCoMo
 conversations exceed 500 turns; semantic retrieval needs an embedding provider
 and is off by default.
 
+### LongMemEval (official dataset & judge, v8.0.1)
+
+Evaluated on LongMemEval_S (Wu et al., ICLR 2025) using the official
+[xiaowu0162/LongMemEval](https://github.com/xiaowu0162/LongMemEval) dataset
+(`longmemeval_s_cleaned.json`), generation prompt and answer-check templates:
+500 questions over 6 question types (30 abstention), dataset SHA-256
+`d6f21ea9…`. Protocol: all haystack turns stored as episodic memories in a
+fresh workspace, question-only retrieval, official generation prompt, official
+judge prompt. Reader and judge: `qwen4-max` (not the paper's `gpt-4o` judge).
+Harness and per-question results: [benchmarks/longmemeval](benchmarks/longmemeval).
+
+| top-k | Overall acc. | Task-averaged | Abstention |
+|------:|-------------:|--------------:|-----------:|
+| 5  | 45.0 | 50.0 | 90.0 |
+| 10 | 53.0 | 56.9 | 90.0 |
+| 25 | 62.4 | 67.3 | 86.7 |
+
+Known limits at v8.0.1: multi-line memory content is truncated to its last line
+by the line-based episodic store (the harness collapses newlines at ingest); the
+500-record search window affects 182/500 instances; semantic retrieval needs an
+embedding provider and is off by default.
+
 > **Correction (2026-12-27):** the v6.26.x “100%” table for ConvoMem / LoCoMo /
 > LongMemEval came from synthetic smoke-test fixtures and a runner that passed
 > the gold fact as the query. It is not a LoCoMo result and is retracted — see
-> issue #52. ConvoMem and LongMemEval re-runs are pending.
+> issue #52. ConvoMem re-run is pending.
 
 ---
 
