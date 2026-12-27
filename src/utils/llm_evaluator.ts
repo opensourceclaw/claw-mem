@@ -1,19 +1,50 @@
 import OpenAI from 'openai';
 
-const DEFAULT_CONFIG = {
-  baseUrl: 'https://zhenze-huhehaote.cmecloud.cn/api/coding/v1',
-  apiKey: 'rNI5Iin7Kp4uG0tvVgp4-8I6uU8IS6EpFlyRHJ-Zs5I',
-  model: 'MiniMax-M2.5',
-};
+/**
+ * LLM endpoint used by the evaluator helpers. Configuration comes from the
+ * environment (the previous hard-coded API key was removed):
+ *
+ *   CLAW_MEM_EVAL_ENDPOINT / CLAW_MEM_EVAL_API_KEY / CLAW_MEM_EVAL_MODEL
+ *   (falling back to CLAW_MEM_LLM_*, then OPENAI_BASE_URL / OPENAI_API_KEY)
+ *
+ * When no API key is configured the evaluator falls back to the rule-based
+ * scorer instead of making network calls.
+ */
+const DEFAULT_ENDPOINT = 'https://zhenze-huhehaote.cmecloud.cn/api/coding/v1';
+const DEFAULT_MODEL = 'MiniMax-M2.5';
+
+function resolveConfig(): { baseUrl: string; apiKey: string; model: string } {
+  return {
+    baseUrl:
+      process.env.CLAW_MEM_EVAL_ENDPOINT ||
+      process.env.CLAW_MEM_LLM_ENDPOINT ||
+      process.env.OPENAI_BASE_URL ||
+      DEFAULT_ENDPOINT,
+    apiKey:
+      process.env.CLAW_MEM_EVAL_API_KEY ||
+      process.env.CLAW_MEM_LLM_API_KEY ||
+      process.env.OPENAI_API_KEY ||
+      '',
+    model:
+      process.env.CLAW_MEM_EVAL_MODEL ||
+      process.env.CLAW_MEM_LLM_MODEL ||
+      DEFAULT_MODEL,
+  };
+}
 
 let _client: OpenAI | null = null;
+let _clientConfigKey: string | null = null;
 
-function getClient(): OpenAI {
-  if (!_client) {
+function getClient(): OpenAI | null {
+  const cfg = resolveConfig();
+  if (!cfg.apiKey) return null;
+  const configKey = `${cfg.baseUrl}|${cfg.apiKey}`;
+  if (!_client || _clientConfigKey !== configKey) {
     _client = new OpenAI({
-      baseURL: DEFAULT_CONFIG.baseUrl,
-      apiKey: DEFAULT_CONFIG.apiKey,
+      baseURL: cfg.baseUrl,
+      apiKey: cfg.apiKey,
     });
+    _clientConfigKey = configKey;
   }
   return _client;
 }
@@ -47,6 +78,12 @@ export async function evaluateRetrieval(
   expectedAnswer: string,
 ): Promise<EvalResult> {
   const client = getClient();
+  if (!client) {
+    return {
+      score: ruleBasedScore(retrievedContext, expectedAnswer) * 100,
+      reasoning: "no LLM API key configured; fallback to rule-based",
+    };
+  }
   const context = retrievedContext.join("\n---\n");
 
   const prompt = `You are evaluating a memory retrieval system.
@@ -63,7 +100,7 @@ Respond with ONLY a JSON object (no markdown), format:
 
   try {
     const response = await client.chat.completions.create({
-      model: DEFAULT_CONFIG.model,
+      model: resolveConfig().model,
       messages: [{ role: "user", content: prompt }],
       temperature: 0,
       max_tokens: 200,
