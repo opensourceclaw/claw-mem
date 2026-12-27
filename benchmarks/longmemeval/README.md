@@ -36,24 +36,27 @@ upstream dataset, prompts and answer-check templates.
 The reader and judge are `qwen4-max`, not the paper's `gpt-4o` judge — compare
 with other systems only as an indication.
 
-## Results — claw-mem v8.0.1 (2026-12-27)
+## Results — claw-mem v8.0.1 + #59 search-window fix (2026-12-27)
 
 | top-k | Overall acc. | Task-averaged | Abstention | Turn recall@k | Session recall@k (any / all) |
 |------:|-------------:|--------------:|-----------:|--------------:|-----------------------------:|
-| 5  | 45.0 | 50.0 | 90.0 | 36.8 | 83.6 / 54.6 |
-| 10 | 53.0 | 56.9 | 90.0 | 43.2 | 90.2 / 68.2 |
-| 25 | 62.4 | 67.3 | 86.7 | 51.6 | 96.0 / 83.2 |
+| 5  | 46.2 | 51.4 | 90.0 | 36.6 | 83.4 / 55.0 |
+| 10 | 53.0 | 58.1 | 86.7 | 43.0 | 90.0 / 68.6 |
+| 25 | 61.4 | 66.2 | 80.0 | 51.6 | 96.0 / 84.0 |
+
+These numbers are from `main` after the issue #59 fix (`search()` now scans the
+full episodic store).
 
 Per-type accuracy (k=5 / k=10 / k=25):
 
 | Question type | n | k=5 | k=10 | k=25 |
 |---------------|--:|----:|-----:|-----:|
-| single-session-user | 70 | 75.7 | 81.4 | 90.0 |
-| single-session-assistant | 56 | 71.4 | 78.6 | 83.9 |
-| single-session-preference | 30 | 33.3 | 33.3 | 53.3 |
-| knowledge-update | 78 | 66.7 | 78.2 | 88.5 |
-| temporal-reasoning | 133 | 36.8 | 46.6 | 54.1 |
-| multi-session | 133 | 15.8 | 23.3 | 33.8 |
+| single-session-user | 70 | 75.7 | 80.0 | 90.0 |
+| single-session-assistant | 56 | 73.2 | 76.8 | 82.1 |
+| single-session-preference | 30 | 36.7 | 43.3 | 53.3 |
+| knowledge-update | 78 | 67.9 | 80.8 | 84.6 |
+| temporal-reasoning | 133 | 38.3 | 46.6 | 52.6 |
+| multi-session | 133 | 16.5 | 21.1 | 34.6 |
 
 Per-question rows (question, answer, hypothesis, judge label,
 retrieved session ids): `results/lme-qa-k{5,10,25}.json`; aggregates in
@@ -72,9 +75,10 @@ covered by the retrieved sessions.
   stored `"a\n\nb"` reads back as `"b"` (92.5% of retrieved LongMemEval turns
   lost their role prefix before the harness collapsed newlines). The harness
   collapses newlines at ingest; the underlying storage bug is unfixed.
-- **500-record search window.** `MemoryManager.search()` builds its candidate
-  set from `episodic.getRecent(500)`; 182 / 500 LongMemEval instances have more
-  than 500 turns (5 of them lose an official `has_answer` turn).
+- ~~**500-record search window.**~~ fixed by #59: `episodic.getRecent(500)`
+  capped `search()` / `buildIndex()`; 182 / 500 LongMemEval instances had more
+  than 500 turns (5 of them lost an official `has_answer` turn). Pre-fix
+  numbers were a lower bound.
 - **No embedding provider out of the box** → semantic leg of hybrid search is
   disabled; retrieval here is n-gram/keyword only.
 - **Provider content moderation.** 1 / 500 reader calls (question `0a995998`)
