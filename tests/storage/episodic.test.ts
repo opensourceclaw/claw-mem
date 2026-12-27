@@ -168,4 +168,39 @@ new episodic entry <!-- ts:2026-06-02T00:00:00.000Z -->
       expect(entries[1].content).toBe("new episodic entry");
     });
   });
+
+  // ── #60: multi-line content ─────────────────────────────────────────
+  describe("#60 multi-line content", () => {
+    it("round-trips multi-line content", () => {
+      const text = "assistant: I am fine.\n\nSecond paragraph here.";
+      storage.store({ content: text, tags: ["t"], timestamp: "2026-06-29T10:00:00.000Z" });
+      const all = storage.getAll();
+      expect(all.length).toBe(1);
+      expect(all[0].content).toBe(text);
+    });
+
+    it("keeps blank lines and indentation", () => {
+      const text = "line one\n\nline three\n  indented line";
+      storage.store({ content: text, tags: [], timestamp: "2026-06-29T10:00:00.000Z" });
+      expect(storage.getAll()[0].content).toBe(text);
+    });
+
+    it("parses the following record correctly after a multi-line record", () => {
+      storage.store({ content: "first\ncontinued\n\nlast line", tags: ["a"], timestamp: "2026-06-29T10:00:00.000Z", session_id: "s1" });
+      storage.store({ content: "second", tags: ["b"], timestamp: "2026-06-29T10:00:01.000Z", session_id: "s2" });
+      const all = storage.getAll();
+      expect(all.map((e) => e.content)).toEqual(["first\ncontinued\n\nlast line", "second"]);
+      expect(all[1].session_id).toBe("s2");
+      expect(all[1].tags).toEqual(["b"]);
+    });
+
+    it("records the full content with the timestamp marker only on the last line", () => {
+      storage.store({ content: "para one\n\npara two", tags: [], timestamp: "2026-06-29T10:00:00.000Z" });
+      const files = fs.readdirSync(path.join(tmpDir, "memory"));
+      const raw = fs.readFileSync(path.join(tmpDir, "memory", files[0]), "utf-8");
+      const lines = raw.split("\n").filter(Boolean);
+      expect(lines[lines.length - 1].endsWith("<!-- ts:2026-06-29T10:00:00.000Z -->")).toBe(true);
+      expect(lines.filter((l) => l.includes("<!-- ts:"))).toHaveLength(1);
+    });
+  });
 });
