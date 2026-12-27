@@ -147,6 +147,11 @@ These characteristics make claw-mem ideal for privacy-sensitive applications, mi
 
 ## Memory Benchmarks
 
+> **Scope.** The numbers below come from the official-protocol harnesses
+> (`benchmarks/locomo`, `benchmarks/longmemeval`). The synthetic fixtures under
+> `data/` used by `tests/performance/memory-benchmarks.test.ts` are retrieval
+> smoke tests only — not benchmark results. See [data/README.md](data/README.md).
+
 ### LoCoMo (official dataset & scoring, v8.0.1)
 
 Evaluated on the LoCoMo QA task (Maharana et al., ACL 2024) using the official
@@ -196,7 +201,10 @@ off by default. These numbers are from `main` after the #59 search-window and
 > **Correction (2026-12-27):** the v6.26.x “100%” table for ConvoMem / LoCoMo /
 > LongMemEval came from synthetic smoke-test fixtures and a runner that passed
 > the gold fact as the query. It is not a LoCoMo result and is retracted — see
-> issue #52. ConvoMem re-run is pending.
+> issue #52. The old runner now queries with the question text only and reports
+> retrieval hit@5 on those synthetic fixtures (a smoke metric, not answer
+> accuracy); fixture provenance and coverage: [data/README.md](data/README.md).
+> ConvoMem re-run is pending.
 
 ---
 

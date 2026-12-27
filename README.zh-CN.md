@@ -145,6 +145,8 @@ claw-mem 的差异化:
 
 ## 记忆基准测试
 
+> **范围说明**：以下数字来自官方协议的 harness（`benchmarks/locomo`、`benchmarks/longmemeval`）。`data/` 下的合成夹具仅供 `tests/performance/memory-benchmarks.test.ts` 做检索冒烟测试，不构成 benchmark 结果。见 [data/README.md](data/README.md)。
+
 ### LoCoMo（官方数据集与官方评分，v8.0.1）
 
 在 LoCoMo QA 任务（Maharana 等，ACL 2024）上，使用官方
@@ -174,7 +176,7 @@ Reader 模型：`qwen4-max`（temperature 0，max 32 tokens，关闭思考）—
 
 v8.0.1 已知限制：语义检索需要 embedding provider，默认未启用。以上数字为 #59 搜索窗口与 #60 多行存储修复后的 `main`。
 
-> **更正（2026-12-27）**：v6.26.x 的 ConvoMem / LoCoMo / LongMemEval “100%” 表格来自合成冒烟夹具、且用 gold fact 当检索 query 的 runner，不是 LoCoMo 结果，已撤回——见 issue #52。ConvoMem 的重测待进行。
+> **更正（2026-12-27）**：v6.26.x 的 ConvoMem / LoCoMo / LongMemEval “100%” 表格来自合成冒烟夹具、且用 gold fact 当检索 query 的 runner，不是 LoCoMo 结果，已撤回——见 issue #52。旧 runner 现已只用问题文本检索，并改为在合成夹具上报告 retrieval hit@5（检索冒烟指标，非答题准确率）；夹具来源与覆盖度见 [data/README.md](data/README.md)。ConvoMem 的重测待进行。
 
 ---
 
