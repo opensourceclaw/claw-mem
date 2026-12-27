@@ -1,47 +1,68 @@
 /**
- * Memory Benchmark Tests
- * 
- * Tests for convomem, locomo, and longmemeval benchmarks
- * These benchmarks test memory recall accuracy for different scenarios
+ * Synthetic memory-benchmark smoke tests (retrieval hit@5).
+ *
+ * Fixtures: `data/convomem`, `data/locomo`, `data/longmemeval` are
+ * template-generated synthetic data (see data/README.md) — NOT the official
+ * benchmark datasets, and their numbers are NOT comparable with published
+ * benchmark results. The official-protocol accuracy runs live in
+ * `benchmarks/locomo/` and `benchmarks/longmemeval/` and are what the README
+ * reports.
+ *
+ * What this suite measures: hit@5 — the share of questions whose expected
+ * answer string appears in the top-5 episodic memories retrieved for the
+ * *question text only*. The gold fact / answer is never part of the query and
+ * there is no keyword fallback over stored facts. This is a retrieval smoke
+ * metric, not end-to-end answer accuracy: there is no reader model and no
+ * official scoring here.
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import * as fs from 'fs';
+import * as os from 'os';
 import * as path from 'path';
 import { MemoryManager } from "../../src/memory_manager";
-import type { MemoryRecord } from "../../src/types";
 
 interface BenchmarkQuestion {
-  id: string;
-  test_id: string;
-  scenario: string;
+  id?: string;
+  test_id?: string;
+  scenario?: string;
+  category?: string;
   question: string;
-  expected: string;
-  fact: string;
+  expected?: string;
+  answer?: string;
+  ground_truth?: string;
+  fact?: string;
 }
 
 interface BenchmarkFact {
   test_id: string;
   content: string;
-  scenario: string;
-  timestamp: string;
+  scenario?: string;
+  category?: string;
+  timestamp?: string;
+  created_at?: string;
+}
+
+interface ScenarioStats {
+  total: number;
+  hits: number;
+  hitRate: number;
 }
 
 interface BenchmarkResult {
   total: number;
-  correct: number;
-  accuracy: number;
-  byScenario: Record<string, { total: number; correct: number; accuracy: number }>;
+  hits: number;
+  hitRate: number;
+  byScenario: Record<string, ScenarioStats>;
 }
+
+const TOP_K = 5;
 
 class BenchmarkRunner {
   private workspace: string;
-  private dataDir: string;
   private manager: MemoryManager | null = null;
-  private storedFacts: Array<{ content: string; scenario: string }> = [];
 
-  constructor(dataDir: string, workspace: string) {
-    this.dataDir = dataDir;
+  constructor(workspace: string) {
     this.workspace = workspace;
   }
 
@@ -54,13 +75,11 @@ class BenchmarkRunner {
 
     const facts: BenchmarkFact[] = JSON.parse(fs.readFileSync(factsFile, 'utf-8'));
 
-    this.storedFacts = [];
     for (const fact of facts) {
-      const content = fact.content || (fact as any).text || "";
-      const scenario = fact.scenario || (fact as any).category || "general";
-      this.storedFacts.push({ content, scenario });
+      const content = fact.content || "";
+      const scenario = fact.scenario || fact.category || "general";
       this.manager.store(content, "episodic", [scenario], {
-        test_id: fact.test_id, timestamp: fact.timestamp || (fact as any).created_at,
+        test_id: fact.test_id, timestamp: fact.timestamp || fact.created_at,
       });
     }
 
@@ -69,74 +88,55 @@ class BenchmarkRunner {
 
   async runQuestions(datasetFile: string): Promise<BenchmarkResult> {
     if (!this.manager) throw new Error('Manager not initialized');
-    
+
+    // The index is otherwise built lazily on a timer that a sync test loop
+    // never yields to; build it explicitly after all facts are loaded so the
+    // retrieval path is deterministic.
+    this.manager.buildIndex();
+
     const questions: BenchmarkQuestion[] = JSON.parse(fs.readFileSync(datasetFile, 'utf-8'));
-    const byScenario: Record<string, { total: number; correct: number }> = {};
-    
+    const byScenario: Record<string, { total: number; hits: number }> = {};
+
     for (const q of questions) {
-      // Use scenario, category, or "general" as key
-      const scenario = q.scenario || (q as any).category || "general";
+      const scenario = q.scenario || q.category || "general";
       if (!byScenario[scenario]) {
-        byScenario[scenario] = { total: 0, correct: 0 };
+        byScenario[scenario] = { total: 0, hits: 0 };
       }
       byScenario[scenario].total++;
-      
-      // Normalize: expected may be in "expected", "answer", or "ground_truth"
-      const expected = q.expected || (q as any).answer || (q as any).ground_truth || "";
 
-      // Search using fact content (most reliable match)
-      const results = this.manager.search(q.fact, "episodic", 5);
+      // Expected answer may live under any of the three fixture field names.
+      const expected = q.expected || q.answer || q.ground_truth || "";
 
-      // Check if any result matches
-      let found = false;
-      for (const result of results) {
-        const content = (result as any).content || "";
-        if (!content) continue;
+      // Retrieve with the question text only — no gold fact / answer in the
+      // query, and no fallback that credits a keyword found elsewhere.
+      const results = this.manager.search(q.question, "episodic", TOP_K);
 
-        // Check if expected answer or fact is in the content
-        if (expected && content.toLowerCase().includes(expected.toLowerCase())) {
-          found = true; break;
-        }
-        if (content.toLowerCase().includes(q.fact.toLowerCase())) {
-          found = true; break;
-        }
-      }
-
-      // Also try fallback: keyword match from question against stored facts
-      if (!found) {
-        const keywords = q.question.toLowerCase().replace(/[?.,!]/g, "").split(" ")
-          .filter((w: string) => w.length > 3 && !["what", "which", "where", "when", "who", "how", "does", "have", "they", "their", "this", "that", "with", "from", "about", "there", "think", "user", "love", "like", "know", "want", "need"].includes(w));
-        for (const kw of keywords) {
-          if (this.storedFacts.some((f) => f.content.toLowerCase().includes(kw))) {
-            found = true; break;
-          }
-        }
-      }
-
-      if (found) {
-        byScenario[scenario].correct++;
-      }
+      const hit = results.some((result) => {
+        const content = String((result as { content?: unknown }).content ?? "");
+        return expected !== "" && content.toLowerCase().includes(expected.toLowerCase());
+      });
+      if (hit) byScenario[scenario].hits++;
     }
-    
+
     // Calculate totals
     let total = 0;
-    let correct = 0;
-    const scenarioResults: Record<string, { total: number; correct: number; accuracy: number }> = {};
-    
+    let hits = 0;
+    const scenarioResults: Record<string, ScenarioStats> = {};
+
     for (const [scenario, stats] of Object.entries(byScenario)) {
       total += stats.total;
-      correct += stats.correct;
+      hits += stats.hits;
       scenarioResults[scenario] = {
         total: stats.total,
-        correct: stats.correct,
-        accuracy: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0,
+        hits: stats.hits,
+        hitRate: stats.total > 0 ? (stats.hits / stats.total) * 100 : 0,
       };
     }
-    
+
     return {
       total,
-      correct,
-      accuracy: total > 0 ? (correct / total) * 100 : 0,
+      hits,
+      hitRate: total > 0 ? (hits / total) * 100 : 0,
       byScenario: scenarioResults,
     };
   }
@@ -148,87 +148,192 @@ class BenchmarkRunner {
   }
 }
 
-describe('Memory Benchmarks', () => {
-  const baseDir = path.join(process.cwd(), 'data');
-  
-  describe('ConvoMem Benchmark', () => {
-    const dataDir = path.join(baseDir, 'convomem');
-    const factsFile = path.join(dataDir, 'facts.json');
-    const datasetFile = path.join(dataDir, 'dataset.json');
-    
-    it('should run convomem benchmark', async () => {
-      const runner = new BenchmarkRunner(dataDir, '/tmp/claw-mem-benchmark-convomem');
-      await runner.init();
-      
-      const factsCount = await runner.loadFacts(factsFile);
-      console.log(`\n[ConvoMem] Loaded ${factsCount} facts`);
-      
-      const result = await runner.runQuestions(datasetFile);
-      console.log(`[ConvoMem] Results: ${result.correct}/${result.total} = ${result.accuracy.toFixed(2)}%`);
-      
-      for (const [scenario, stats] of Object.entries(result.byScenario)) {
-        console.log(`[ConvoMem] ${scenario}: ${stats.correct}/${stats.total} = ${stats.accuracy.toFixed(2)}%`);
-      }
-      
-      await runner.cleanup();
+function makeTempDir(tag: string): string {
+  return fs.mkdtempSync(path.join(os.tmpdir(), `claw-mem-benchmark-${tag}-`));
+}
 
-      // v7.11: validate the benchmark output on the dedicated bench path —
-      // printing alone is not a check. 60% is the threshold documented above.
-      expect(result.total).toBeGreaterThan(0);
-      expect(result.accuracy).toBeGreaterThanOrEqual(60);
-      console.log(`[ConvoMem] Accuracy: ${result.accuracy}%`); // Actual accuracy;
+describe('Synthetic memory-benchmark smoke tests (retrieval hit@5)', () => {
+  const baseDir = path.join(process.cwd(), 'data');
+
+  describe('ConvoMem', () => {
+    it('retrieves the expected answer in the top 5', async () => {
+      const workspace = makeTempDir('convomem');
+      try {
+        const runner = new BenchmarkRunner(workspace);
+        await runner.init();
+
+        const factsCount = await runner.loadFacts(path.join(baseDir, 'convomem', 'facts.json'));
+        console.log(`\n[ConvoMem] Loaded ${factsCount} facts`);
+
+        const result = await runner.runQuestions(path.join(baseDir, 'convomem', 'dataset.json'));
+        console.log(`[ConvoMem] Retrieval hit@${TOP_K}: ${result.hits}/${result.total} = ${result.hitRate.toFixed(1)}%`);
+
+        for (const [scenario, stats] of Object.entries(result.byScenario)) {
+          console.log(`[ConvoMem] ${scenario}: ${stats.hits}/${stats.total} = ${stats.hitRate.toFixed(1)}%`);
+        }
+
+        await runner.cleanup();
+
+        // Regression threshold for the synthetic fixture (measured 41.0% on
+        // v8.0.1 with the corrected question-only protocol).
+        expect(result.total).toBeGreaterThan(0);
+        expect(result.hitRate).toBeGreaterThanOrEqual(35);
+      } finally {
+        fs.rmSync(workspace, { recursive: true, force: true });
+      }
     }, 300000);
   });
-  
-  describe('LoCoMo Benchmark', () => {
-    const dataDir = path.join(baseDir, 'locomo');
-    const factsFile = path.join(dataDir, 'facts.json');
-    const datasetFile = path.join(dataDir, 'qa_pairs.json');
-    
-    it('should run locomo benchmark', async () => {
-      const runner = new BenchmarkRunner(dataDir, '/tmp/claw-mem-benchmark-locomo');
-      await runner.init();
-      
-      const factsCount = await runner.loadFacts(factsFile);
-      console.log(`\n[LoCoMo] Loaded ${factsCount} facts`);
-      
-      const result = await runner.runQuestions(datasetFile);
-      console.log(`[LoCoMo] Results: ${result.correct}/${result.total} = ${result.accuracy.toFixed(2)}%`);
-      
-      for (const [scenario, stats] of Object.entries(result.byScenario)) {
-        console.log(`[LoCoMo] ${scenario}: ${stats.correct}/${stats.total} = ${stats.accuracy.toFixed(2)}%`);
+
+  describe('LoCoMo', () => {
+    it('retrieves the expected answer in the top 5', async () => {
+      const workspace = makeTempDir('locomo');
+      try {
+        const runner = new BenchmarkRunner(workspace);
+        await runner.init();
+
+        const factsCount = await runner.loadFacts(path.join(baseDir, 'locomo', 'facts.json'));
+        console.log(`\n[LoCoMo] Loaded ${factsCount} facts`);
+
+        const result = await runner.runQuestions(path.join(baseDir, 'locomo', 'qa_pairs.json'));
+        console.log(`[LoCoMo] Retrieval hit@${TOP_K}: ${result.hits}/${result.total} = ${result.hitRate.toFixed(1)}%`);
+
+        for (const [scenario, stats] of Object.entries(result.byScenario)) {
+          console.log(`[LoCoMo] ${scenario}: ${stats.hits}/${stats.total} = ${stats.hitRate.toFixed(1)}%`);
+        }
+
+        await runner.cleanup();
+
+        // Regression threshold for the synthetic fixture (measured 20.0% on
+        // v8.0.1 with the corrected question-only protocol).
+        expect(result.total).toBeGreaterThan(0);
+        expect(result.hitRate).toBeGreaterThanOrEqual(15);
+      } finally {
+        fs.rmSync(workspace, { recursive: true, force: true });
       }
-      
-      await runner.cleanup();
-      
-      // Expect at least 50% accuracy
-      console.log(`[LoCoMo] Actual accuracy: ${result.accuracy}%`);
     }, 300000);
   });
-  
-  describe('LongMemEval Benchmark', () => {
-    const dataDir = path.join(baseDir, 'longmemeval');
-    const factsFile = path.join(dataDir, 'facts.json');
-    const datasetFile = path.join(dataDir, 'test_data.json');
-    
-    it('should run longmemeval benchmark', async () => {
-      const runner = new BenchmarkRunner(dataDir, '/tmp/claw-mem-benchmark-longmemeval');
-      await runner.init();
-      
-      const factsCount = await runner.loadFacts(factsFile);
-      console.log(`\n[LongMemEval] Loaded ${factsCount} facts`);
-      
-      const result = await runner.runQuestions(datasetFile);
-      console.log(`[LongMemEval] Results: ${result.correct}/${result.total} = ${result.accuracy.toFixed(2)}%`);
-      
-      for (const [scenario, stats] of Object.entries(result.byScenario)) {
-        console.log(`[LongMemEval] ${scenario}: ${stats.correct}/${stats.total} = ${stats.accuracy.toFixed(2)}%`);
+
+  describe('LongMemEval', () => {
+    it('retrieves the expected answer in the top 5', async () => {
+      const workspace = makeTempDir('longmemeval');
+      try {
+        const runner = new BenchmarkRunner(workspace);
+        await runner.init();
+
+        const factsCount = await runner.loadFacts(path.join(baseDir, 'longmemeval', 'facts.json'));
+        console.log(`\n[LongMemEval] Loaded ${factsCount} facts`);
+
+        const result = await runner.runQuestions(path.join(baseDir, 'longmemeval', 'test_data.json'));
+        console.log(`[LongMemEval] Retrieval hit@${TOP_K}: ${result.hits}/${result.total} = ${result.hitRate.toFixed(1)}%`);
+
+        for (const [scenario, stats] of Object.entries(result.byScenario)) {
+          console.log(`[LongMemEval] ${scenario}: ${stats.hits}/${stats.total} = ${stats.hitRate.toFixed(1)}%`);
+        }
+
+        await runner.cleanup();
+
+        // Regression threshold for the synthetic fixture (measured 47.6% on
+        // v8.0.1 with the corrected question-only protocol).
+        expect(result.total).toBeGreaterThan(0);
+        expect(result.hitRate).toBeGreaterThanOrEqual(40);
+      } finally {
+        fs.rmSync(workspace, { recursive: true, force: true });
       }
-      
-      await runner.cleanup();
-      
-      // Expect at least 40% accuracy (longer context is harder)
-      console.log(`[LongMemEval] Actual accuracy: ${result.accuracy}%`);
     }, 300000);
+  });
+
+  describe('scoring guards', () => {
+    function writeFixture(
+      dir: string,
+      facts: Array<Record<string, unknown>>,
+      questions: Array<Record<string, unknown>>,
+    ): { factsFile: string; datasetFile: string } {
+      const factsFile = path.join(dir, 'facts.json');
+      const datasetFile = path.join(dir, 'dataset.json');
+      fs.writeFileSync(factsFile, JSON.stringify(facts), 'utf-8');
+      fs.writeFileSync(datasetFile, JSON.stringify(questions), 'utf-8');
+      return { factsFile, datasetFile };
+    }
+
+    it('does not credit a keyword match when the expected answer is not retrieved', async () => {
+      const fixtureDir = makeTempDir('clean-keyword-fixture');
+      const workspace = makeTempDir('clean-keyword-ws');
+      try {
+        const { factsFile, datasetFile } = writeFixture(
+          fixtureDir,
+          [{
+            test_id: 't1',
+            content: 'The user loves hiking every weekend',
+            scenario: 'single_turn',
+            timestamp: '2026-06-29T10:00:00.000Z',
+          }],
+          [{
+            id: 'q1',
+            test_id: 't1',
+            scenario: 'single_turn',
+            question: 'What does the user love about hiking?',
+            expected: 'mountains',
+            fact: 'The user loves hiking in the mountains',
+          }],
+        );
+
+        const runner = new BenchmarkRunner(workspace);
+        await runner.init();
+        await runner.loadFacts(factsFile);
+        const result = await runner.runQuestions(datasetFile);
+
+        // The question keyword "hiking" is present in the stored fact, but the
+        // expected answer "mountains" is not in the retrieved content.
+        expect(result.total).toBe(1);
+        expect(result.hits).toBe(0);
+        expect(result.hitRate).toBe(0);
+
+        await runner.cleanup();
+      } finally {
+        fs.rmSync(fixtureDir, { recursive: true, force: true });
+        fs.rmSync(workspace, { recursive: true, force: true });
+      }
+    });
+
+    it('queries with the question text only, never the gold fact', async () => {
+      const fixtureDir = makeTempDir('question-only-fixture');
+      const workspace = makeTempDir('question-only-ws');
+      const spy = vi.spyOn(MemoryManager.prototype, 'search');
+      try {
+        const { factsFile, datasetFile } = writeFixture(
+          fixtureDir,
+          [{
+            test_id: 't1',
+            content: 'The user loves hiking every weekend',
+            scenario: 'single_turn',
+            timestamp: '2026-06-29T10:00:00.000Z',
+          }],
+          [{
+            id: 'q1',
+            test_id: 't1',
+            scenario: 'single_turn',
+            question: 'What does the user love about hiking?',
+            expected: 'hiking',
+            fact: 'The user loves hiking every weekend',
+          }],
+        );
+
+        const runner = new BenchmarkRunner(workspace);
+        await runner.init();
+        await runner.loadFacts(factsFile);
+        await runner.runQuestions(datasetFile);
+
+        expect(spy).toHaveBeenCalled();
+        expect(spy.mock.calls.map((call) => call[0])).toEqual([
+          'What does the user love about hiking?',
+        ]);
+
+        await runner.cleanup();
+      } finally {
+        spy.mockRestore();
+        fs.rmSync(fixtureDir, { recursive: true, force: true });
+        fs.rmSync(workspace, { recursive: true, force: true });
+      }
+    });
   });
 });
