@@ -199,38 +199,55 @@ export class HybridRetriever {
 
   /**
    * Merge and deduplicate results by ID.
-   * Keeps the result with higher score when duplicates are found.
+   *
+   * Both channel scores are preserved on the merged result (`channelScores`),
+   * so the fusion step can normalize each channel independently and join by
+   * id (issue #53). The highest raw score is kept in `score` and `source`
+   * becomes descriptive (`hybrid` when both channels hit).
    */
   private mergeAndDedupe(
     semantic: RetrievalResult[],
     keyword: RetrievalResult[],
   ): RetrievalResult[] {
-    const byId = new Map<string, RetrievalResult>();
+    type Entry = { base: RetrievalResult; semantic?: number; keyword?: number };
+    const byId = new Map<string, Entry>();
 
-    // Add semantic results
+    // Semantic results first: they supply the record text/metadata.
     for (const r of semantic) {
-      const existing = byId.get(r.id);
-      if (!existing || (r.score ?? 0) > (existing.score ?? 0)) {
-        byId.set(r.id, r);
+      const cur = byId.get(r.id);
+      const score = r.score ?? 0;
+      if (!cur) {
+        byId.set(r.id, { base: r, semantic: score });
+      } else if (score > (cur.semantic ?? -Infinity)) {
+        cur.semantic = score;
       }
     }
 
-    // Add keyword results (may update existing if score is higher)
+    // Keyword results: only record the keyword score, never overwrite text.
     for (const r of keyword) {
-      const existing = byId.get(r.id);
-      if (!existing) {
-        byId.set(r.id, r);
-      } else if ((r.score ?? 0) > (existing.score ?? 0)) {
-        // Update score but preserve semantic source info
-        byId.set(r.id, {
-          ...existing,
-          score: r.score,
-          source: "hybrid", // Mark as hybrid source
-        });
+      const cur = byId.get(r.id);
+      const score = r.score ?? 0;
+      if (!cur) {
+        byId.set(r.id, { base: r, keyword: score });
+      } else {
+        cur.keyword = Math.max(cur.keyword ?? -Infinity, score);
       }
     }
 
-    return [...byId.values()];
+    return [...byId.values()].map(({ base, semantic: sem, keyword: kw }) => {
+      const hasSem = sem !== undefined;
+      const hasKw = kw !== undefined;
+      const best = Math.max(hasSem ? sem! : -Infinity, hasKw ? kw! : -Infinity);
+      return {
+        ...base,
+        score: Number.isFinite(best) ? best : base.score ?? 0,
+        source: hasSem && hasKw ? "hybrid" : base.source ?? (hasSem ? "semantic" : "keyword"),
+        channelScores: {
+          ...(hasSem ? { semantic: sem } : {}),
+          ...(hasKw ? { keyword: kw } : {}),
+        },
+      };
+    });
   }
 
   /**

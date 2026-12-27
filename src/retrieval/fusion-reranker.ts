@@ -72,9 +72,27 @@ export class FusionReranker {
 
     const cfg = configOverride ? { ...this.config, ...configOverride } : this.config;
 
-    // 1. Separate semantic and keyword results
-    const semanticResults = results.filter((r) => r.source === "semantic");
-    const keywordResults = results.filter((r) => r.source === "keyword");
+    // 1. Split into per-channel pools. When the merged results carry
+    // `channelScores` (issue #53), normalize each channel over its own pool
+    // from the preserved raw scores; otherwise fall back to `source`/`score`.
+    // The fallback also covers mixed inputs (a result without channelScores
+    // alongside ones with them).
+    const semanticResults: RetrievalResult[] = [];
+    const keywordResults: RetrievalResult[] = [];
+    for (const r of results) {
+      const sem = r.channelScores
+        ? r.channelScores.semantic
+        : r.source === "semantic"
+          ? r.score
+          : undefined;
+      const kw = r.channelScores
+        ? r.channelScores.keyword
+        : r.source === "keyword"
+          ? r.score
+          : undefined;
+      if (sem !== undefined) semanticResults.push({ ...r, score: sem });
+      if (kw !== undefined) keywordResults.push({ ...r, score: kw });
+    }
 
     // 2. Normalize scores to [0, 1] range
     const semanticNorm = this.normalizeScores(semanticResults, cfg.normalization);
