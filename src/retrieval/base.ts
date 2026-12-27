@@ -28,6 +28,13 @@ export interface RetrievalResult {
   timestamp?: string;
   /** v7.5.0 (ADR-002): retention score carried for three-way fusion */
   retention?: number;
+  /**
+   * Raw per-channel scores preserved across the semantic/keyword merge
+   * (issue #53). `HybridRetriever.mergeAndDedupe` records both channel scores
+   * here, and `FusionReranker` normalizes each channel over its own pool and
+   * joins them by id. `score`/`source` stay descriptive.
+   */
+  channelScores?: { semantic?: number; keyword?: number };
 }
 
 /**
