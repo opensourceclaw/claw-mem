@@ -34,12 +34,18 @@ def make_client(api, base_url, api_key, model, thinking_disabled=True):
                 with urllib.request.urlopen(req, timeout=180, context=ctx) as r:
                     return json.load(r)
             except Exception as e:  # noqa: BLE001
-                body = ""
+                err_body = ""
                 try:
-                    body = e.read().decode("utf-8", "replace")[:300]  # type: ignore[attr-defined]
+                    err_body = e.read().decode("utf-8", "replace")[:300]  # type: ignore[attr-defined]
                 except Exception:  # noqa: BLE001
                     pass
-                last_err = f"{e} {body}".strip()
+                last_err = f"{e} {err_body}".strip()
+                # A 4xx (other than timeout/rate-limit) will never succeed on
+                # retry — fail fast so provider content-moderation rejections
+                # (e.g. DataInspectionFailed) do not burn 5 backoff sleeps.
+                code = getattr(e, "code", None)
+                if isinstance(code, int) and 400 <= code < 500 and code not in (408, 429):
+                    raise RuntimeError(f"LLM call failed: {last_err}") from e
                 time.sleep(1.5 * (attempt + 1))
         raise RuntimeError(f"LLM call failed: {last_err}")
 

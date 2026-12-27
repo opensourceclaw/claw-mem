@@ -1,0 +1,3693 @@
+{
+  "meta": {
+    "benchmark": "MemoryAgentBench (HUST-AI-HYZ)",
+    "harness": "benchmarks/memoryagentbench/run.py",
+    "clawMemVersion": "8.0.1",
+    "clawMemCommit": "11e81f96b6f110949b05d6ec92c5c80bcccf8a7a",
+    "datasetConfigFile": "/Users/petercheng/workspace/benchmark/MemoryAgentBench/configs/data_conf/Accurate_Retrieval/Ruler/QA/Ruler_qa1_197k.yaml",
+    "generatedAt": "2026-12-27T21:50:34+0800",
+    "maxQueries": 0,
+    "maxContexts": null
+  },
+  "summary": {
+    "sub_dataset": "ruler_qa1_197K",
+    "dataset_config_used": {
+      "dataset": "Accurate_Retrieval",
+      "chunk_size": 4096,
+      "debug": false,
+      "seed": 42,
+      "context_max_length": 220000,
+      "sub_dataset": "ruler_qa1_197K",
+      "generation_max_length": 50,
+      "test_files": "",
+      "demo_files": "",
+      "use_chat_template": true,
+      "max_test_samples": 100,
+      "shots": 0,
+      "tag": null
+    },
+    "n_contexts": 1,
+    "n_queries": 100,
+    "topk": 10,
+    "reader": {
+      "provider": "bailian-token-plan",
+      "model": "qwen3.8-flash",
+      "temperature": 0
+    },
+    "primary_metric": "substring_exact_match",
+    "primary_score_pct": 64.0,
+    "metrics_avg_pct": {
+      "exact_match": 52.0,
+      "f1": 62.54,
+      "rougeL_f1": 64.13,
+      "rougeL_recall": 68.58,
+      "rougeLsum_f1": 64.13,
+      "rougeLsum_recall": 68.58,
+      "substring_exact_match": 64.0
+    },
+    "errors": 0,
+    "success_only_primary_score_pct": 64.0,
+    "flexible_exact_match_pct": null,
+    "tokens": {
+      "input": 3895087,
+      "output": 567
+    },
+    "timing_ms": {
+      "search_avg": 4.181,
+      "search_p50": 4.006,
+      "search_p95": 5.514,
+      "reader_avg": 3031.7,
+      "reader_p50": 2819.6,
+      "reader_p95": 7125.8
+    },
+    "memory": {
+      "chunks_total": 50,
+      "stored_total": 50,
+      "failed_total": 0,
+      "construction_ms_per_context": 718.2,
+      "construction_ms_max": 718.205,
+      "index_build_ms_avg": 90.3
+    }
+  },
+  "contexts": [
+    {
+      "id": "0",
+      "chunks": 50,
+      "stored": 50,
+      "failed": 0,
+      "storeTotalMs": 619.218,
+      "avgStoreMs": 12.359,
+      "indexBuildMs": 90.266,
+      "memoryConstructionMs": 718.205,
+      "episodicCount": 50,
+      "bm25DocCount": 50
+    }
+  ],
+  "queries": [
+    {
+      "context_id": "0",
+      "query_id": 0,
+      "qa_pair_id": "ruler_qa1_197K_no0",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: In what country is Normandy located?",
+      "answer": [
+        "France",
+        "France",
+        "France",
+        "France"
+      ],
+      "output": "France",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "France",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35232,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2856.0,
+      "searchMs": 4.684
+    },
+    {
+      "context_id": "0",
+      "query_id": 1,
+      "qa_pair_id": "ruler_qa1_197K_no1",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When were the Normans in Normandy?",
+      "answer": [
+        "10th and 11th centuries",
+        "in the 10th and 11th centuries",
+        "10th and 11th centuries",
+        "10th and 11th centuries"
+      ],
+      "output": "10th and 11th centuries",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "10th and 11th centuries",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43505,
+        "output_tokens": 9,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3103.7,
+      "searchMs": 4.992
+    },
+    {
+      "context_id": "0",
+      "query_id": 2,
+      "qa_pair_id": "ruler_qa1_197K_no2",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: From which countries did the Norse originate?",
+      "answer": [
+        "Denmark, Iceland and Norway",
+        "Denmark, Iceland and Norway",
+        "Denmark, Iceland and Norway",
+        "Denmark, Iceland and Norway"
+      ],
+      "output": "Scandinavia and northern Europe",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.25,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.25,
+        "rougeL_recall": 0.25,
+        "rougeLsum_f1": 0.25,
+        "rougeLsum_recall": 0.25
+      },
+      "parsed_output": "Scandinavia and northern Europe",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39354,
+        "output_tokens": 6,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2916.1,
+      "searchMs": 4.111
+    },
+    {
+      "context_id": "0",
+      "query_id": 3,
+      "qa_pair_id": "ruler_qa1_197K_no3",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was the Norse leader?",
+      "answer": [
+        "Rollo",
+        "Rollo",
+        "Rollo",
+        "Rollo"
+      ],
+      "output": "Bohemond",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Bohemond",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39344,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2195.5,
+      "searchMs": 3.877
+    },
+    {
+      "context_id": "0",
+      "query_id": 4,
+      "qa_pair_id": "ruler_qa1_197K_no4",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What century did the Normans first gain their separate identity?",
+      "answer": [
+        "10th century",
+        "the first half of the 10th century",
+        "10th",
+        "10th"
+      ],
+      "output": "10th century",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "10th century",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43362,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2419.4,
+      "searchMs": 3.976
+    },
+    {
+      "context_id": "0",
+      "query_id": 5,
+      "qa_pair_id": "ruler_qa1_197K_no5",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was the duke in the battle of Hastings?",
+      "answer": [
+        "William the Conqueror",
+        "William the Conqueror",
+        "William the Conqueror"
+      ],
+      "output": "Duke William II of Normandy",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.28571428571428575,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.25,
+        "rougeL_recall": 0.3333333333333333,
+        "rougeLsum_f1": 0.25,
+        "rougeLsum_recall": 0.3333333333333333
+      },
+      "parsed_output": "Duke William II of Normandy",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 41903,
+        "output_tokens": 7,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1828.3,
+      "searchMs": 4
+    },
+    {
+      "context_id": "0",
+      "query_id": 6,
+      "qa_pair_id": "ruler_qa1_197K_no6",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who ruled the duchy of Normandy",
+      "answer": [
+        "Richard I",
+        "Richard I",
+        "Richard I"
+      ],
+      "output": "The dukes of Normandy",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "The dukes of Normandy",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 42058,
+        "output_tokens": 6,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3075.4,
+      "searchMs": 4.032
+    },
+    {
+      "context_id": "0",
+      "query_id": 7,
+      "qa_pair_id": "ruler_qa1_197K_no7",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What religion were the Normans",
+      "answer": [
+        "Catholic",
+        "Catholic orthodoxy",
+        "Catholic"
+      ],
+      "output": "Christianity",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Christianity",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 362,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 43008,
+        "prompt_tokens_details": {
+          "cached_tokens": 43008
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3658.7,
+      "searchMs": 4.052
+    },
+    {
+      "context_id": "0",
+      "query_id": 8,
+      "qa_pair_id": "ruler_qa1_197K_no8",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What is the original meaning of the word Norman?",
+      "answer": [
+        "Viking",
+        "Norseman, Viking",
+        "Norseman, Viking"
+      ],
+      "output": "Norseman",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 0.5,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 0.5
+      },
+      "parsed_output": "Norseman",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 26903,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3240.2,
+      "searchMs": 4.057
+    },
+    {
+      "context_id": "0",
+      "query_id": 9,
+      "qa_pair_id": "ruler_qa1_197K_no9",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When was the Latin version of the word Norman first recorded?",
+      "answer": [
+        "9th century",
+        "9th century",
+        "9th century"
+      ],
+      "output": "1066",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "1066",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 26843,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3036.5,
+      "searchMs": 4.141
+    },
+    {
+      "context_id": "0",
+      "query_id": 10,
+      "qa_pair_id": "ruler_qa1_197K_no10",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When was the Duchy of Normandy founded?",
+      "answer": [
+        "911",
+        "911",
+        "911"
+      ],
+      "output": "911",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "911",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 26741,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15360,
+        "prompt_tokens_details": {
+          "cached_tokens": 15360
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2604.0,
+      "searchMs": 4.081
+    },
+    {
+      "context_id": "0",
+      "query_id": 11,
+      "qa_pair_id": "ruler_qa1_197K_no11",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who did Rollo sign the treaty of Saint-Clair-sur-Epte with?",
+      "answer": [
+        "King Charles III",
+        "King Charles III",
+        "King Charles III"
+      ],
+      "output": "King Charles III of West Francia",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "King Charles III of West Francia",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43278,
+        "output_tokens": 6,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3438.4,
+      "searchMs": 5.325
+    },
+    {
+      "context_id": "0",
+      "query_id": 12,
+      "qa_pair_id": "ruler_qa1_197K_no12",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What river originally bounded the Duchy",
+      "answer": [
+        "Seine",
+        "Epte",
+        "Seine"
+      ],
+      "output": "Epte",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Epte",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43450,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2537.5,
+      "searchMs": 6.375
+    },
+    {
+      "context_id": "0",
+      "query_id": 13,
+      "qa_pair_id": "ruler_qa1_197K_no13",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who upon arriving gave the original viking settlers a common identity?",
+      "answer": [
+        "Rollo",
+        "Rollo",
+        "Rollo"
+      ],
+      "output": "Rollo",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Rollo",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43233,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1915.5,
+      "searchMs": 3.869
+    },
+    {
+      "context_id": "0",
+      "query_id": 14,
+      "qa_pair_id": "ruler_qa1_197K_no14",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What was the Norman religion?",
+      "answer": [
+        "Catholicism",
+        "Catholicism",
+        "Catholicism"
+      ],
+      "output": "Catholicism",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Catholicism",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43370,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3261.4,
+      "searchMs": 3.816
+    },
+    {
+      "context_id": "0",
+      "query_id": 15,
+      "qa_pair_id": "ruler_qa1_197K_no15",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What part of France were the Normans located?",
+      "answer": [
+        "north",
+        "the north",
+        "north"
+      ],
+      "output": "Normandy",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Normandy",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43442,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2186.1,
+      "searchMs": 3.803
+    },
+    {
+      "context_id": "0",
+      "query_id": 16,
+      "qa_pair_id": "ruler_qa1_197K_no16",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What was one of the Norman's major exports?",
+      "answer": [
+        "fighting horsemen",
+        "fighting horsemen",
+        "fighting horsemen"
+      ],
+      "output": "One of the Norman's major exports was **cavalry** (specifically, they established an English cavalry force).",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "One of the Norman's major exports was **cavalry** (specifically, they established an English cavalry force).",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39396,
+        "output_tokens": 24,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3091.9,
+      "searchMs": 3.852
+    },
+    {
+      "context_id": "0",
+      "query_id": 17,
+      "qa_pair_id": "ruler_qa1_197K_no17",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was the Normans' main enemy in Italy, the Byzantine Empire and Armenia?",
+      "answer": [
+        "Seljuk Turks",
+        "the Pechenegs, the Bulgars, and especially the Seljuk Turks",
+        "the Seljuk Turks"
+      ],
+      "output": "The Seljuk Turks",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "The Seljuk Turks",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35197,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3418.0,
+      "searchMs": 3.939
+    },
+    {
+      "context_id": "0",
+      "query_id": 18,
+      "qa_pair_id": "ruler_qa1_197K_no18",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When did Herve serve as a Byzantine general?",
+      "answer": [
+        "1050s",
+        "in the 1050s",
+        "in the 1050s"
+      ],
+      "output": "1050s",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "1050s",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39331,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2180.5,
+      "searchMs": 3.901
+    },
+    {
+      "context_id": "0",
+      "query_id": 19,
+      "qa_pair_id": "ruler_qa1_197K_no19",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When did Robert Crispin go up against the Turks?",
+      "answer": [
+        "1060s",
+        "In the 1060s",
+        "In the 1060s"
+      ],
+      "output": "1060s",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "1060s",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43411,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3914.6,
+      "searchMs": 3.943
+    },
+    {
+      "context_id": "0",
+      "query_id": 20,
+      "qa_pair_id": "ruler_qa1_197K_no20",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who ruined Roussel de Bailleul's plans for an independent state?",
+      "answer": [
+        "Alexius Komnenos",
+        "Alexius Komnenos",
+        "Alexius Komnenos"
+      ],
+      "output": "the Byzantine general Alexius Komnenos",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.5714285714285715,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.5714285714285715,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "the Byzantine general Alexius Komnenos",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39222,
+        "output_tokens": 9,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1956.4,
+      "searchMs": 3.881
+    },
+    {
+      "context_id": "0",
+      "query_id": 21,
+      "qa_pair_id": "ruler_qa1_197K_no21",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What was the name of the Norman castle?",
+      "answer": [
+        "Afranji",
+        "Afranji",
+        "Afranji"
+      ],
+      "output": "Trim Castle",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Trim Castle",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43437,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3962.6,
+      "searchMs": 3.838
+    },
+    {
+      "context_id": "0",
+      "query_id": 22,
+      "qa_pair_id": "ruler_qa1_197K_no22",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was the leader when the Franks entered the Euphrates valley?",
+      "answer": [
+        "Oursel",
+        "Oursel",
+        "Oursel"
+      ],
+      "output": "Oursel",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Oursel",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43552,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3048.8,
+      "searchMs": 3.849
+    },
+    {
+      "context_id": "0",
+      "query_id": 23,
+      "qa_pair_id": "ruler_qa1_197K_no23",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who did the Normans team up with in Anatolia?",
+      "answer": [
+        "Turkish forces",
+        "Turkish forces",
+        "Turkish forces"
+      ],
+      "output": "The Albanians",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "The Albanians",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43191,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1958.9,
+      "searchMs": 3.839
+    },
+    {
+      "context_id": "0",
+      "query_id": 24,
+      "qa_pair_id": "ruler_qa1_197K_no24",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What were the origins of the Raouliii family?",
+      "answer": [
+        "Norman mercenary",
+        "an Italo-Norman named Raoul",
+        "descended from an Italo-Norman named Raoul"
+      ],
+      "output": "Norman mercenary origin",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.8,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.8,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.8,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Norman mercenary origin",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43366,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2116.0,
+      "searchMs": 4.7
+    },
+    {
+      "context_id": "0",
+      "query_id": 25,
+      "qa_pair_id": "ruler_qa1_197K_no25",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What was the name of the count of Apulia",
+      "answer": [
+        "Robert Guiscard",
+        "Robert Guiscard",
+        "Robert Guiscard"
+      ],
+      "output": "Robert Guiscard",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Robert Guiscard",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39241,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3183.6,
+      "searchMs": 4.125
+    },
+    {
+      "context_id": "0",
+      "query_id": 26,
+      "qa_pair_id": "ruler_qa1_197K_no26",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When did Dyrrachium  fall to the Normans?",
+      "answer": [
+        "1082",
+        "February 1082",
+        "February 1082"
+      ],
+      "output": "February 1082",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "February 1082",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39260,
+        "output_tokens": 6,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2266.8,
+      "searchMs": 4.076
+    },
+    {
+      "context_id": "0",
+      "query_id": 27,
+      "qa_pair_id": "ruler_qa1_197K_no27",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: How many men were in Robert's army?",
+      "answer": [
+        "30,000",
+        "30,000",
+        "30,000"
+      ],
+      "output": "1,500",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "1,500",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43415,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3008.4,
+      "searchMs": 4.073
+    },
+    {
+      "context_id": "0",
+      "query_id": 28,
+      "qa_pair_id": "ruler_qa1_197K_no28",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Where did the Normans and Byzantines sign the peace treaty?",
+      "answer": [
+        "Deabolis",
+        "Deabolis",
+        "Deabolis"
+      ],
+      "output": "Deabolis",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Deabolis",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 37990,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1962.5,
+      "searchMs": 4.006
+    },
+    {
+      "context_id": "0",
+      "query_id": 29,
+      "qa_pair_id": "ruler_qa1_197K_no29",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was Robert's son?",
+      "answer": [
+        "Bohemond",
+        "Bohemond",
+        "Bohemond"
+      ],
+      "output": "Bohemond",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Bohemond",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43346,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2079.3,
+      "searchMs": 5.459
+    },
+    {
+      "context_id": "0",
+      "query_id": 30,
+      "qa_pair_id": "ruler_qa1_197K_no30",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What river was Petrela located by?",
+      "answer": [
+        "Deabolis",
+        "the river Deabolis",
+        "Deabolis"
+      ],
+      "output": "Deabolis",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Deabolis",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39359,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3214.8,
+      "searchMs": 3.758
+    },
+    {
+      "context_id": "0",
+      "query_id": 31,
+      "qa_pair_id": "ruler_qa1_197K_no31",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When did the Normans attack Dyrrachium?",
+      "answer": [
+        "1185",
+        "in 1185",
+        "1185"
+      ],
+      "output": "1081",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "1081",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43368,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2201.8,
+      "searchMs": 3.745
+    },
+    {
+      "context_id": "0",
+      "query_id": 32,
+      "qa_pair_id": "ruler_qa1_197K_no32",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What was the naval base called?",
+      "answer": [
+        "Dyrrachium",
+        "Dyrrachium",
+        "Dyrrachium"
+      ],
+      "output": "Blount Island Command",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Blount Island Command",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35253,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3153.7,
+      "searchMs": 3.793
+    },
+    {
+      "context_id": "0",
+      "query_id": 33,
+      "qa_pair_id": "ruler_qa1_197K_no33",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Where was Dyrrachium located?",
+      "answer": [
+        "the Adriatic",
+        "the Adriatic",
+        "Adriatic"
+      ],
+      "output": "Albania",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Albania",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39247,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3057.9,
+      "searchMs": 3.771
+    },
+    {
+      "context_id": "0",
+      "query_id": 34,
+      "qa_pair_id": "ruler_qa1_197K_no34",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who did Emma Marry?",
+      "answer": [
+        "King Ethelred II",
+        "Ethelred II",
+        "King Ethelred II"
+      ],
+      "output": "King Ethelred II of England",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.7499999999999999,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.7499999999999999,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.7499999999999999,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "King Ethelred II of England",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43385,
+        "output_tokens": 7,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2723.9,
+      "searchMs": 3.766
+    },
+    {
+      "context_id": "0",
+      "query_id": 35,
+      "qa_pair_id": "ruler_qa1_197K_no35",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was Emma's brother?",
+      "answer": [
+        "Duke Richard II",
+        "Duke Richard II",
+        "Duke Richard II"
+      ],
+      "output": "Duke Richard II of Normandy",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.7499999999999999,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.7499999999999999,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.7499999999999999,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Duke Richard II of Normandy",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43418,
+        "output_tokens": 7,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2335.3,
+      "searchMs": 3.785
+    },
+    {
+      "context_id": "0",
+      "query_id": 36,
+      "qa_pair_id": "ruler_qa1_197K_no36",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: To where did Ethelred flee?",
+      "answer": [
+        "Normandy",
+        "Normandy",
+        "Normandy"
+      ],
+      "output": "Normandy",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Normandy",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43450,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2263.9,
+      "searchMs": 3.788
+    },
+    {
+      "context_id": "0",
+      "query_id": 37,
+      "qa_pair_id": "ruler_qa1_197K_no37",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who kicked Ethelred out?",
+      "answer": [
+        "Sweyn Forkbeard",
+        "Sweyn Forkbeard",
+        "Sweyn Forkbeard"
+      ],
+      "output": "Sweyn Forkbeard",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Sweyn Forkbeard",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43515,
+        "output_tokens": 6,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2992.6,
+      "searchMs": 3.781
+    },
+    {
+      "context_id": "0",
+      "query_id": 38,
+      "qa_pair_id": "ruler_qa1_197K_no38",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was Edward the Confessor's half-brother?",
+      "answer": [
+        "Harthacnut",
+        "Harthacnut",
+        "Harthacnut"
+      ],
+      "output": "Harthacnut",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Harthacnut",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 42072,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2890.1,
+      "searchMs": 3.803
+    },
+    {
+      "context_id": "0",
+      "query_id": 39,
+      "qa_pair_id": "ruler_qa1_197K_no39",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When did Edward return?",
+      "answer": [
+        "1041",
+        "in 1041",
+        "1041"
+      ],
+      "output": "1041",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "1041",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39181,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6285.2,
+      "searchMs": 4.899
+    },
+    {
+      "context_id": "0",
+      "query_id": 40,
+      "qa_pair_id": "ruler_qa1_197K_no40",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who did Edward make archbishop of Canterbury?",
+      "answer": [
+        "Robert of Jumi\u00e8ges",
+        "Robert of Jumi\u00e8ges",
+        "Robert of Jumi\u00e8ges"
+      ],
+      "output": "Robert of Jumi\u00e8ges",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Robert of Jumi\u00e8ges",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39199,
+        "output_tokens": 6,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2339.4,
+      "searchMs": 4.098
+    },
+    {
+      "context_id": "0",
+      "query_id": 41,
+      "qa_pair_id": "ruler_qa1_197K_no41",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Where did Harold II die?",
+      "answer": [
+        "Battle of Hastings",
+        "the Battle of Hastings",
+        "at the Battle of Hastings"
+      ],
+      "output": "Battle of Hastings",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Battle of Hastings",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39179,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7153.3,
+      "searchMs": 3.957
+    },
+    {
+      "context_id": "0",
+      "query_id": 42,
+      "qa_pair_id": "ruler_qa1_197K_no42",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who killed Harold II?",
+      "answer": [
+        "William II",
+        "Duke William II",
+        "Duke William II"
+      ],
+      "output": "Duke William II of Normandy",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.7499999999999999,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.7499999999999999,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.7499999999999999,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Duke William II of Normandy",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43441,
+        "output_tokens": 7,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 9261.1,
+      "searchMs": 4.022
+    },
+    {
+      "context_id": "0",
+      "query_id": 43,
+      "qa_pair_id": "ruler_qa1_197K_no43",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When was the Battle of Hastings?",
+      "answer": [
+        "1066",
+        "In 1066",
+        "1066"
+      ],
+      "output": "1066",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "1066",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35041,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2050.4,
+      "searchMs": 4.018
+    },
+    {
+      "context_id": "0",
+      "query_id": 44,
+      "qa_pair_id": "ruler_qa1_197K_no44",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was the ruling class ahead of the Normans?",
+      "answer": [
+        "Anglo-Saxons",
+        "the Anglo-Saxons",
+        "Anglo-Saxons"
+      ],
+      "output": "Franks of the Carolingian dynasty",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.25,
+        "rougeL_recall": 0.3333333333333333,
+        "rougeLsum_f1": 0.25,
+        "rougeLsum_recall": 0.3333333333333333
+      },
+      "parsed_output": "Franks of the Carolingian dynasty",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39441,
+        "output_tokens": 8,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7125.8,
+      "searchMs": 4.032
+    },
+    {
+      "context_id": "0",
+      "query_id": 45,
+      "qa_pair_id": "ruler_qa1_197K_no45",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What was the Anglo-Norman language's final form?",
+      "answer": [
+        "Modern English",
+        "Modern English",
+        "Modern English"
+      ],
+      "output": "Modern English",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Modern English",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39232,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2104.2,
+      "searchMs": 4.045
+    },
+    {
+      "context_id": "0",
+      "query_id": 46,
+      "qa_pair_id": "ruler_qa1_197K_no46",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: In what year did the Norman's invade at Bannow Bay?",
+      "answer": [
+        "1169",
+        "1169",
+        "1169"
+      ],
+      "output": "1169",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "1169",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39274,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2826.4,
+      "searchMs": 5.514
+    },
+    {
+      "context_id": "0",
+      "query_id": 47,
+      "qa_pair_id": "ruler_qa1_197K_no47",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What country did the Normans invade in 1169?",
+      "answer": [
+        "Ireland",
+        "Ireland",
+        "Ireland"
+      ],
+      "output": "Ireland",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Ireland",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43391,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1931.5,
+      "searchMs": 5.522
+    },
+    {
+      "context_id": "0",
+      "query_id": 48,
+      "qa_pair_id": "ruler_qa1_197K_no48",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What culture did the Normans combine with in Ireland?",
+      "answer": [
+        "Irish",
+        "Irish",
+        "Irish"
+      ],
+      "output": "Irish culture",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Irish culture",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 27063,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2888.3,
+      "searchMs": 4.104
+    },
+    {
+      "context_id": "0",
+      "query_id": 49,
+      "qa_pair_id": "ruler_qa1_197K_no49",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was Margaret's brother?",
+      "answer": [
+        "Edgar",
+        "Edgar",
+        "Edgar Atheling"
+      ],
+      "output": "Based on the provided documents, there is no mention of a person named \"Margaret\" or her brother. The documents discuss various historical figures, scientific concepts, and political events (e.g., Benjamin Spock, Tamara de Lempicka,",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Based on the provided documents, there is no mention of a person named \"Margaret\" or her brother. The documents discuss various historical figures, scientific concepts, and political events (e.g., Benjamin Spock, Tamara de Lempicka,",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43179,
+        "output_tokens": 50,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3807.8,
+      "searchMs": 4.057
+    },
+    {
+      "context_id": "0",
+      "query_id": 50,
+      "qa_pair_id": "ruler_qa1_197K_no50",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was Margaret's husband?",
+      "answer": [
+        "King Malcolm III of Scotland",
+        "King Malcolm III",
+        "King Malcolm III"
+      ],
+      "output": "The provided documents do not mention a person named Margaret or her husband.",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "The provided documents do not mention a person named Margaret or her husband.",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43257,
+        "output_tokens": 14,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3144.1,
+      "searchMs": 4.078
+    },
+    {
+      "context_id": "0",
+      "query_id": 51,
+      "qa_pair_id": "ruler_qa1_197K_no51",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When was Scotland invaded by William?",
+      "answer": [
+        "1072",
+        "1072",
+        "1072"
+      ],
+      "output": "1072",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "1072",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43380,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2004.5,
+      "searchMs": 4.107
+    },
+    {
+      "context_id": "0",
+      "query_id": 52,
+      "qa_pair_id": "ruler_qa1_197K_no52",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was the hostage?",
+      "answer": [
+        "Duncan",
+        "Duncan",
+        "Duncan"
+      ],
+      "output": "Duncan",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Duncan",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 31138,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2649.2,
+      "searchMs": 4.088
+    },
+    {
+      "context_id": "0",
+      "query_id": 53,
+      "qa_pair_id": "ruler_qa1_197K_no53",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who did Alexander I marry?",
+      "answer": [
+        "Sybilla of Normandy",
+        "Sybilla of Normandy",
+        "Sybilla"
+      ],
+      "output": "Maria Theresa of Austria",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.28571428571428575,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.28571428571428575,
+        "rougeL_recall": 0.3333333333333333,
+        "rougeLsum_f1": 0.28571428571428575,
+        "rougeLsum_recall": 0.3333333333333333
+      },
+      "parsed_output": "Maria Theresa of Austria",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 37971,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1599.8,
+      "searchMs": 4.084
+    },
+    {
+      "context_id": "0",
+      "query_id": 54,
+      "qa_pair_id": "ruler_qa1_197K_no54",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What culture's arrival in Scotland is know as the \"Davidian Revolution\"?",
+      "answer": [
+        "Norman",
+        "Norman",
+        "Norman"
+      ],
+      "output": "Norman culture",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Norman culture",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39192,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2030.8,
+      "searchMs": 4.143
+    },
+    {
+      "context_id": "0",
+      "query_id": 55,
+      "qa_pair_id": "ruler_qa1_197K_no55",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Where was Ralph earl of?",
+      "answer": [
+        "Hereford",
+        "Hereford",
+        "Hereford"
+      ],
+      "output": "Hereford",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Hereford",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35172,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1870.5,
+      "searchMs": 4.057
+    },
+    {
+      "context_id": "0",
+      "query_id": 56,
+      "qa_pair_id": "ruler_qa1_197K_no56",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was Ralph in charge of being at war with?",
+      "answer": [
+        "the Welsh",
+        "the Welsh",
+        "the Welsh"
+      ],
+      "output": "the Welsh",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "the Welsh",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39368,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2941.6,
+      "searchMs": 4.075
+    },
+    {
+      "context_id": "0",
+      "query_id": 57,
+      "qa_pair_id": "ruler_qa1_197K_no57",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who made Ralph earl?",
+      "answer": [
+        "Edward the Confessor",
+        "Edward the Confessor",
+        "Edward the Confessor"
+      ],
+      "output": "Edward the Confessor",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Edward the Confessor",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39305,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1958.3,
+      "searchMs": 4.048
+    },
+    {
+      "context_id": "0",
+      "query_id": 58,
+      "qa_pair_id": "ruler_qa1_197K_no58",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What country was under the control of Norman barons?",
+      "answer": [
+        "Wales",
+        "Wales",
+        "Wales"
+      ],
+      "output": "England",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "England",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39368,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7776.1,
+      "searchMs": 4.11
+    },
+    {
+      "context_id": "0",
+      "query_id": 59,
+      "qa_pair_id": "ruler_qa1_197K_no59",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What year did Roger de Tosny fail to accomplish what he set out to do?",
+      "answer": [
+        "1018",
+        "1064",
+        "1018"
+      ],
+      "output": "1018",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "1018",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39303,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 4000.0,
+      "searchMs": 4.817
+    },
+    {
+      "context_id": "0",
+      "query_id": 60,
+      "qa_pair_id": "ruler_qa1_197K_no60",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was in charge of the papal army in the War of Barbastro?",
+      "answer": [
+        "William of Montreuil",
+        "William of Montreuil",
+        "William of Montreuil"
+      ],
+      "output": "William of Montreuil",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "William of Montreuil",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39393,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2918.8,
+      "searchMs": 4.137
+    },
+    {
+      "context_id": "0",
+      "query_id": 61,
+      "qa_pair_id": "ruler_qa1_197K_no61",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When did the Siege of Antioch take place?",
+      "answer": [
+        "1097",
+        "1097",
+        "1097"
+      ],
+      "output": "1097",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "1097",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 37858,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1888.6,
+      "searchMs": 4.082
+    },
+    {
+      "context_id": "0",
+      "query_id": 62,
+      "qa_pair_id": "ruler_qa1_197K_no62",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What was the name of Bohemond's nephew?",
+      "answer": [
+        "Tancred",
+        "Tancred",
+        "Tancred"
+      ],
+      "output": "Tancred",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Tancred",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 38129,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2786.8,
+      "searchMs": 4.056
+    },
+    {
+      "context_id": "0",
+      "query_id": 63,
+      "qa_pair_id": "ruler_qa1_197K_no63",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What major conquest did Tancred play a roll in?",
+      "answer": [
+        "Jerusalem",
+        "Jerusalem",
+        "Jerusalem"
+      ],
+      "output": "The First Crusade",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "The First Crusade",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39292,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2872.2,
+      "searchMs": 4.085
+    },
+    {
+      "context_id": "0",
+      "query_id": 64,
+      "qa_pair_id": "ruler_qa1_197K_no64",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: How long did Western Europe control Cyprus?",
+      "answer": [
+        "380 years",
+        "380 years",
+        "380 years"
+      ],
+      "output": "380 years",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "380 years",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39321,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2819.6,
+      "searchMs": 5.415
+    },
+    {
+      "context_id": "0",
+      "query_id": 65,
+      "qa_pair_id": "ruler_qa1_197K_no65",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What ruined Richard's plans to reach Acre?",
+      "answer": [
+        "a storm",
+        "a storm",
+        "a storm"
+      ],
+      "output": "A storm",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "A storm",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43238,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1725.2,
+      "searchMs": 3.952
+    },
+    {
+      "context_id": "0",
+      "query_id": 66,
+      "qa_pair_id": "ruler_qa1_197K_no66",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was Richard's fiancee?",
+      "answer": [
+        "Berengaria",
+        "Berengaria",
+        "Berengaria"
+      ],
+      "output": "Berengaria",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Berengaria",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43368,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2101.4,
+      "searchMs": 4.025
+    },
+    {
+      "context_id": "0",
+      "query_id": 67,
+      "qa_pair_id": "ruler_qa1_197K_no67",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What year did the storm hit Richard's fleet?",
+      "answer": [
+        "1191",
+        "1191",
+        "1191"
+      ],
+      "output": "1191",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "1191",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43281,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3867.1,
+      "searchMs": 3.979
+    },
+    {
+      "context_id": "0",
+      "query_id": 68,
+      "qa_pair_id": "ruler_qa1_197K_no68",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who ruled Cyprus in 1191?",
+      "answer": [
+        "Isaac Komnenos",
+        "Isaac",
+        "Isaac Komnenos"
+      ],
+      "output": "Isaac Komnenos",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Isaac Komnenos",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 41969,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2735.4,
+      "searchMs": 3.967
+    },
+    {
+      "context_id": "0",
+      "query_id": 69,
+      "qa_pair_id": "ruler_qa1_197K_no69",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was Guy's Rival?",
+      "answer": [
+        "Conrad of Montferrat",
+        "Conrad of Montferrat",
+        "Conrad of Montferrat"
+      ],
+      "output": "Conrad of Montferrat",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Conrad of Montferrat",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39414,
+        "output_tokens": 6,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3076.2,
+      "searchMs": 3.926
+    },
+    {
+      "context_id": "0",
+      "query_id": 70,
+      "qa_pair_id": "ruler_qa1_197K_no70",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What were Isaac's chains made out of?",
+      "answer": [
+        "silver",
+        "silver",
+        "silver"
+      ],
+      "output": "The documents do not mention what Isaac's chains were made out of.",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "The documents do not mention what Isaac's chains were made out of.",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39003,
+        "output_tokens": 14,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3163.4,
+      "searchMs": 3.994
+    },
+    {
+      "context_id": "0",
+      "query_id": 71,
+      "qa_pair_id": "ruler_qa1_197K_no71",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who led Richard's troops when Cyprus was conquered?",
+      "answer": [
+        "Guy de Lusignan",
+        "Guy de Lusignan",
+        "Guy de Lusignan"
+      ],
+      "output": "Guy de Lusignan",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Guy de Lusignan",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39358,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 8615.4,
+      "searchMs": 3.971
+    },
+    {
+      "context_id": "0",
+      "query_id": 72,
+      "qa_pair_id": "ruler_qa1_197K_no72",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What continent are the Canarian Islands off the coast of?",
+      "answer": [
+        "Africa",
+        "Africa",
+        "Africa"
+      ],
+      "output": "Africa",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Africa",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39372,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2184.0,
+      "searchMs": 3.978
+    },
+    {
+      "context_id": "0",
+      "query_id": 73,
+      "qa_pair_id": "ruler_qa1_197K_no73",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who became the King of the Canary Islands?",
+      "answer": [
+        "Bethencourt",
+        "Bethencourt",
+        "Bethencourt"
+      ],
+      "output": "Jean de Bethencourt",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.5,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.5,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.5,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Jean de Bethencourt",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39364,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3194.5,
+      "searchMs": 3.977
+    },
+    {
+      "context_id": "0",
+      "query_id": 74,
+      "qa_pair_id": "ruler_qa1_197K_no74",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who bought the rights?",
+      "answer": [
+        "Enrique P\u00e9rez de Guzm\u00e1n",
+        "Enrique P\u00e9rez de Guzm\u00e1n",
+        "Enrique P\u00e9rez de Guzm\u00e1n"
+      ],
+      "output": "BSkyB",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "BSkyB",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 30862,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2770.5,
+      "searchMs": 5.094
+    },
+    {
+      "context_id": "0",
+      "query_id": 75,
+      "qa_pair_id": "ruler_qa1_197K_no75",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who sold the rights?",
+      "answer": [
+        "Maciot de Bethencourt",
+        "Maciot de Bethencourt",
+        "Maciot de Bethencourt"
+      ],
+      "output": "The English FA",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "The English FA",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 31014,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3926.3,
+      "searchMs": 3.953
+    },
+    {
+      "context_id": "0",
+      "query_id": 76,
+      "qa_pair_id": "ruler_qa1_197K_no76",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Where are Jersey and Guernsey",
+      "answer": [
+        "Channel Islands",
+        "the Channel Islands",
+        "the Channel Islands"
+      ],
+      "output": "in the Channel Islands",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.8,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.8571428571428571,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.8571428571428571,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "in the Channel Islands",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 37914,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2490.9,
+      "searchMs": 3.858
+    },
+    {
+      "context_id": "0",
+      "query_id": 77,
+      "qa_pair_id": "ruler_qa1_197K_no77",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: How many customaries does Norman customary law have?",
+      "answer": [
+        "two",
+        "two",
+        "two"
+      ],
+      "output": "The provided documents do not contain information about the number of customaries in Norman customary law.",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "The provided documents do not contain information about the number of customaries in Norman customary law.",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39278,
+        "output_tokens": 18,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2317.9,
+      "searchMs": 3.957
+    },
+    {
+      "context_id": "0",
+      "query_id": 78,
+      "qa_pair_id": "ruler_qa1_197K_no78",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What is the Norman architecture idiom?",
+      "answer": [
+        "Romanesque",
+        "Romanesque",
+        "Romanesque"
+      ],
+      "output": "Romanesque idiom",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Romanesque idiom",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43320,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3148.1,
+      "searchMs": 3.96
+    },
+    {
+      "context_id": "0",
+      "query_id": 79,
+      "qa_pair_id": "ruler_qa1_197K_no79",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What kind of arches does Norman architecture have?",
+      "answer": [
+        "rounded",
+        "rounded",
+        "rounded"
+      ],
+      "output": "round arches",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "round arches",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 38955,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2647.9,
+      "searchMs": 3.966
+    },
+    {
+      "context_id": "0",
+      "query_id": 80,
+      "qa_pair_id": "ruler_qa1_197K_no80",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What architecture type came after Norman in England?",
+      "answer": [
+        "Early Gothic",
+        "Early Gothic",
+        "Early Gothic"
+      ],
+      "output": "Gothic architecture",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.5,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.5,
+        "rougeL_recall": 0.5,
+        "rougeLsum_f1": 0.5,
+        "rougeLsum_recall": 0.5
+      },
+      "parsed_output": "Gothic architecture",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39321,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3136.5,
+      "searchMs": 3.946
+    },
+    {
+      "context_id": "0",
+      "query_id": 81,
+      "qa_pair_id": "ruler_qa1_197K_no81",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What architecture type came before Norman in England?",
+      "answer": [
+        "Anglo-Saxon",
+        "Anglo-Saxon",
+        "Anglo-Saxon"
+      ],
+      "output": "Saxon",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 0.5,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 0.5
+      },
+      "parsed_output": "Saxon",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 8601,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 34816,
+        "prompt_tokens_details": {
+          "cached_tokens": 34816
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2742.5,
+      "searchMs": 5.686
+    },
+    {
+      "context_id": "0",
+      "query_id": 82,
+      "qa_pair_id": "ruler_qa1_197K_no82",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What place had the Norman Arab architectural style?",
+      "answer": [
+        "Sicily",
+        "Sicily",
+        "Kingdom of Sicily"
+      ],
+      "output": "Kingdom of Sicily",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Kingdom of Sicily",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43525,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2769.0,
+      "searchMs": 3.807
+    },
+    {
+      "context_id": "0",
+      "query_id": 83,
+      "qa_pair_id": "ruler_qa1_197K_no83",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When did the church reform begin?",
+      "answer": [
+        "early 11th century",
+        "11th century",
+        "in the early 11th century"
+      ],
+      "output": "1517",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "1517",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39299,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3144.2,
+      "searchMs": 3.726
+    },
+    {
+      "context_id": "0",
+      "query_id": 84,
+      "qa_pair_id": "ruler_qa1_197K_no84",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who used the church to unify themselves?",
+      "answer": [
+        "dukes",
+        "the dukes",
+        "dukes"
+      ],
+      "output": "Kublai Khan",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Kublai Khan",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39010,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1895.4,
+      "searchMs": 3.793
+    },
+    {
+      "context_id": "0",
+      "query_id": 85,
+      "qa_pair_id": "ruler_qa1_197K_no85",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When were the French wars of religion?",
+      "answer": [
+        "16th century",
+        "the 16th century",
+        "in the 16th century"
+      ],
+      "output": "1562 to 1598",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "1562 to 1598",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 31086,
+        "output_tokens": 10,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7807.0,
+      "searchMs": 3.795
+    },
+    {
+      "context_id": "0",
+      "query_id": 86,
+      "qa_pair_id": "ruler_qa1_197K_no86",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What kind of needlework was used in the creation of the Bayeux Tapestry?",
+      "answer": [
+        "embroidery",
+        "embroidery",
+        "embroidery"
+      ],
+      "output": "embroidery",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "embroidery",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39287,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3147.4,
+      "searchMs": 3.871
+    },
+    {
+      "context_id": "0",
+      "query_id": 87,
+      "qa_pair_id": "ruler_qa1_197K_no87",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What is Norman art's most well known piece?",
+      "answer": [
+        "Bayeux Tapestry",
+        "the Bayeux Tapestry",
+        "the Bayeux Tapestry"
+      ],
+      "output": "The crown is Byzantine in style and the coronation cloak is of Arab craftsmanship with Arabic inscriptions",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.1,
+        "rougeL_recall": 0.3333333333333333,
+        "rougeLsum_f1": 0.1,
+        "rougeLsum_recall": 0.3333333333333333
+      },
+      "parsed_output": "The crown is Byzantine in style and the coronation cloak is of Arab craftsmanship with Arabic inscriptions",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39413,
+        "output_tokens": 20,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2909.2,
+      "searchMs": 3.812
+    },
+    {
+      "context_id": "0",
+      "query_id": 88,
+      "qa_pair_id": "ruler_qa1_197K_no88",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who commissioned the Tapestry?",
+      "answer": [
+        "Odo",
+        "Odo",
+        "Odo"
+      ],
+      "output": "Odo, the Bishop of Bayeux and first Earl of Kent",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.19999999999999998,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.18181818181818182,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.18181818181818182,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Odo, the Bishop of Bayeux and first Earl of Kent",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39385,
+        "output_tokens": 13,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2800.0,
+      "searchMs": 3.808
+    },
+    {
+      "context_id": "0",
+      "query_id": 89,
+      "qa_pair_id": "ruler_qa1_197K_no89",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What is the most important type of Norman art preserved in churches?",
+      "answer": [
+        "mosaics",
+        "mosaics",
+        "mosaics"
+      ],
+      "output": "Based on the provided documents, there is no mention of the most important type of Norman art preserved in churches. The documents discuss Norman history, culture, and military activities (e.g., Documents 286, 479, 6",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Based on the provided documents, there is no mention of the most important type of Norman art preserved in churches. The documents discuss Norman history, culture, and military activities (e.g., Documents 286, 479, 6",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39070,
+        "output_tokens": 50,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2255.4,
+      "searchMs": 3.808
+    },
+    {
+      "context_id": "0",
+      "query_id": 90,
+      "qa_pair_id": "ruler_qa1_197K_no90",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: In what century did important classical music developments occur in Normandy?",
+      "answer": [
+        "11th",
+        "the 11th",
+        "11th"
+      ],
+      "output": "19th century",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "19th century",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43333,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2055.2,
+      "searchMs": 6.03
+    },
+    {
+      "context_id": "0",
+      "query_id": 91,
+      "qa_pair_id": "ruler_qa1_197K_no91",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who were the two abbots at F\u00e9camp Abbey?",
+      "answer": [
+        "William of Volpiano and John of Ravenna",
+        "William of Volpiano and John of Ravenna",
+        "William of Volpiano and John of Ravenna"
+      ],
+      "output": "William of Volpiano and John of Ravenna",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "William of Volpiano and John of Ravenna",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 38065,
+        "output_tokens": 10,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2616.5,
+      "searchMs": 4.175
+    },
+    {
+      "context_id": "0",
+      "query_id": 92,
+      "qa_pair_id": "ruler_qa1_197K_no92",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Where did the monks flee to?",
+      "answer": [
+        "southern Italy",
+        "southern Italy",
+        "southern Italy"
+      ],
+      "output": "southern Italy",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "southern Italy",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39340,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2906.2,
+      "searchMs": 3.909
+    },
+    {
+      "context_id": "0",
+      "query_id": 93,
+      "qa_pair_id": "ruler_qa1_197K_no93",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What monastery did the Saint-Evroul monks establish in Italy?",
+      "answer": [
+        "Latin monastery at Sant'Eufemia.",
+        "a Latin monastery at Sant'Eufemia",
+        "Sant'Eufemia"
+      ],
+      "output": "Sant'Eufemia",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Sant'Eufemia",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 42137,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1693.2,
+      "searchMs": 3.994
+    },
+    {
+      "context_id": "0",
+      "query_id": 94,
+      "qa_pair_id": "ruler_qa1_197K_no94",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who patronized the monks in Italy?",
+      "answer": [
+        "Robert Guiscard",
+        "Robert Guiscard",
+        "Robert Guiscard"
+      ],
+      "output": "Robert Guiscard",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Robert Guiscard",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39430,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2159.5,
+      "searchMs": 3.97
+    },
+    {
+      "context_id": "0",
+      "query_id": 95,
+      "qa_pair_id": "ruler_qa1_197K_no95",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What tradition were the Saint-Evroul monks known for?",
+      "answer": [
+        "singing",
+        "singing",
+        "singing"
+      ],
+      "output": "Singing",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Singing",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 38040,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1856.7,
+      "searchMs": 3.993
+    },
+    {
+      "context_id": "0",
+      "query_id": 96,
+      "qa_pair_id": "ruler_qa1_197K_no96",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship?",
+      "answer": [
+        "Computational complexity theory",
+        "Computational complexity theory",
+        "Computational complexity theory"
+      ],
+      "output": "Computational complexity theory",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Computational complexity theory",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43295,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2423.7,
+      "searchMs": 4.169
+    },
+    {
+      "context_id": "0",
+      "query_id": 97,
+      "qa_pair_id": "ruler_qa1_197K_no97",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: By what main attribute are computational problems classified utilizing computational complexity theory?",
+      "answer": [
+        "inherent difficulty",
+        "their inherent difficulty",
+        "inherent difficulty"
+      ],
+      "output": "difficulty",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 0.5,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 0.5
+      },
+      "parsed_output": "difficulty",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43294,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3095.2,
+      "searchMs": 4.056
+    },
+    {
+      "context_id": "0",
+      "query_id": 98,
+      "qa_pair_id": "ruler_qa1_197K_no98",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What is the term for a task that generally lends itself to being solved by a computer?",
+      "answer": [
+        "computational problems",
+        "A computational problem",
+        "computational problem"
+      ],
+      "output": "computational problem",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "computational problem",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43304,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3368.9,
+      "searchMs": 6.787
+    },
+    {
+      "context_id": "0",
+      "query_id": 99,
+      "qa_pair_id": "ruler_qa1_197K_no99",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What measure of a computational problem broadly defines the inherent difficulty of the solution?",
+      "answer": [
+        "if its solution requires significant resources",
+        "its solution requires significant resources",
+        "if its solution requires significant resources"
+      ],
+      "output": "Complexity",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Complexity",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39272,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2130.8,
+      "searchMs": 4.046
+    }
+  ]
+}
