@@ -76,7 +76,7 @@ Query         v0.5.0    v0.6.0    Improvement
 -------------------------------------------------
 "OpenClaw"    ~100ms    0.6ms     166x faster ↑
 "AI"          ~100ms    0.5ms     200x faster ↑
-"用户"         ~100ms    0.5ms     200x faster ↑ (but 0 results)
+"user"        ~100ms    0.5ms     200x faster ↑ (but 0 results)
 ```
 
 ### 3. Cache Performance
@@ -99,7 +99,7 @@ Query         v0.5.0    v0.6.0    Improvement
 
 **Example**:
 ```python
-index.ngram_search("用户")  # Returns []
+index.ngram_search("user")  # Returns []
 index.ngram_search("OpenClaw")  # Returns ['id']
 ```
 
@@ -195,11 +195,11 @@ index.ngram_search("date format")  # Works better
 
 ```python
 # Store new memory
-mm.store("用户偏好使用中文交流", memory_type="semantic")
+mm.store("The user prefers to communicate in Chinese", memory_type="semantic")
 # Time: 45.4ms ✅
 
 # Search for memory
-mm.search("中文", limit=5)
+mm.search("Chinese", limit=5)
 # Time: 0.6ms ✅
 # Results: 0 (tokenization issue) ⚠️
 ```

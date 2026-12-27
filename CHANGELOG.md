@@ -173,61 +173,61 @@ General availability of the V8 line. **No runtime code changes since `v8.0.0-rc.
 
 ### Fixed
 
-- **preference 双源不一致（F2，Edith ADR-008 验收发现）**：
-  - `_preferenceIndex` 改读 semantic `pref:<key>` 标签（与 `getPreference` 同源）；preference 更新归档**新值**（原归档旧值是每次更新后双源分叉的根因）；chain-only key 不再出现在 list。
-  - 文档化边界：`memoryLinks('pref:<key>')` 返回 null（设计如此）；rollback 无 semantic 记录时仅追加历史。
+- **Preference dual-source inconsistency (F2, found during Edith ADR-008 acceptance)**:
+  - `_preferenceIndex` now reads semantic `pref:<key>` tags (same source as `getPreference`); preference updates archive the **new value** (archiving the old value was the root cause of the two sources diverging after every update); chain-only keys no longer appear in list.
+  - Documented boundaries: `memoryLinks('pref:<key>')` returns null (by design); rollback only appends history when there is no semantic record.
 
 ### Test & Quality
 
-- 新增 8 例双源一致性测试（内容相等断言：写→改→三路径读回同值）；全量 93 文件/1078 用例。
+- Added 8 dual-source consistency tests (content-equality assertions: write → modify → all three read paths return the same value); full suite 93 files / 1078 cases.
 
 ## [7.10.0] - 2026-11-16
 
 ### Added
 
-- **ADR-007 — 记录级证据指针与事件时间**：
-  - `MemoryRecord.evidence[]`：`span`（正文子串）/ `offset?` / `eventTime?` / `sourceRefs[]`，记录级 `eventTime` 与 `created_at`（写入时间）分离；全字段可选，旧数据零迁移。
-  - `TranscriptStorage.getTranscriptByIds(ids)`：按 id 取回（无搜索），含路径穿越防护、重复 id 去重、软删归档 `_archive/` 回退；`TranscriptMatch.content` 提供原文。
-  - V-ref 写入门（ADR-006 扩展）：span 必须是正文子串、sourceRefs 必须可解析、证据结构缺失、非法 eventTime 均拒收；拒收事件 append-only 落 `memory/evidence-rejections/*.jsonl`，可用 `listEvidenceRejections()` 查询。
-  - `memory_stats` 恒返回 `evidence` 覆盖率块（`sampleSize` / `withEvidence` / `withEventTime` / `coverage`；全零表示尚无覆盖）。
-- **ADR-008 — 多轮检索只读工具面（17 → 21）**：
-  - `memory_list { layer?, prefix?, limit? }`：枚举 id + 标题 + 时间（`eventTime ?? created_at`）+ 标签，不返回全文。
-  - `memory_links { id, direction }`：由 `evidence[].sourceRefs` 读时派生 out 边与 backlinks（共享证据源），无 evidence 返回空。
-  - `memory_read` / `memory_get` 行范围：新增 `lines: [start, end]`（1-based inclusive，越界 clamp；缺省全文）。
-  - `memory_source { refs }`：按 transcript id / 工作区路径取原文；单次 ≤10 条、单条 ≤2048 字符。
-  - 插件配置 `tools.navigation`（默认 `true`）；`false` 时四个新增工具不注册，原 17 工具面与既有语义不变。
+- **ADR-007 — Record-level evidence pointers and event time**:
+  - `MemoryRecord.evidence[]`: `span` (body substring) / `offset?` / `eventTime?` / `sourceRefs[]`; record-level `eventTime` is separated from `created_at` (write time); all fields optional, zero migration for existing data.
+  - `TranscriptStorage.getTranscriptByIds(ids)`: fetch by id (no search), with path-traversal protection, duplicate-id deduplication, and soft-deleted archive `_archive/` fallback; `TranscriptMatch.content` provides the original text.
+  - V-ref write gate (extension of ADR-006): rejects spans that are not body substrings, unresolvable sourceRefs, missing evidence structure, and invalid eventTime; rejection events are appended to `memory/evidence-rejections/*.jsonl` (append-only) and can be queried via `listEvidenceRejections()`.
+  - `memory_stats` always returns an `evidence` coverage block (`sampleSize` / `withEvidence` / `withEventTime` / `coverage`; all zeros means no coverage yet).
+- **ADR-008 — Read-only tool surface for multi-turn retrieval (17 → 21)**:
+  - `memory_list { layer?, prefix?, limit? }`: enumerates id + title + time (`eventTime ?? created_at`) + tags, without returning full text.
+  - `memory_links { id, direction }`: derives out edges and backlinks (shared evidence sources) at read time from `evidence[].sourceRefs`; returns empty when there is no evidence.
+  - `memory_read` / `memory_get` line ranges: added `lines: [start, end]` (1-based inclusive, clamped when out of range; defaults to full text).
+  - `memory_source { refs }`: fetches original text by transcript id / workspace path; ≤10 items per call, ≤2048 characters per item.
+  - Plugin config `tools.navigation` (default `true`); when `false`, the four new tools are not registered and the original 17-tool surface and existing semantics remain unchanged.
 
 ### Changed
 
-- **README**：补充 per-clone push gate 接线说明——`core.hooksPath` 是每克隆本地配置，新克隆须执行 `git config core.hooksPath scripts/git-hooks` 才能激活 `pre-push` 门（bcb6bee）。
+- **README**: Added per-clone push gate wiring notes — `core.hooksPath` is per-clone local config, so a fresh clone must run `git config core.hooksPath scripts/git-hooks` to activate the `pre-push` gate (bcb6bee).
 
 ## [7.6.0] - 2026-09-06
 
 ### Added
 
-- **错误模式卡 `error_pattern_card`(ADR-003/004/005/006)**:沉淀「不再犯的错」的新记忆卡类型——结构化错误签名(trigger/symptom)+ 四组件归因枚举(`skill-defect`/`state-defect`/`invocation-timing`/`transition-judgment`,claw-rsi 侧以其为事实源,字面 stub 对齐测试锁漂移)+ 解决方案(可空 verification)。
-- **版本化卡存储**:新策略 `ErrorPatternCardStrategy`(registry 8→9),独立版本链目录 `memory/error-pattern-cards/{cardId}.json`(VersionChain 构造器子目录参数化,preferences 默认不变);同 cardId 再写 = 编辑(archive 旧版 → 存新版);MEMORY.md 落点 = L3 curated 面。
-- **效果闭环(ADR-005)**:`effectiveness` 顶层对象(hitCount/avoidedCount/lastHitAt/inactive/inactivatedAt,初始恒零——本版无真实数据,不做伪校准);`recordErrorPatternHit` 两态计数,每次 hit 走 archive→store 同一版本链路径;惰性降级(连续 5 次未避免 hit 或 30 天零命中,常量标待校准);首个避免 hit 自动复活;查询默认排除 inactive + `includeInactive`;签名匹配同分时 inactive 降权。
-- **写入验证门(ADR-006)**:V1 完整性 / V2 provenance(createdAt 服务端写)/ V3a trigger 相似(定死重叠系数 bigram 算法,阈值 0.8 常量集中,不自动拒——提示编辑旧卡)/ V3b resolution ≥ 20 字符 / V3c 枚举运行时校验;拒/警告均留痕 `memory/error-pattern-card-rejections/{ts}.jsonl`(append-only),`listErrorPatternRejections` 查询(since/action/limit,默认 50)。
-- **remember 意图识别**:`错误模式卡` / `error pattern` 前缀 → 结构化 JSON 抽取(缺字段引导补全,绝不静默丢弃);cardId 缺省时按 trigger 生成语义 slug(同错再犯 → 编辑旧卡);新工具 `memory_error_pattern_card_store`(工具面 16→17,只增不改);桥新 case `store_error_pattern_card` / `list_error_pattern_rejections`。
+- **Error pattern card `error_pattern_card` (ADR-003/004/005/006)**: A new memory card type capturing "mistakes never to repeat" — structured error signature (trigger/symptom) + four-component attribution enum (`skill-defect`/`state-defect`/`invocation-timing`/`transition-judgment`, treated as the source of truth on the claw-rsi side, with literal stub alignment tests locking drift) + resolution (nullable verification).
+- **Versioned card storage**: New strategy `ErrorPatternCardStrategy` (registry 8→9), dedicated version-chain directory `memory/error-pattern-cards/{cardId}.json` (VersionChain constructor subdirectory parameterized, preferences defaults unchanged); rewriting the same cardId = edit (archive old version → store new version); MEMORY.md landing spot = L3 curated surface.
+- **Effectiveness loop (ADR-005)**: Top-level `effectiveness` object (hitCount/avoidedCount/lastHitAt/inactive/inactivatedAt, initially always zero — no real data in this release, no fake calibration); `recordErrorPatternHit` two-state counting, each hit going through the same archive→store version-chain path; lazy deactivation (5 consecutive un-avoided hits or 30 days with zero hits, constants marked pending calibration); first avoided hit auto-revives; queries exclude inactive by default + `includeInactive`; inactive cards are down-weighted on tied signature-match scores.
+- **Write validation gate (ADR-006)**: V1 completeness / V2 provenance (createdAt written server-side) / V3a trigger similarity (fixed overlap-coefficient bigram algorithm, threshold 0.8 centralized as a constant, no auto-reject — prompts editing the old card instead) / V3b resolution ≥ 20 characters / V3c runtime enum validation; both rejections and warnings leave a trace at `memory/error-pattern-card-rejections/{ts}.jsonl` (append-only), queryable via `listErrorPatternRejections` (since/action/limit, default 50).
+- **remember intent recognition**: `错误模式卡` / `error pattern` prefix → structured JSON extraction (missing fields prompt for completion, never silently dropped); when cardId is absent, a semantic slug is generated from the trigger (same mistake recurring → edit the old card); new tool `memory_error_pattern_card_store` (tool surface 16→17, additive only); new bridge cases `store_error_pattern_card` / `list_error_pattern_rejections`.
 
 ### Fixed
 
-- 通用 `store` 对 `error_pattern_card` 显式拒绝并留痕(防强 schema 绕行静默落 default)。
+- The generic `store` now explicitly rejects `error_pattern_card` and leaves a trace (preventing strict-schema bypasses from silently falling back to default).
 
 ### Reference
 
-- 设计输入:SWE-Milestone(arXiv 2603.13428 v4,Logic Error 跨 milestone 复现机制)与 Recuris(arXiv 2608.24876 v1,四组件归因 E/W/ρ/C + 写入验证门);claw-mem 映射定稿于 ADR-003~006。
+- Design inputs: SWE-Milestone (arXiv 2603.13428 v4, cross-milestone Logic Error recurrence mechanism) and Recuris (arXiv 2608.24876 v1, four-component attribution E/W/ρ/C + write validation gate); the claw-mem mapping is finalized in ADR-003~006.
 
 ### Tests
 
-- Full suite 961 passing / 78 files;新增 error-pattern 测试面:卡 CRUD/检索/编辑版本链(14)、效果闭环两态计数/降级/复活/连续 hit 链完整性(9)、验证门 V1-V3 全用例 + 留痕查询(12)、相似度算法字面锁定(6)、意图解析 + 桥 RPC(12)、枚举 stub 对齐。
+- Full suite 961 passing / 78 files; new error-pattern test surface: card CRUD/retrieval/edit version chain (14), effectiveness loop two-state counting/deactivation/revival/consecutive-hit chain integrity (9), validation gate V1-V3 full cases + trace queries (12), literal locking of the similarity algorithm (6), intent parsing + bridge RPC (12), enum stub alignment.
 
 ## [7.5.1] - 2026-09-01
 
 ### Fixed
 
-- OpenClaw 2026.8.1 依赖升级,关闭 8 个 Dependabot 告警(CodeQL 反斜杠优先消毒修复)。
+- OpenClaw 2026.8.1 dependency upgrade, closing 8 Dependabot alerts (CodeQL backslash-priority sanitization fix).
 
 ## [7.5.0] - 2026-08-31
 
@@ -275,13 +275,13 @@ General availability of the V8 line. **No runtime code changes since `v8.0.0-rc.
 
 ### Security
 
-- **Dependency advisories cleared (4 Dependabot alerts → 0)**: `js-yaml` 4.2.0 → 4.3.1 (2 high)；`vite` 8.0.16 → 8.2.1 (override，顺带 `postcss` 8.5.15 → 8.5.26，1 high + 1 med)
-- **claw-ctx 依赖声明修复**: registry `^5.17.0` → `file:../claw-ctx`（修复 pre-existing 坏 install）
+- **Dependency advisories cleared (4 Dependabot alerts → 0)**: `js-yaml` 4.2.0 → 4.3.1 (2 high); `vite` 8.0.16 → 8.2.1 (override, also bumping `postcss` 8.5.15 → 8.5.26, 1 high + 1 med)
+- **claw-ctx dependency declaration fix**: registry `^5.17.0` → `file:../claw-ctx` (fixes pre-existing broken install)
 
 ### Changed
 
 - Version: 7.2.0 → 7.3.0
-- 流程升级：5-stage → 9-stage + inbox 协议 v4.1 对齐（inbox 目录收敛 + pipeline-state 迁移）
+- Process upgrade: 5-stage → 9-stage + alignment with inbox protocol v4.1 (inbox directory consolidation + pipeline-state migration)
 
 ## [7.2.0] - 2026-08-03
 
@@ -678,8 +678,8 @@ General availability of the V8 line. **No runtime code changes since `v8.0.0-rc.
   - Cleaned up 49706 stale tracked files (including node_modules)
 
 ### Fixed
-- CJK synonym data corruption in `src/retrieval/synonym.ts` ("人工智能" / "性能" / "智能体")
-- CJK keyword corruption in `src/temporal/time_aware.ts` ("现在" / "最近" / "本月")
+- CJK synonym data corruption in `src/retrieval/synonym.ts` ("artificial intelligence" / "performance" / "agent")
+- CJK keyword corruption in `src/temporal/time_aware.ts` ("now" / "recently" / "this month")
 - CJK keyword corruption in `src/compression/llm-compressor-v2.ts` (reasoning chain patterns)
 - Federation search test: share memory to pool before searching
 
@@ -796,15 +796,15 @@ General availability of the V8 line. **No runtime code changes since `v8.0.0-rc.
 ## [6.5.0] - 2026-06-05
 
 ### Added
-- **`DriftHistoryStore`**: 漂移历史持久化storage
-  - `record(drift)` + `recordBatch(drifts)`: 记录漂移事件
-  - `getHistory(sessionId?)` / `getHistoryInRange(start, end)`: 查询
-  - `getAverageDrift()` / `getAverageDriftForSession()`: 平均值
-  - `getDriftTrend()`: 趋势分析 (increasing/decreasing/stable)
-  - `getSummary()`: 综合摘要
-  - `isDriftIncreasing()`: 漂移上升判断
-  - JSON 文件持久化 + retentionDays 自动清理
-- **integration**: 可供 DriftAwareRetriever 使用历史漂移数据
+- **`DriftHistoryStore`**: Persistent storage for drift history
+  - `record(drift)` + `recordBatch(drifts)`: Record drift events
+  - `getHistory(sessionId?)` / `getHistoryInRange(start, end)`: Queries
+  - `getAverageDrift()` / `getAverageDriftForSession()`: Averages
+  - `getDriftTrend()`: Trend analysis (increasing/decreasing/stable)
+  - `getSummary()`: Comprehensive summary
+  - `isDriftIncreasing()`: Detect rising drift
+  - JSON file persistence + automatic cleanup via retentionDays
+- **integration**: Historical drift data available for DriftAwareRetriever
 
 ## [6.0.2] - 2026-06-05
 
