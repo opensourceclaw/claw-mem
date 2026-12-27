@@ -9,7 +9,7 @@
 *Make Agent Truly Remember*
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Version](https://img.shields.io/badge/Version-8.0.0-blue.svg)](https://github.com/opensourceclaw/claw-mem/releases/tag/v8.0.0)
+[![Version](https://img.shields.io/badge/Version-8.0.1-blue.svg)](https://github.com/opensourceclaw/claw-mem/releases/tag/v8.0.1)
 [![CI](https://github.com/opensourceclaw/claw-mem/actions/workflows/ci.yml/badge.svg)](https://github.com/opensourceclaw/claw-mem/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/opensourceclaw/claw-mem/branch/main/graph/badge.svg)](https://codecov.io/gh/opensourceclaw/claw-mem)
 
@@ -192,7 +192,14 @@ claw-mem v6.26.8 achieves **100% accuracy** on all memory benchmarks:
 
 | Version | Date | Theme | Status |
 |---------|------|-------|--------|
-| v7.6.0 | 2026-09-06 | Error Pattern Cards (ADR-003~006: attribution, effectiveness closed loop, validation gate) | Current |
+| v8.0.1 | 2026-12-25 | Bi-temporal & facts fixes (session_id preservation, error-pattern-card eventTime, facts-based contradiction detector) | Current |
+| v8.0.0 | 2026-12-24 | V8 GA (four-capability integration: bi-temporal, conflict resolution, facts, evidence) | |
+| v7.12.1 | 2026-12-03 | Production audit findings cleared (6 → 0) | |
+| v7.12.0 | 2026-11-30 | reload.turnHandover (OpenClaw 2026.11.5) | |
+| v7.11.0 | 2026-11-23 | Card prediction / backfill triplet | |
+| v7.10.1 | 2026-11-17 | Preference dual-source inconsistency fix (F2) | |
+| v7.10.0 | 2026-11-16 | ADR-007 — record-level evidence pointer & event time | |
+| v7.6.0 | 2026-09-06 | Error Pattern Cards (ADR-003~006: attribution, effectiveness closed loop, validation gate) | |
 | v7.5.1 | 2026-09-01 | Security Closure (deps + CodeQL sanitization, all security panels to zero) | |
 | v7.5.0 | 2026-08-31 | Usage-Based Retention Scoring (ADR-002, three-way fusion ranking) | |
 | v7.4.2 | 2026-08-29 | Patch Release | |
