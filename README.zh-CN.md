@@ -194,6 +194,10 @@ v8.0.1 已知限制：语义检索需要 embedding provider，默认未启用。
 
 \* EventQA 部分 reader prompt 被 Bailian 内容审核拒绝（64K/128K/full 分别为 33/500、5/500、3/500），按 0 分计；成功返回的题分别得 99.1%、96.4%、87.5%。† DetectiveQA 与 ICL 的严格 `exact_match` 为 0%，因为 prompt 要求 JSON / `label: N` 输出而 benchmark 的匹配器不解析这种格式；表中给的是格式归一后的 exact match。细节与耗时见 [benchmarks/memoryagentbench](benchmarks/memoryagentbench/README.md)。
 
+#### 与 Mem0 / Letta / Zep 对比
+
+对照 benchmark 论文 Table 3（arXiv:2507.05257v4，均为 GPT-4o-mini backbone）：Mem0 21.1、Letta（论文中列为 "MemGPT"）28.3、Zep 24.0（总体）。claw-mem 为 48.7（AR 64.3 / TTL 52.8 / LRU 47.1 / SF 30.5）。同一 benchmark、同一评分口径，但 reader 不同——仅作参考，不是受控排名。论文中同协议的 BM25 RAG 基线为 41.5。完整表与说明见 [benchmarks/memoryagentbench/COMPARISON.md](benchmarks/memoryagentbench/COMPARISON.md)。
+
 > **更正（2026-12-27）**：v6.26.x 的 ConvoMem / LoCoMo / LongMemEval “100%” 表格来自合成冒烟夹具、且用 gold fact 当检索 query 的 runner，不是 LoCoMo 结果，已撤回——见 issue #52。旧 runner 现已只用问题文本检索，并改为在合成夹具上报告 retrieval hit@5（检索冒烟指标，非答题准确率）；夹具来源与覆盖度见 [data/README.md](data/README.md)。ConvoMem 的重测待进行。
 
 ---

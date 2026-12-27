@@ -130,6 +130,7 @@ results/
 !benchmarks/locomo/results/
 !benchmarks/longmemeval/results/
 !benchmarks/memoryagentbench/results/
+!benchmarks/memoryagentbench/COMPARISON.md
 # Full retrieval dumps are reproducible; only the per-query results are tracked
 benchmarks/memoryagentbench/results/*.retrieval.json
 !AGENTS.md
