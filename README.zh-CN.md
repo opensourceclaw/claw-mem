@@ -145,44 +145,23 @@ claw-mem 的差异化:
 
 ## 记忆基准测试
 
-claw-mem v6.26.8 在全部记忆基准上达到 **100% 准确率**:
+### LoCoMo（官方数据集与官方评分，v8.0.1）
 
-| 基准 | 准确率 | 目标 | 状态 |
-|------|--------|------|------|
-| **ConvoMem** | 100.00% | ≥ 60% | ✅ |
-| **LoCoMo** | 100.00% | ≥ 50% | ✅ |
-| **LongMemEval** | 100.00% | ≥ 40% | ✅ |
+在 LoCoMo QA 任务（Maharana 等，ACL 2024）上，使用官方
+[snap-research/locomo](https://github.com/snap-research/locomo) 数据集与评测代码评估：`locomo10.json`，10 段对话 / 1,986 道题，数据集 SHA-256 `79fa87e9…`。采用官方检索增强设置（`--use-rag --rag-mode dialog`）：把对话轮次存入全新 workspace 的 episodic 记忆，只用问题文本检索，使用官方 QA prompt 与官方 Porter-stemmed F1 评分。harness 与逐题结果见 [benchmarks/locomo](benchmarks/locomo)。
 
-### ConvoMem(对话记忆)
+Reader 模型：`qwen4-max`（temperature 0，max 32 tokens，关闭思考）——不是论文用的 `gpt-3.5-turbo`，跨系统比较仅供参考。
 
-| 场景 | 准确率 |
-|------|--------|
-| single_turn | 100% |
-| multi_turn | 100% |
-| temporal | 100% |
-| entity | 100% |
-| preference | 100% |
-| factual | 100% |
+| top-k | 单跳 | 多跳 | 时序 | 开放域 | 对抗 | 总体 |
+|------:|-----:|-----:|-----:|------:|-----:|-----:|
+| 5  | 44.5 | 19.6 | 41.5 | 24.3 | 93.3 | **50.5** |
+| 10 | 48.6 | 25.3 | 42.2 | 22.4 | 93.3 | **53.0** |
+| 25 | 52.4 | 29.4 | 43.1 | 24.8 | 93.5 | **55.6** |
+| 50 | 55.0 | 34.7 | 39.9 | 26.4 | 91.9 | **56.6** |
 
-### LoCoMo(长上下文记忆)
+v8.0.1 已知限制（详见 harness README）：`search()` 的候选集只取最近 500 条 episodic 记录，而 10 段 LoCoMo 对话中有 6 段超过 500 轮；语义检索需要 embedding provider，默认未启用。
 
-| 场景 | 准确率 |
-|------|--------|
-| single_hop | 100% |
-| multi_hop | 100% |
-| temporal | 100% |
-| open_domain | 100% |
-| adversarial | 100% |
-
-### LongMemEval(长期记忆评估)
-
-| 场景 | 准确率 |
-|------|--------|
-| information_extraction | 100% |
-| cross_session_reasoning | 100% |
-| temporal_reasoning | 100% |
-| knowledge_updates | 100% |
-| abstention | 100% |
+> **更正（2026-12-27）**：v6.26.x 的 ConvoMem / LoCoMo / LongMemEval “100%” 表格来自合成冒烟夹具、且用 gold fact 当检索 query 的 runner，不是 LoCoMo 结果，已撤回——见 issue #52。ConvoMem 与 LongMemEval 的重测待进行。
 
 ---
 

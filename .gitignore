@@ -126,6 +126,8 @@ node_modules/
 .claw-mem/
 coverage/
 results/
+# Published LoCoMo benchmark results (benchmarks/locomo)
+!benchmarks/locomo/results/
 !AGENTS.md
 !SOUL.md
 !USER.md

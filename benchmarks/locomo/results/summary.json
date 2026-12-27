@@ -1,0 +1,103 @@
+{
+ "dataset": "locomo10.json sha256 79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+ "reader": "qwen4-max",
+ "provider": "bailian-token-plan",
+ "temperature": 0,
+ "max_tokens": 32,
+ "claw_mem_version": "8.0.1",
+ "date": "2026-12-27",
+ "results_by_topk": {
+  "5": {
+   "n_total": 1986,
+   "overall_f1": 0.5047434558352494,
+   "by_category": {
+    "2": 0.4150293219672887,
+    "3": 0.24304211029753495,
+    "1": 0.19635845166444818,
+    "4": 0.4452924672762996,
+    "5": 0.9327354260089686
+   },
+   "category_counts": {
+    "2": 321,
+    "3": 96,
+    "1": 282,
+    "4": 841,
+    "5": 446
+   },
+   "reader_model": "qwen4-max",
+   "provider": "bailian-token-plan",
+   "max_tokens": 32,
+   "top_k": 5,
+   "claw_mem_version": "8.0.1"
+  },
+  "10": {
+   "n_total": 1986,
+   "overall_f1": 0.5301177565525391,
+   "by_category": {
+    "2": 0.42167291774277427,
+    "3": 0.22434537380397132,
+    "1": 0.2534902533856221,
+    "4": 0.4856545191176998,
+    "5": 0.9327354260089686
+   },
+   "category_counts": {
+    "2": 321,
+    "3": 96,
+    "1": 282,
+    "4": 841,
+    "5": 446
+   },
+   "reader_model": "qwen4-max",
+   "provider": "bailian-token-plan",
+   "max_tokens": 32,
+   "top_k": 10,
+   "claw_mem_version": "8.0.1"
+  },
+  "25": {
+   "n_total": 1986,
+   "overall_f1": 0.5555552620443382,
+   "by_category": {
+    "2": 0.4313663871295934,
+    "3": 0.24778028170506175,
+    "1": 0.29433531517567996,
+    "4": 0.5244645353486668,
+    "5": 0.9349775784753364
+   },
+   "category_counts": {
+    "2": 321,
+    "3": 96,
+    "1": 282,
+    "4": 841,
+    "5": 446
+   },
+   "reader_model": "qwen4-max",
+   "provider": "bailian-token-plan",
+   "max_tokens": 32,
+   "top_k": 25,
+   "claw_mem_version": "8.0.1"
+  },
+  "50": {
+   "n_total": 1986,
+   "overall_f1": 0.5658874803452434,
+   "by_category": {
+    "2": 0.39923338735146596,
+    "3": 0.263556832156394,
+    "1": 0.34695780670846593,
+    "4": 0.5500060181296451,
+    "5": 0.9192825112107623
+   },
+   "category_counts": {
+    "2": 321,
+    "3": 96,
+    "1": 282,
+    "4": 841,
+    "5": 446
+   },
+   "reader_model": "qwen4-max",
+   "provider": "bailian-token-plan",
+   "max_tokens": 32,
+   "top_k": 50,
+   "claw_mem_version": "8.0.1"
+  }
+ }
+}
