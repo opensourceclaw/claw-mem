@@ -147,44 +147,36 @@ These characteristics make claw-mem ideal for privacy-sensitive applications, mi
 
 ## Memory Benchmarks
 
-claw-mem v6.26.8 achieves **100% accuracy** on all memory benchmarks:
+### LoCoMo (official dataset & scoring, v8.0.1)
 
-| Benchmark | Accuracy | Target | Status |
-|----------|----------|--------|--------|
-| **ConvoMem** | 100.00% | ≥ 60% | ✅ |
-| **LoCoMo** | 100.00% | ≥ 50% | ✅ |
-| **LongMemEval** | 100.00% | ≥ 40% | ✅ |
+Evaluated on the LoCoMo QA task (Maharana et al., ACL 2024) using the official
+[snap-research/locomo](https://github.com/snap-research/locomo) dataset and evaluation
+code: `locomo10.json`, 10 conversations / 1,986 questions, dataset SHA-256
+`79fa87e9…`. Protocol is the official retrieval-augmented setting (`--use-rag
+--rag-mode dialog`): dialog turns stored as episodic memories in a fresh
+workspace, question-only retrieval, official QA prompt, official Porter-stemmed
+F1. Harness and per-question results: [benchmarks/locomo](benchmarks/locomo).
 
-### ConvoMem (Conversation Memory)
+Reader model: `qwen4-max` (temperature 0, max 32 tokens, thinking disabled) —
+not the paper's `gpt-3.5-turbo` reader, so treat cross-system comparisons as
+indicative.
 
-| Scenario | Accuracy |
-|----------|----------|
-| single_turn | 100% |
-| multi_turn | 100% |
-| temporal | 100% |
-| entity | 100% |
-| preference | 100% |
-| factual | 100% |
+| top-k | Single Hop | Multi Hop | Temporal | Open-Domain | Adversarial | Overall |
+|------:|-----------:|----------:|---------:|------------:|------------:|--------:|
+| 5  | 44.5 | 19.6 | 41.5 | 24.3 | 93.3 | **50.5** |
+| 10 | 48.6 | 25.3 | 42.2 | 22.4 | 93.3 | **53.0** |
+| 25 | 52.4 | 29.4 | 43.1 | 24.8 | 93.5 | **55.6** |
+| 50 | 55.0 | 34.7 | 39.9 | 26.4 | 91.9 | **56.6** |
 
-### LoCoMo (Long Context Memory)
+Known limits at v8.0.1 (documented in the harness README): `search()` builds its
+candidate set from the 500 most recent episodic records, and 6 of the 10 LoCoMo
+conversations exceed 500 turns; semantic retrieval needs an embedding provider
+and is off by default.
 
-| Scenario | Accuracy |
-|----------|----------|
-| single_hop | 100% |
-| multi_hop | 100% |
-| temporal | 100% |
-| open_domain | 100% |
-| adversarial | 100% |
-
-### LongMemEval (Long-term Memory Evaluation)
-
-| Scenario | Accuracy |
-|----------|----------|
-| information_extraction | 100% |
-| cross_session_reasoning | 100% |
-| temporal_reasoning | 100% |
-| knowledge_updates | 100% |
-| abstention | 100% |
+> **Correction (2026-12-27):** the v6.26.x “100%” table for ConvoMem / LoCoMo /
+> LongMemEval came from synthetic smoke-test fixtures and a runner that passed
+> the gold fact as the query. It is not a LoCoMo result and is retracted — see
+> issue #52. ConvoMem and LongMemEval re-runs are pending.
 
 ---
 
