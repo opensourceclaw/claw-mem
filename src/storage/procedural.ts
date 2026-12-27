@@ -120,12 +120,41 @@ export class ProceduralStorage {
     if (!fs.existsSync(filePath)) return [];
     const entries: ProceduralEntry[] = [];
     let currentMeta: Record<string, string> = {};
+    // #66: content may span several lines after the leading `[ts] ` line.
+    // Accumulate continuation lines until the next metadata comment, the next
+    // `[ts]` record, or EOF (kept verbatim so indentation and blank lines
+    // survive).
+    let pendingContent: string[] | null = null;
+    let pendingTimestamp = "";
+
+    const flush = () => {
+      if (pendingContent === null) return;
+      const tagsStr = currentMeta["tags"] || "";
+      const tags = tagsStr ? tagsStr.split(", ").filter(Boolean) : [];
+      const metadata: Record<string, string> = {};
+      for (const [k, v] of Object.entries(currentMeta)) {
+        if (k !== "tags" && k !== "id") metadata[k] = v;
+      }
+      entries.push({
+        id: currentMeta["id"],
+        timestamp: pendingTimestamp,
+        content: pendingContent.join("\n").trim(),
+        tags,
+        metadata,
+        type: "procedural",
+        source: filePath,
+      });
+      currentMeta = {};
+      pendingContent = null;
+      pendingTimestamp = "";
+    };
+
     try {
       const lines = fs.readFileSync(filePath, "utf-8").split("\n");
       for (const raw of lines) {
         const line = raw.trim();
-        if (!line) continue;
         if (line.startsWith("<!--") && line.endsWith("-->")) {
+          flush();
           const metaContent = line.slice(4, -3).trim();
           for (const item of metaContent.split(";")) {
             const trimmed = item.trim();
@@ -139,24 +168,19 @@ export class ProceduralStorage {
         if (line.startsWith("[")) {
           const endIdx = line.indexOf("]");
           if (endIdx !== -1) {
-            const timestamp = line.slice(1, endIdx);
-            const content = line.slice(endIdx + 1).trim();
-            const tagsStr = currentMeta["tags"] || "";
-            const tags = tagsStr ? tagsStr.split(", ").filter(Boolean) : [];
-            const metadata: Record<string, string> = {};
-            for (const [k, v] of Object.entries(currentMeta)) {
-              if (k !== "tags" && k !== "id") metadata[k] = v;
-            }
-            entries.push({
-              id: currentMeta["id"],
-              timestamp, content, tags, metadata,
-              type: "procedural",
-              source: filePath,
-            });
-            currentMeta = {};
+            flush();
+            pendingTimestamp = line.slice(1, endIdx);
+            pendingContent = [line.slice(endIdx + 1).trim()];
+            continue;
           }
         }
+        if (pendingContent !== null) {
+          // Continuation line of a multi-line record.
+          pendingContent.push(raw);
+        }
+        // else: stray line with no open record — ignore as before.
       }
+      flush();
     } catch { /* read error → empty */ }
     return entries;
   }

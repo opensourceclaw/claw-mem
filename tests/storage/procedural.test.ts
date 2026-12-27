@@ -66,4 +66,36 @@ describe("ProceduralStorage", () => {
   it("should return empty for unknown skill name", () => {
     expect(storage.getSkill("nonexistent").length).toBe(0);
   });
+
+  // ── #66: multi-line content ─────────────────────────────────────────
+  describe("#66 multi-line content", () => {
+    it("round-trips multi-line content", () => {
+      const text = "step one\n\nstep two";
+      storage.store({ content: text, tags: ["deploy"], timestamp: "2026-06-29T10:00:00.000Z", id: "p1" });
+      const entries = storage.getSkill("deploy");
+      expect(entries.length).toBe(1);
+      expect(entries[0].content).toBe(text);
+    });
+
+    it("keeps blank lines and indentation", () => {
+      const text = "line one\n\n  indented line";
+      storage.store({ content: text, tags: ["deploy"], timestamp: "2026-06-29T10:00:00.000Z", id: "p2" });
+      expect(storage.getSkill("deploy")[0].content).toBe(text);
+    });
+
+    it("parses the following record correctly after a multi-line record", () => {
+      storage.store({ content: "first\ncontinued\n\nlast line", tags: ["deploy"], timestamp: "2026-06-29T10:00:00.000Z", id: "p3" });
+      storage.store({ content: "second", tags: ["deploy"], timestamp: "2026-06-29T10:00:01.000Z", id: "p4" });
+      const entries = storage.getSkill("deploy");
+      expect(entries.map((e) => e.content)).toEqual(["first\ncontinued\n\nlast line", "second"]);
+      expect(entries[1].id).toBe("p4");
+    });
+
+    it("round-trips multi-line content for records without metadata", () => {
+      storage.store({ content: "alpha\nbeta", tags: [], timestamp: "2026-06-29T10:00:00.000Z" });
+      const entries = storage.getSkill("general");
+      expect(entries.length).toBe(1);
+      expect(entries[0].content).toBe("alpha\nbeta");
+    });
+  });
 });
