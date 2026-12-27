@@ -129,6 +129,9 @@ results/
 # Published LoCoMo benchmark results (benchmarks/locomo)
 !benchmarks/locomo/results/
 !benchmarks/longmemeval/results/
+!benchmarks/memoryagentbench/results/
+# Full retrieval dumps are reproducible; only the per-query results are tracked
+benchmarks/memoryagentbench/results/*.retrieval.json
 !AGENTS.md
 !SOUL.md
 !USER.md
