@@ -124,12 +124,19 @@ export class SemanticStorage {
     if (!fs.existsSync(this.filePath)) return [];
     const entries: SemanticEntry[] = [];
     let currentMeta: Record<string, string> = {};
+    // #66: a record's content may span several lines — only its last line
+    // carries the `<!-- ts:… -->` marker. Accumulate the lines of the record
+    // being parsed and join them with "\n" when the marker arrives.
+    let pending: string[] = [];
     try {
       const lines = fs.readFileSync(this.filePath, "utf-8").split("\n");
       for (const raw of lines) {
         const line = raw.trim();
-        if (!line || line.startsWith("#")) continue;
+        // A metadata comment opens a record. Lines accumulated without a
+        // trailing ts marker are not a record (e.g. the MEMORY.md header) —
+        // discard and start the new record.
         if (line.startsWith("<!--") && line.endsWith("-->")) {
+          pending = [];
           const metaContent = line.slice(4, -3).trim();
           const delimiter = metaContent.includes("; ") ? "; " : ";";
           for (const item of metaContent.split(delimiter)) {
@@ -141,22 +148,32 @@ export class SemanticStorage {
           }
           continue;
         }
+        if (!line && pending.length === 0) continue;
+
         // v6.27.2: Support both old and new timestamp formats
         let timestamp = "";
         let content = "";
 
         // Try new format first: content <!-- ts:TIMESTAMP -->
-        const tsMatch = line.match(/^(.+?)\s*<!-- ts:([^>]+) -->$/);
+        const rawLine = raw.endsWith("\r") ? raw.slice(0, -1) : raw;
+        const tsMatch = rawLine.match(/^(.*?)\s*<!-- ts:([^>]+) -->\s*$/);
         if (tsMatch) {
-          content = tsMatch[1].trim();
-          timestamp = tsMatch[2];
-        } else if (line.startsWith("[")) {
+          pending.push(tsMatch[1]);
+          content = pending.join("\n").trim();
+          timestamp = tsMatch[2].trim();
+          pending = [];
+        } else if (pending.length === 0 && line.startsWith("[")) {
           // Fallback to old format: [TIMESTAMP] content
           const endIdx = line.indexOf("]");
           if (endIdx !== -1) {
             timestamp = line.slice(1, endIdx);
             content = line.slice(endIdx + 1).trim();
           }
+        } else {
+          // Continuation line of a multi-line record (kept verbatim so
+          // indentation, blank lines and markdown headings survive).
+          pending.push(raw);
+          continue;
         }
 
         if (timestamp || content) {

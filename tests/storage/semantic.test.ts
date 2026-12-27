@@ -155,4 +155,35 @@ new format entry <!-- ts:2026-06-02T00:00:00.000Z -->
       expect(file).not.toMatch(/\n\[2026-06-01/);
     });
   });
+
+  // ── #66: multi-line content ─────────────────────────────────────────
+  describe("#66 multi-line content", () => {
+    it("round-trips multi-line content", () => {
+      const text = "line one\n\nline two";
+      storage.store({ content: text, tags: [], timestamp: "2026-06-29T10:00:00.000Z", id: "x" });
+      const all = storage.getAll();
+      expect(all.length).toBe(1);
+      expect(all[0].content).toBe(text);
+    });
+
+    it("keeps markdown headings in a multi-line body", () => {
+      const text = "## Notes\n\n- first\n- second";
+      storage.store({ content: text, tags: ["notes"], timestamp: "2026-06-29T10:00:00.000Z", id: "h1" });
+      expect(storage.getAll()[0].content).toBe(text);
+    });
+
+    it("parses the following record correctly after a multi-line record", () => {
+      storage.store({ content: "first\ncontinued\n\n# last", tags: ["a"], timestamp: "2026-06-29T10:00:00.000Z", id: "m1" });
+      storage.store({ content: "second", tags: ["b"], timestamp: "2026-06-29T10:00:01.000Z", id: "m2" });
+      const all = storage.getAll();
+      expect(all.map((e) => e.content)).toEqual(["first\ncontinued\n\n# last", "second"]);
+      expect(all[1].id).toBe("m2");
+      expect(all[1].tags).toEqual(["b"]);
+    });
+
+    it("does not fold the file header into the first record", () => {
+      storage.store({ content: "body", tags: [], timestamp: "2026-06-29T10:00:00.000Z", id: "h2" });
+      expect(storage.getAll()[0].content).toBe("body");
+    });
+  });
 });
