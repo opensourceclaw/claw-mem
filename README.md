@@ -204,30 +204,14 @@ off by default. These numbers are from `main` after the #59 search-window and
 
 | Version | Date | Theme | Status |
 |---------|------|-------|--------|
-| v8.0.1 | 2026-12-25 | Bi-temporal & facts fixes (session_id preservation, error-pattern-card eventTime, facts-based contradiction detector) | Current |
-| v8.0.0 | 2026-12-24 | V8 GA (four-capability integration: bi-temporal, conflict resolution, facts, evidence) | |
-| v7.12.1 | 2026-12-03 | Production audit findings cleared (6 → 0) | |
-| v7.12.0 | 2026-11-30 | reload.turnHandover (OpenClaw 2026.11.5) | |
-| v7.11.0 | 2026-11-23 | Card prediction / backfill triplet | |
-| v7.10.1 | 2026-11-17 | Preference dual-source inconsistency fix (F2) | |
-| v7.10.0 | 2026-11-16 | ADR-007 — record-level evidence pointer & event time | |
-| v7.6.0 | 2026-09-06 | Error Pattern Cards (ADR-003~006: attribution, effectiveness closed loop, validation gate) | |
-| v7.5.1 | 2026-09-01 | Security Closure (deps + CodeQL sanitization, all security panels to zero) | |
-| v7.5.0 | 2026-08-31 | Usage-Based Retention Scoring (ADR-002, three-way fusion ranking) | |
-| v7.4.2 | 2026-08-29 | Patch Release | |
-| v7.4.1 | 2026-08-21 | Patch Release | |
-| v7.4.0 | 2026-08-21 | OpenClaw Runtime Integration Hardening | |
-| v7.3.0 | 2026-08-31 | Dependency Advisories Cleared + 9-Stage Pipeline (inbox protocol v4.1) | |
-| v7.2.0 | 2026-08-16 | First-Class OpenClaw Plugin Interface | |
-| v7.1.0 | 2026-08-16 | Plugin Tool Surface Expansion | |
+| v8.0.0 | 2026-12-24 | V8 GA (four-capability integration: bi-temporal, conflict resolution, facts, evidence) | Current |
 | v7.0.0 | 2026-08-01 | Capability Layer (IMemoryCapability for OpenClaw Runtime) | |
-| v6.26.8 | 2026-06-21 | Memory Benchmarks 100% | |
-| v6.26.6 | 2026-06-20 | Stable Release (Issue #15 Fix) | |
-| v6.26.0 | 2026-06-17 | Stable Release | |
 | v6.0.0 | 2026-05 | Three-Tier Storage Complete | |
 | v5.0.0 | 2026-04 | Concept Graph Foundation | |
 | v4.0.0 | 2026-03 | Write-Time Gating | |
 | v3.0.0 | 2026-02 | Basic Memory System | |
+
+Major releases only. Current release: v8.0.1 (2026-12-25).
 
 ### Upcoming
 
