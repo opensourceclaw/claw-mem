@@ -176,21 +176,23 @@ Reader 模型：`qwen4-max`（temperature 0，max 32 tokens，关闭思考）—
 
 v8.0.1 已知限制：语义检索需要 embedding provider，默认未启用。以上数字为 #59 搜索窗口与 #60 多行存储修复后的 `main`。
 
-### MemoryAgentBench（v8.0.1 试点轮）
+### MemoryAgentBench（全量，v8.0.1）
 
-在 [MemoryAgentBench](https://github.com/HUST-AI-HYZ/MemoryAgentBench)（ICLR 2026）上的试点轮，采用其 RAG-agent 协议：4096-token 分块作为 episodic 记忆、只用问题文本检索 top-10、reader 为 `qwen3.8-flash`。范围：7 次运行共 596 题（试点，非全量）。harness 与逐题结果见 [benchmarks/memoryagentbench](benchmarks/memoryagentbench)。
+在 [MemoryAgentBench](https://github.com/HUST-AI-HYZ/MemoryAgentBench)（ICLR 2026）上采用其 RAG-agent 协议：4096-token 分块作为 episodic 记忆、只用问题文本检索 top-10、reader 为 `qwen3.8-flash`。全量 shipped 套件：22 次运行、3,671 题、146 个上下文，覆盖四个 split（跳过 1 个过期配置，见 harness README）。harness 与逐题结果见 [benchmarks/memoryagentbench](benchmarks/memoryagentbench)。
 
-| 能力 | 子数据集（n） | 指标 | 分数 |
+| 能力 | 子数据集 | 指标 | 分数 |
 |------|------|------|------:|
-| 准确检索 | RULER-QA1 197K（100） | substring_exact_match | 64.0% |
-| 准确检索 | EventQA 64K，第 1/5 个上下文（100） | substring_exact_match | 66.0% * |
-| 冲突消解 | FactConsolidation-sh 6K（100） | substring_exact_match | 94.0% |
-| 冲突消解 | FactConsolidation-mh 6K（100） | substring_exact_match | 7.0% |
-| 冲突消解 | FactConsolidation-sh 64K（25） | substring_exact_match | 64.0% |
-| 长程理解 | DetectiveQA（71） | exact_match（格式归一） | 70.4% |
-| 测试时学习 | ICL-banking77（100） | exact_match（格式归一） | 95.0% |
+| 准确检索 | RULER-QA1 197K / QA2 421K | substring_exact_match | 64.0% / 59.0% |
+| 准确检索 | EventQA 64K / 128K / full | substring_exact_match | 92.6% / 95.4% / 87.0% * |
+| 准确检索 | LongMemEval_s* | LLM-judge answer check | 47.0% |
+| 冲突消解 | FactConsolidation-sh 6K → 262K | substring_exact_match | 94.0 / 82.0 / 77.0 / 57.0% |
+| 冲突消解 | FactConsolidation-mh 6K → 262K | substring_exact_match | 7.0 / 10.0 / 11.0 / 4.0% |
+| 长程理解 | DetectiveQA | exact_match（格式归一） | 70.4% † |
+| 长程理解 | InfBench summarization | LLM-judge F1 | 23.7% |
+| 测试时学习 | ICL banking77 / clinic150 / nlu / trec_coarse / trec_fine | exact_match（格式归一） | 95.0 / 97.0 / 89.0 / 89.0 / 83.0% † |
+| 测试时学习 | RecSys-redial | Recall@5 | 15.0% |
 
-\* EventQA 的 100 次 reader 调用中有 34 次被服务商内容审核拒绝（计为错误；成功返回的 66 题全部正确）。DetectiveQA 与 ICL 的严格 `exact_match` 为 0%，因为 benchmark 的 prompt 要求 JSON / `label: N` 输出，而其评分不解析这种格式；表中给的是格式归一后的 exact match。细节与限制见 [benchmarks/memoryagentbench](benchmarks/memoryagentbench)。
+\* EventQA 部分 reader prompt 被 Bailian 内容审核拒绝（64K/128K/full 分别为 33/500、5/500、3/500），按 0 分计；成功返回的题分别得 99.1%、96.4%、87.5%。† DetectiveQA 与 ICL 的严格 `exact_match` 为 0%，因为 prompt 要求 JSON / `label: N` 输出而 benchmark 的匹配器不解析这种格式；表中给的是格式归一后的 exact match。细节与耗时见 [benchmarks/memoryagentbench](benchmarks/memoryagentbench/README.md)。
 
 > **更正（2026-12-27）**：v6.26.x 的 ConvoMem / LoCoMo / LongMemEval “100%” 表格来自合成冒烟夹具、且用 gold fact 当检索 query 的 runner，不是 LoCoMo 结果，已撤回——见 issue #52。旧 runner 现已只用问题文本检索，并改为在合成夹具上报告 retrieval hit@5（检索冒烟指标，非答题准确率）；夹具来源与覆盖度见 [data/README.md](data/README.md)。ConvoMem 的重测待进行。
 
