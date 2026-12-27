@@ -67,6 +67,7 @@ const ROLE_PATHS: Record<CanonicalRole, string[]> = {
     "CHANGELOG.md",
     "RELEASE_NOTES.md",
     "RELEASE_NOTES_v",
+    "release-notes/",
     "RELEASE_CHECKLIST.md",
     "RELEASE_PROCESS.md",
     "openclaw.plugin.json",
