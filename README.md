@@ -163,15 +163,15 @@ indicative.
 
 | top-k | Single Hop | Multi Hop | Temporal | Open-Domain | Adversarial | Overall |
 |------:|-----------:|----------:|---------:|------------:|------------:|--------:|
-| 5  | 44.5 | 19.6 | 41.5 | 24.3 | 93.3 | **50.5** |
-| 10 | 48.6 | 25.3 | 42.2 | 22.4 | 93.3 | **53.0** |
-| 25 | 52.4 | 29.4 | 43.1 | 24.8 | 93.5 | **55.6** |
-| 50 | 55.0 | 34.7 | 39.9 | 26.4 | 91.9 | **56.6** |
+| 5  | 48.3 | 21.8 | 47.3 | 26.6 | 92.8 | **53.3** |
+| 10 | 52.7 | 27.2 | 45.8 | 23.6 | 93.0 | **55.6** |
+| 25 | 57.5 | 33.6 | 48.6 | 25.4 | 92.4 | **58.9** |
+| 50 | 60.5 | 37.2 | 45.0 | 23.3 | 91.9 | **59.9** |
 
-Known limits at v8.0.1 (documented in the harness README): `search()` builds its
-candidate set from the 500 most recent episodic records, and 6 of the 10 LoCoMo
-conversations exceed 500 turns; semantic retrieval needs an embedding provider
-and is off by default.
+These numbers are from `main` after the #59 search-window fix (all episodic
+records searchable). Known limits at v8.0.1: semantic retrieval needs an
+embedding provider and is off by default; multi-line memory content is
+truncated to its last line by the line-based episodic store (#60).
 
 ### LongMemEval (official dataset & judge, v8.0.1)
 
@@ -186,14 +186,14 @@ Harness and per-question results: [benchmarks/longmemeval](benchmarks/longmemeva
 
 | top-k | Overall acc. | Task-averaged | Abstention |
 |------:|-------------:|--------------:|-----------:|
-| 5  | 45.0 | 50.0 | 90.0 |
-| 10 | 53.0 | 56.9 | 90.0 |
-| 25 | 62.4 | 67.3 | 86.7 |
+| 5  | 46.2 | 51.4 | 90.0 |
+| 10 | 53.0 | 58.1 | 86.7 |
+| 25 | 61.4 | 66.2 | 80.0 |
 
 Known limits at v8.0.1: multi-line memory content is truncated to its last line
-by the line-based episodic store (the harness collapses newlines at ingest); the
-500-record search window affects 182/500 instances; semantic retrieval needs an
-embedding provider and is off by default.
+by the line-based episodic store (the harness collapses newlines at ingest);
+semantic retrieval needs an embedding provider and is off by default. These
+numbers are from `main` after the #59 search-window fix.
 
 > **Correction (2026-12-27):** the v6.26.x “100%” table for ConvoMem / LoCoMo /
 > LongMemEval came from synthetic smoke-test fixtures and a runner that passed

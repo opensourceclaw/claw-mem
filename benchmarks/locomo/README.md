@@ -40,28 +40,31 @@ token-plan), thinking disabled. Reader ≠ the paper's `gpt-3.5-turbo` reader, s
 compare with the paper/other systems only as an indication — the paper's
 gpt-3.5 RAG scores are 38.8 / 39.7 / 41.0 / 40.5 overall for top-k 5/10/25/50.
 
-## Results — claw-mem v8.0.1 (2026-12-27)
+## Results — claw-mem v8.0.1 + #59 search-window fix (2026-12-27)
 
 F1 percent (higher is better). `Evidence recall` is the share of evidence
 dialog ids present in the retrieved top-k (the official `recall@k`).
 
 | top-k | Single Hop | Multi Hop | Temporal | Open-Domain | Adversarial | **Overall** | Evidence recall |
 |------:|-----------:|----------:|---------:|------------:|------------:|------------:|----------------:|
-| 5  | 44.5 | 19.6 | 41.5 | 24.3 | 93.3 | **50.5** | 45.4 |
-| 10 | 48.6 | 25.3 | 42.2 | 22.4 | 93.3 | **53.0** | 50.9 |
-| 25 | 52.4 | 29.4 | 43.1 | 24.8 | 93.5 | **55.6** | 57.6 |
-| 50 | 55.0 | 34.7 | 39.9 | 26.4 | 91.9 | **56.6** | 63.1 |
+| 5  | 48.3 | 21.8 | 47.3 | 26.6 | 92.8 | **53.3** | 52.2 |
+| 10 | 52.7 | 27.2 | 45.8 | 23.6 | 93.0 | **55.6** | 58.1 |
+| 25 | 57.5 | 33.6 | 48.6 | 25.4 | 92.4 | **58.9** | 66.4 |
+| 50 | 60.5 | 37.2 | 45.0 | 23.3 | 91.9 | **59.9** | 73.2 |
+
+These numbers are from `main` after the issue #59 fix (`search()` now scans the
+full episodic store; pre-fix the 500-record window hid the oldest turns of 6/10
+conversations).
 
 Per-question results (question, prediction, F1, evidence, retrieved `dia_id`s):
 `results/locomo-qa-k{5,10,25,50}.json`; aggregates in `results/summary.json`.
 
 ### Known limits found while running this (v8.0.1)
 
-- **500-record search window.** `MemoryManager.search()` builds its candidate
-  set from `episodic.getRecent(500)` (the 500 most recently stored records).
-  Six of the ten LoCoMo conversations have 509–689 turns, so their earliest
-  turns can never be retrieved. 408 / 1,986 questions (20.5%) have at least one
-  evidence turn outside the window; 530 / 2,815 evidence spans (18.8%).
+- ~~**500-record search window**~~ — fixed by #59 (`search()` / `buildIndex()`
+  now read `episodic.getAll()`). Before the fix, `search()` built its candidate
+  set from `episodic.getRecent(500)`: 408 / 1,986 questions (20.5%) had at least
+  one evidence turn outside the window (530 / 2,815 evidence spans, 18.8%).
 - **No embedding provider is configured out of the box**, so the semantic leg
   of hybrid search is disabled and retrieval here is n-gram/keyword only.
 - **Category-5 option text.** Upstream `evaluate_qa.py` formats the distractor
