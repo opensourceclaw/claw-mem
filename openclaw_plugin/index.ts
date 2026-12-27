@@ -11,14 +11,14 @@ import * as fs from "fs";
 import * as path from "path";
 import { Type } from "@sinclair/typebox";
 import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
-import { VERSION } from "./version";
-import { handleRequest, type JsonRpcRequest } from "./bridge";
-import { CARD_INTENT_PREFIX } from "./storage/error-pattern-card/parse.js";
-import { getMemoryManager, type MemoryManager } from "./memory_manager";
-import { ConstitutionStore } from "./constitution";
-import { TranscriptStorage, type TranscriptConfig } from "./transcript/index.js";
-import { RecapGenerator, type Recap } from "./transcript/recap-generator.js";
-import { clearGlobalQueryCache } from "./retrieval/query_cache.js";
+import { VERSION } from "../src/version";
+import { handleRequest, type JsonRpcRequest } from "../src/bridge";
+import { CARD_INTENT_PREFIX } from "../src/storage/error-pattern-card/parse.js";
+import { getMemoryManager, type MemoryManager } from "../src/memory_manager";
+import { ConstitutionStore } from "../src/constitution";
+import { TranscriptStorage, type TranscriptConfig } from "../src/transcript/index.js";
+import { RecapGenerator, type Recap } from "../src/transcript/recap-generator.js";
+import { clearGlobalQueryCache } from "../src/retrieval/query_cache.js";
 
 // ============================================================================
 // Type Definitions
