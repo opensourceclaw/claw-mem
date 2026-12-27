@@ -6,11 +6,13 @@ This document defines the governance structure for the claw-mem project.
 
 claw-mem follows a three-role governance model:
 
-| Role | Name | Responsibility |
-|------|------|---------------|
-| **A** | Friday | Project & Product Management — requirements, acceptance criteria, releases |
-| **B** | Jarvis | Product Implementation & Built-in Quality — architecture, development, testing |
-| **C** | EDITH | Independent Quality Control — system testing, exploratory testing, release gatekeeping (veto power) |
+| Role | Persona | AgentRole(s) | Responsibility |
+|------|---------|--------------|---------------|
+| **A** | Jarvis | ArchitectAgent, ObserveAgent, GovernAgent | Project & Architecture Management — requirements, architecture, plan/design review, governance |
+| **B** | Friday | CodeAgent, BuildAgent | Product Implementation & Built-in Quality — development, unit testing, release-candidate builds |
+| **C** | Karen | TestAgent | Independent Quality Control — system testing, exploratory testing, acceptance, release gatekeeping (veto power) |
+
+Release & Operations are held by **Edith** (ReleaseAgent, DeployAgent, OpsAgent); independent advisory review (second DESIGN-REVIEW signature) by **Vision** (AdvisoryAgent); ProductOwner / release-approval authority by **Peter** (ProductOwner).
 
 ## Roles
 
@@ -23,7 +25,7 @@ Maintainers have commit access and are responsible for:
 - Enforcing the Code of Conduct
 - Making architectural decisions
 
-**Current Maintainers**: Friday (Project Lead), Jarvis (Engineering Lead)
+**Current Maintainers**: Jarvis (Project Lead / Architecture & Governance), Friday (Implementation), Karen (Quality & Acceptance), Edith (Release & Operations)
 
 ### Contributor
 
@@ -73,4 +75,4 @@ Each pre-release stage requires:
 
 ---
 
-*Last updated: 2026-06-13*
+*Last updated: 2026-12-27*
