@@ -6,12 +6,12 @@
   "types": "dist/src/index.d.ts",
   "exports": {
     ".": "./dist/src/index.js",
-    "./plugin": "./dist/src/plugin.js",
+    "./plugin": "./dist/openclaw_plugin/index.js",
     "./pi": "./pi_plugin/index.ts"
   },
   "openclaw": {
     "extensions": [
-      "./dist/src/plugin.js"
+      "./dist/openclaw_plugin/index.js"
     ],
     "compat": {
       "pluginApi": ">=2026.3.28",

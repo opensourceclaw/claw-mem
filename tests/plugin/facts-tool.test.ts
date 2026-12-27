@@ -8,7 +8,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
-import plugin from "../../src/plugin";
+import plugin from "../../openclaw_plugin/index";
 import { getMemoryManager, resetMemoryManager, type MemoryManager } from "../../src/memory_manager.js";
 
 interface RegisteredTool {
