@@ -16,10 +16,10 @@
     "memory-search",
     "memory-manage"
   ],
-  "entry": "./dist/src/plugin.js",
+  "entry": "./dist/openclaw_plugin/index.js",
   "exports": {
-    ".": "./dist/src/plugin.js",
-    "./plugin": "./dist/src/plugin.js",
+    ".": "./dist/openclaw_plugin/index.js",
+    "./plugin": "./dist/openclaw_plugin/index.js",
     "./types": "./dist/src/types.d.ts"
   },
   "configSchema": {
