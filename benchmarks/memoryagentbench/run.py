@@ -89,6 +89,11 @@ def main():
     if not (bench_dir / "conversation_creator.py").exists():
         raise SystemExit(f"not a MemoryAgentBench checkout: {bench_dir}")
 
+    # Resolve output paths before chdir; upstream post_process for RecSys reads
+    # ./processed_data/Recsys_Redial/entity2id.json relative to the cwd.
+    out_path = Path(args.out).expanduser().resolve()
+    retrieval_arg = Path(args.retrieval).expanduser().resolve() if args.retrieval else None
+
     sys.path.insert(0, str(bench_dir))
     sys.path.insert(0, str(HERE.parent / "longmemeval"))  # reuse llm_client.py
     import yaml
@@ -153,11 +158,14 @@ def main():
         ],
     }
 
-    if args.retrieval:
-        retrieval_file = Path(args.retrieval)
+    if retrieval_arg:
+        retrieval_file = retrieval_arg
     else:
-        retrieval_file = Path(args.out).with_suffix(".retrieval.json")
+        retrieval_file = out_path.with_suffix(".retrieval.json")
     retrieval_file.parent.mkdir(parents=True, exist_ok=True)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    os.chdir(bench_dir)  # upstream metrics use cwd-relative data files
 
     if not args.no_node:
         with tempfile.TemporaryDirectory(prefix="mab-jobs-") as tmpdir:
@@ -222,6 +230,7 @@ def main():
             "output": text,
             "error": error,
             "metrics": metrics,
+            "postProcessError": extra.get("post_process_error"),
             "parsed_output": extra.get("parsed_output"),
             "flexibleExactMatch": flexible_exact_match(sub_dataset, text, item["answer"]),
             "usage": usage,
@@ -323,8 +332,8 @@ def main():
         ],
         "queries": records,
     }
-    Path(args.out).write_text(json.dumps(out, indent=2))
-    print(f"[memoryagentbench] wrote {args.out}")
+    out_path.write_text(json.dumps(out, indent=2))
+    print(f"[memoryagentbench] wrote {out_path}")
     print(f"[memoryagentbench] {sub_dataset}: {primary} = {avg_metrics.get(primary)}% "
           f"({summary['errors']} errors, {in_tok} in / {out_tok} out tokens)")
     print(f"[memoryagentbench] other metrics: {avg_metrics}")

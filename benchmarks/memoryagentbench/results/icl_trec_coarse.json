@@ -1,0 +1,3489 @@
+{
+  "meta": {
+    "benchmark": "MemoryAgentBench (HUST-AI-HYZ)",
+    "harness": "benchmarks/memoryagentbench/run.py",
+    "clawMemVersion": "8.0.1",
+    "clawMemCommit": "d60ec1d8b343058840e8ee9cef8c9bae797dbf9f",
+    "datasetConfigFile": "/Users/petercheng/workspace/benchmark/MemoryAgentBench/configs/data_conf/Test_Time_Learning/ICL/ICL_trec_coarse.yaml",
+    "generatedAt": "2026-12-27T22:21:32+0800",
+    "maxQueries": 0,
+    "maxContexts": null
+  },
+  "summary": {
+    "sub_dataset": "icl_trec_coarse_6600shot_balance",
+    "dataset_config_used": {
+      "dataset": "Test_Time_Learning",
+      "chunk_size": 4096,
+      "debug": false,
+      "seed": 42,
+      "context_max_length": 131072,
+      "sub_dataset": "icl_trec_coarse_6600shot_balance",
+      "generation_max_length": 20,
+      "test_files": "",
+      "demo_files": "",
+      "use_chat_template": false,
+      "max_test_samples": 100,
+      "shots": 0,
+      "stop_new_line": true,
+      "tag": null
+    },
+    "n_contexts": 1,
+    "n_queries": 100,
+    "topk": 10,
+    "reader": {
+      "provider": "bailian-token-plan",
+      "model": "qwen3.8-flash",
+      "temperature": 0
+    },
+    "primary_metric": "exact_match",
+    "primary_score_pct": 0.0,
+    "metrics_avg_pct": {
+      "exact_match": 0.0,
+      "f1": 59.33,
+      "rougeL_f1": 59.33,
+      "rougeL_recall": 89.0,
+      "rougeLsum_f1": 59.33,
+      "rougeLsum_recall": 89.0,
+      "substring_exact_match": 89.0
+    },
+    "errors": 0,
+    "success_only_primary_score_pct": 0.0,
+    "flexible_exact_match_pct": 89.0,
+    "tokens": {
+      "input": 3134949,
+      "output": 400
+    },
+    "timing_ms": {
+      "search_avg": 1.016,
+      "search_p50": 0.897,
+      "search_p95": 1.619,
+      "reader_avg": 2472.8,
+      "reader_p50": 2515.3,
+      "reader_p95": 3287.6
+    },
+    "memory": {
+      "chunks_total": 26,
+      "stored_total": 26,
+      "failed_total": 0,
+      "construction_ms_per_context": 129.9,
+      "construction_ms_max": 129.926,
+      "index_build_ms_avg": 32.4
+    }
+  },
+  "contexts": [
+    {
+      "id": "0",
+      "chunks": 26,
+      "stored": 26,
+      "failed": 0,
+      "storeTotalMs": 94.032,
+      "avgStoreMs": 3.571,
+      "indexBuildMs": 32.437,
+      "memoryConstructionMs": 129.926,
+      "episodicCount": 26,
+      "bm25DocCount": 26
+    }
+  ],
+  "queries": [
+    {
+      "context_id": "0",
+      "query_id": 0,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no0",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the population of Venezuela ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33918,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2012.9,
+      "searchMs": 1.611
+    },
+    {
+      "context_id": "0",
+      "query_id": 1,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no1",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What does target heart rate mean ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 42092,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2635.3,
+      "searchMs": 1.617
+    },
+    {
+      "context_id": "0",
+      "query_id": 2,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no2",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What currency does Luxembourg use ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29829,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3073.7,
+      "searchMs": 1.752
+    },
+    {
+      "context_id": "0",
+      "query_id": 3,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no3",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:How long did Rip Van Winkle sleep ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33915,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2691.3,
+      "searchMs": 1.204
+    },
+    {
+      "context_id": "0",
+      "query_id": 4,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no4",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Material called linen is made from what plant ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 21639,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 20480,
+        "prompt_tokens_details": {
+          "cached_tokens": 20480
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1906.6,
+      "searchMs": 0.949
+    },
+    {
+      "context_id": "0",
+      "query_id": 5,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no5",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is phenylalanine ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 38007,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2655.0,
+      "searchMs": 1.126
+    },
+    {
+      "context_id": "0",
+      "query_id": 6,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no6",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is a group of turkeys called ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29793,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2458.9,
+      "searchMs": 0.945
+    },
+    {
+      "context_id": "0",
+      "query_id": 7,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no7",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What are enzymes ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33864,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3476.2,
+      "searchMs": 0.871
+    },
+    {
+      "context_id": "0",
+      "query_id": 8,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no8",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Why is the sun yellow ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33861,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1685.7,
+      "searchMs": 0.867
+    },
+    {
+      "context_id": "0",
+      "query_id": 9,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no9",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What state is the geographic center of the lower 48 states ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 37990,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2557.1,
+      "searchMs": 0.894
+    },
+    {
+      "context_id": "0",
+      "query_id": 10,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no10",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is foot and mouth disease ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 25731,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1901.3,
+      "searchMs": 1.34
+    },
+    {
+      "context_id": "0",
+      "query_id": 11,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no11",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is sonar ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33871,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2094.8,
+      "searchMs": 0.919
+    },
+    {
+      "context_id": "0",
+      "query_id": 12,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no12",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:When was Thomas Jefferson born ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 37953,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2516.9,
+      "searchMs": 0.864
+    },
+    {
+      "context_id": "0",
+      "query_id": 13,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no13",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the Ohio state bird ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 37957,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1700.9,
+      "searchMs": 0.857
+    },
+    {
+      "context_id": "0",
+      "query_id": 14,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no14",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What are the colors of the German flag ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33871,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3157.6,
+      "searchMs": 0.877
+    },
+    {
+      "context_id": "0",
+      "query_id": 15,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no15",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Who won Ms. American in 1989 ? \n\n label:",
+      "answer": [
+        "0"
+      ],
+      "output": "label: 0",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 0",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 37962,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2946.6,
+      "searchMs": 0.856
+    },
+    {
+      "context_id": "0",
+      "query_id": 16,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no16",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Where on the body is a mortarboard worn ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33922,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3358.1,
+      "searchMs": 1.275
+    },
+    {
+      "context_id": "0",
+      "query_id": 17,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no17",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the width of a football field ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33862,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2671.5,
+      "searchMs": 0.954
+    },
+    {
+      "context_id": "0",
+      "query_id": 18,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no18",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Who is the Prime Minister of Canada ? \n\n label:",
+      "answer": [
+        "0"
+      ],
+      "output": "label: 0",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 0",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 25735,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1570.4,
+      "searchMs": 0.937
+    },
+    {
+      "context_id": "0",
+      "query_id": 19,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no19",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the conversion rate between dollars and pounds ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 38020,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1704.6,
+      "searchMs": 0.945
+    },
+    {
+      "context_id": "0",
+      "query_id": 20,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no20",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is fibromyalgia ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29808,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1755.2,
+      "searchMs": 0.887
+    },
+    {
+      "context_id": "0",
+      "query_id": 21,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no21",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What are the spots on dominoes called ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33874,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3164.8,
+      "searchMs": 0.957
+    },
+    {
+      "context_id": "0",
+      "query_id": 22,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no22",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What city is also known as `` The Gateway to the West '' ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 37986,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3115.9,
+      "searchMs": 1.041
+    },
+    {
+      "context_id": "0",
+      "query_id": 23,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no23",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Who discovered x-rays ? \n\n label:",
+      "answer": [
+        "0"
+      ],
+      "output": "label: 0",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 0",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33862,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3224.9,
+      "searchMs": 1.049
+    },
+    {
+      "context_id": "0",
+      "query_id": 24,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no24",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:How much does water weigh ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33913,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1759.6,
+      "searchMs": 1.008
+    },
+    {
+      "context_id": "0",
+      "query_id": 25,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no25",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Mercury , what year was it discovered ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29810,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2939.2,
+      "searchMs": 1.067
+    },
+    {
+      "context_id": "0",
+      "query_id": 26,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no26",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Where do apple snails live ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33842,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1739.1,
+      "searchMs": 1.203
+    },
+    {
+      "context_id": "0",
+      "query_id": 27,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no27",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the rainiest place on Earth ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 37932,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2577.5,
+      "searchMs": 1.61
+    },
+    {
+      "context_id": "0",
+      "query_id": 28,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no28",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Who invented the hula hoop ? \n\n label:",
+      "answer": [
+        "0"
+      ],
+      "output": "label: 0",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 0",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29785,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2727.8,
+      "searchMs": 0.97
+    },
+    {
+      "context_id": "0",
+      "query_id": 29,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no29",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the longest suspension bridge in the U.S. ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33875,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2721.6,
+      "searchMs": 0.97
+    },
+    {
+      "context_id": "0",
+      "query_id": 30,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no30",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is plastic made of ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 33860,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2492.3,
+      "searchMs": 0.913
+    },
+    {
+      "context_id": "0",
+      "query_id": 31,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no31",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:How far is it from Denver to Aspen ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33897,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1951.1,
+      "searchMs": 1.005
+    },
+    {
+      "context_id": "0",
+      "query_id": 32,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no32",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the criterion for being legally blind ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 33880,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2479.2,
+      "searchMs": 1.131
+    },
+    {
+      "context_id": "0",
+      "query_id": 33,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no33",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Who invented the instant Polaroid camera ? \n\n label:",
+      "answer": [
+        "0"
+      ],
+      "output": "label: 0",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 0",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29850,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2592.3,
+      "searchMs": 1.089
+    },
+    {
+      "context_id": "0",
+      "query_id": 34,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no34",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the distance in miles from the earth to the sun ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29803,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2854.5,
+      "searchMs": 1.063
+    },
+    {
+      "context_id": "0",
+      "query_id": 35,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no35",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:In which state would you find the Catskill Mountains ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29782,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1778.3,
+      "searchMs": 1.101
+    },
+    {
+      "context_id": "0",
+      "query_id": 36,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no36",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is a prism ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 17511,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 24576,
+        "prompt_tokens_details": {
+          "cached_tokens": 24576
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1723.2,
+      "searchMs": 1.036
+    },
+    {
+      "context_id": "0",
+      "query_id": 37,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no37",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:How fast is sound ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29816,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2585.2,
+      "searchMs": 1.681
+    },
+    {
+      "context_id": "0",
+      "query_id": 38,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no38",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What does cc in engines mean ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 2",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 2",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 29772,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1999.0,
+      "searchMs": 0.897
+    },
+    {
+      "context_id": "0",
+      "query_id": 39,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no39",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is an ulcer ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 9345,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 32768,
+        "prompt_tokens_details": {
+          "cached_tokens": 32768
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2555.8,
+      "searchMs": 0.841
+    },
+    {
+      "context_id": "0",
+      "query_id": 40,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no40",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is compounded interest ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 21576,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 20480,
+        "prompt_tokens_details": {
+          "cached_tokens": 20480
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2501.8,
+      "searchMs": 0.844
+    },
+    {
+      "context_id": "0",
+      "query_id": 41,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no41",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What does CPR stand for ? \n\n label:",
+      "answer": [
+        "2"
+      ],
+      "output": "label: 2",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 2",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 25680,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2553.9,
+      "searchMs": 0.839
+    },
+    {
+      "context_id": "0",
+      "query_id": 42,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no42",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is hybridization ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29815,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2690.6,
+      "searchMs": 0.865
+    },
+    {
+      "context_id": "0",
+      "query_id": 43,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no43",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:How fast is alcohol absorbed ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 42080,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2645.1,
+      "searchMs": 0.885
+    },
+    {
+      "context_id": "0",
+      "query_id": 44,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no44",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Who was the first American to walk in space ? \n\n label:",
+      "answer": [
+        "0"
+      ],
+      "output": "label: 0",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 0",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 25681,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2724.3,
+      "searchMs": 0.899
+    },
+    {
+      "context_id": "0",
+      "query_id": 45,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no45",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What are pediatricians ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29799,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2093.0,
+      "searchMs": 0.89
+    },
+    {
+      "context_id": "0",
+      "query_id": 46,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no46",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the sales tax rate in New York ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 37982,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2767.4,
+      "searchMs": 0.933
+    },
+    {
+      "context_id": "0",
+      "query_id": 47,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no47",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the money they use in Zambia ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 25695,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2071.5,
+      "searchMs": 0.878
+    },
+    {
+      "context_id": "0",
+      "query_id": 48,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no48",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is acetic acid ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29784,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3449.3,
+      "searchMs": 1.569
+    },
+    {
+      "context_id": "0",
+      "query_id": 49,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no49",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:When was Lyndon B. Johnson born ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33951,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1766.2,
+      "searchMs": 0.878
+    },
+    {
+      "context_id": "0",
+      "query_id": 50,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no50",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:In what spacecraft did U.S. astronaut Alan Shepard make his historic 1961 flight ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 38023,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3464.0,
+      "searchMs": 0.865
+    },
+    {
+      "context_id": "0",
+      "query_id": 51,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no51",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:How cold should a refrigerator be ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33894,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2240.7,
+      "searchMs": 0.875
+    },
+    {
+      "context_id": "0",
+      "query_id": 52,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no52",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is another astronomic term for the Northern Lights ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29763,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3255.0,
+      "searchMs": 0.933
+    },
+    {
+      "context_id": "0",
+      "query_id": 53,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no53",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Where is the Shawnee National Forest ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 37990,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1736.4,
+      "searchMs": 0.876
+    },
+    {
+      "context_id": "0",
+      "query_id": 54,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no54",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:How much of an apple is water ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29809,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2777.1,
+      "searchMs": 0.895
+    },
+    {
+      "context_id": "0",
+      "query_id": 55,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no55",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is strep throat ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29784,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1847.4,
+      "searchMs": 0.872
+    },
+    {
+      "context_id": "0",
+      "query_id": 56,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no56",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is poliomyelitis ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 37981,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2930.2,
+      "searchMs": 0.902
+    },
+    {
+      "context_id": "0",
+      "query_id": 57,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no57",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the temperature at the center of the earth ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29777,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2507.1,
+      "searchMs": 0.911
+    },
+    {
+      "context_id": "0",
+      "query_id": 58,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no58",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Where is the Lourve ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33889,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2104.5,
+      "searchMs": 0.881
+    },
+    {
+      "context_id": "0",
+      "query_id": 59,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no59",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the longest bone in the human body ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33922,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2573.4,
+      "searchMs": 1.898
+    },
+    {
+      "context_id": "0",
+      "query_id": 60,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no60",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What state has the least amount of rain per year ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29759,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1967.2,
+      "searchMs": 2.656
+    },
+    {
+      "context_id": "0",
+      "query_id": 61,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no61",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is neurology ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29778,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1756.7,
+      "searchMs": 0.952
+    },
+    {
+      "context_id": "0",
+      "query_id": 62,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no62",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the statue of liberty made of ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 33893,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2023.9,
+      "searchMs": 0.882
+    },
+    {
+      "context_id": "0",
+      "query_id": 63,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no63",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What was W.C. Fields ' real name ? \n\n label:",
+      "answer": [
+        "0"
+      ],
+      "output": "label: 0",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 0",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33865,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2453.0,
+      "searchMs": 0.851
+    },
+    {
+      "context_id": "0",
+      "query_id": 64,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no64",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is solar wind ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 21597,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 20480,
+        "prompt_tokens_details": {
+          "cached_tokens": 20480
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2654.1,
+      "searchMs": 0.836
+    },
+    {
+      "context_id": "0",
+      "query_id": 65,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no65",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What position did Willie Davis play in baseball ? \n\n label:",
+      "answer": [
+        "0"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 33879,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2515.3,
+      "searchMs": 0.866
+    },
+    {
+      "context_id": "0",
+      "query_id": 66,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no66",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Who was the abolitionist who led the raid on Harper 's Ferry in 1859 ? \n\n label:",
+      "answer": [
+        "0"
+      ],
+      "output": "label: 0",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 0",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29773,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2700.4,
+      "searchMs": 0.892
+    },
+    {
+      "context_id": "0",
+      "query_id": 67,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no67",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Who was the first woman governor in the U.S. ? \n\n label:",
+      "answer": [
+        "0"
+      ],
+      "output": "label: 0",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 0",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33934,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2492.2,
+      "searchMs": 0.872
+    },
+    {
+      "context_id": "0",
+      "query_id": 68,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no68",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What are solar cells ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 25660,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2492.6,
+      "searchMs": 0.865
+    },
+    {
+      "context_id": "0",
+      "query_id": 69,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no69",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:When was the telephone invented ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29811,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2554.2,
+      "searchMs": 0.887
+    },
+    {
+      "context_id": "0",
+      "query_id": 70,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no70",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is another name for vitamin B1 ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33945,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3182.5,
+      "searchMs": 0.928
+    },
+    {
+      "context_id": "0",
+      "query_id": 71,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no71",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the major fault line near Kentucky ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 29735,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2511.0,
+      "searchMs": 0.897
+    },
+    {
+      "context_id": "0",
+      "query_id": 72,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no72",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Where is the Savannah River ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33918,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1760.6,
+      "searchMs": 0.862
+    },
+    {
+      "context_id": "0",
+      "query_id": 73,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no73",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What city 's newspaper is called `` The Star '' ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 25749,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1969.4,
+      "searchMs": 1.299
+    },
+    {
+      "context_id": "0",
+      "query_id": 74,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no74",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What planet has the strongest magnetic field of all the planets ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 33858,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 8541.3,
+      "searchMs": 0.928
+    },
+    {
+      "context_id": "0",
+      "query_id": 75,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no75",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is severance pay ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29776,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2621.4,
+      "searchMs": 0.855
+    },
+    {
+      "context_id": "0",
+      "query_id": 76,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no76",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What breed of hunting dog did the Beverly Hillbillies own ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33897,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3287.6,
+      "searchMs": 0.865
+    },
+    {
+      "context_id": "0",
+      "query_id": 77,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no77",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the population of China ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 13394,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 28672,
+        "prompt_tokens_details": {
+          "cached_tokens": 28672
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1164.4,
+      "searchMs": 0.875
+    },
+    {
+      "context_id": "0",
+      "query_id": 78,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no78",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What are semiconductors ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33861,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1969.2,
+      "searchMs": 0.84
+    },
+    {
+      "context_id": "0",
+      "query_id": 79,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no79",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What body of water are the Canary Islands in ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 25734,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1667.5,
+      "searchMs": 0.879
+    },
+    {
+      "context_id": "0",
+      "query_id": 80,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no80",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What does the word fortnight mean ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 25706,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2407.5,
+      "searchMs": 0.861
+    },
+    {
+      "context_id": "0",
+      "query_id": 81,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no81",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What monastery was raided by Vikings in the late eighth century ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 33843,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2188.0,
+      "searchMs": 0.917
+    },
+    {
+      "context_id": "0",
+      "query_id": 82,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no82",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What did Edward Binney and Howard Smith invent in 1903 ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 42081,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1822.3,
+      "searchMs": 1.029
+    },
+    {
+      "context_id": "0",
+      "query_id": 83,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no83",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:When was President Kennedy shot ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29790,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1992.1,
+      "searchMs": 1.873
+    },
+    {
+      "context_id": "0",
+      "query_id": 84,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no84",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is a thermometer ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29815,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2147.9,
+      "searchMs": 0.888
+    },
+    {
+      "context_id": "0",
+      "query_id": 85,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no85",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the earth 's diameter ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 25731,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1542.0,
+      "searchMs": 0.849
+    },
+    {
+      "context_id": "0",
+      "query_id": 86,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no86",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is mold ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 25682,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2795.0,
+      "searchMs": 0.867
+    },
+    {
+      "context_id": "0",
+      "query_id": 87,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no87",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What does `` Sitting Shiva '' mean ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29807,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2676.9,
+      "searchMs": 0.853
+    },
+    {
+      "context_id": "0",
+      "query_id": 88,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no88",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is desktop publishing ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 25665,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1664.1,
+      "searchMs": 0.832
+    },
+    {
+      "context_id": "0",
+      "query_id": 89,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no89",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Who discovered radium ? \n\n label:",
+      "answer": [
+        "0"
+      ],
+      "output": "label: 0",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 0",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33900,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1695.1,
+      "searchMs": 0.859
+    },
+    {
+      "context_id": "0",
+      "query_id": 90,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no90",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is mad cow disease ? \n\n label:",
+      "answer": [
+        "3"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29770,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2898.3,
+      "searchMs": 0.854
+    },
+    {
+      "context_id": "0",
+      "query_id": 91,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no91",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the location of Lake Champlain ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29765,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2606.8,
+      "searchMs": 0.882
+    },
+    {
+      "context_id": "0",
+      "query_id": 92,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no92",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is the proper name for a female walrus ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29812,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2420.3,
+      "searchMs": 0.904
+    },
+    {
+      "context_id": "0",
+      "query_id": 93,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no93",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:When was Rosa Parks born ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 33903,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3098.3,
+      "searchMs": 0.881
+    },
+    {
+      "context_id": "0",
+      "query_id": 94,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no94",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:When were William Shakespeare 's twins born ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29794,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1868.8,
+      "searchMs": 1.619
+    },
+    {
+      "context_id": "0",
+      "query_id": 95,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no95",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What is natural gas composed of ? \n\n label:",
+      "answer": [
+        "1"
+      ],
+      "output": "label: 3",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 3",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 29787,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2681.2,
+      "searchMs": 0.876
+    },
+    {
+      "context_id": "0",
+      "query_id": 96,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no96",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:How tall is the Gateway Arch in St. Louis , MO ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 42055,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2621.4,
+      "searchMs": 0.845
+    },
+    {
+      "context_id": "0",
+      "query_id": 97,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no97",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:Who was the first governor of Alaska ? \n\n label:",
+      "answer": [
+        "0"
+      ],
+      "output": "label: 0",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 0",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 29765,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3016.4,
+      "searchMs": 0.844
+    },
+    {
+      "context_id": "0",
+      "query_id": 98,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no98",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:When was the first Wal-Mart store opened ? \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 25710,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 16384,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1933.8,
+      "searchMs": 0.833
+    },
+    {
+      "context_id": "0",
+      "query_id": 99,
+      "qa_pair_id": "icl_trec_coarse_6600shot_balance_no99",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:What New York City structure is also known as the Twin Towers ? \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 1",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 1",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 33882,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2706.0,
+      "searchMs": 0.926
+    }
+  ]
+}

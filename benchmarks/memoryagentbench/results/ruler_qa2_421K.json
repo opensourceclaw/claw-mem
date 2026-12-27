@@ -1,0 +1,3488 @@
+{
+  "meta": {
+    "benchmark": "MemoryAgentBench (HUST-AI-HYZ)",
+    "harness": "benchmarks/memoryagentbench/run.py",
+    "clawMemVersion": "8.0.1",
+    "clawMemCommit": "d60ec1d8b343058840e8ee9cef8c9bae797dbf9f",
+    "datasetConfigFile": "/Users/petercheng/workspace/benchmark/MemoryAgentBench/configs/data_conf/Accurate_Retrieval/Ruler/QA/Ruler_qa2_421k.yaml",
+    "generatedAt": "2026-12-27T22:16:24+0800",
+    "maxQueries": 0,
+    "maxContexts": null
+  },
+  "summary": {
+    "sub_dataset": "ruler_qa2_421K",
+    "dataset_config_used": {
+      "dataset": "Accurate_Retrieval",
+      "chunk_size": 4096,
+      "debug": false,
+      "seed": 42,
+      "context_max_length": 524288,
+      "sub_dataset": "ruler_qa2_421K",
+      "generation_max_length": 50,
+      "test_files": "",
+      "demo_files": "",
+      "use_chat_template": true,
+      "max_test_samples": 100,
+      "shots": 0,
+      "tag": null
+    },
+    "n_contexts": 1,
+    "n_queries": 100,
+    "topk": 10,
+    "reader": {
+      "provider": "bailian-token-plan",
+      "model": "qwen3.8-flash",
+      "temperature": 0
+    },
+    "primary_metric": "substring_exact_match",
+    "primary_score_pct": 59.0,
+    "metrics_avg_pct": {
+      "exact_match": 56.0,
+      "f1": 66.3,
+      "rougeL_f1": 67.33,
+      "rougeL_recall": 67.16,
+      "rougeLsum_f1": 67.33,
+      "rougeLsum_recall": 67.16,
+      "substring_exact_match": 59.0
+    },
+    "errors": 0,
+    "success_only_primary_score_pct": 59.0,
+    "flexible_exact_match_pct": null,
+    "tokens": {
+      "input": 4298370,
+      "output": 419
+    },
+    "timing_ms": {
+      "search_avg": 7.83,
+      "search_p50": 7.582,
+      "search_p95": 9.905,
+      "reader_avg": 3793.3,
+      "reader_p50": 2995.8,
+      "reader_p95": 7817.9
+    },
+    "memory": {
+      "chunks_total": 106,
+      "stored_total": 106,
+      "failed_total": 0,
+      "construction_ms_per_context": 2835.6,
+      "construction_ms_max": 2835.633,
+      "index_build_ms_avg": 192.6
+    }
+  },
+  "contexts": [
+    {
+      "id": "0",
+      "chunks": 106,
+      "stored": 106,
+      "failed": 0,
+      "storeTotalMs": 2627.012,
+      "avgStoreMs": 24.77,
+      "indexBuildMs": 192.613,
+      "memoryConstructionMs": 2835.633,
+      "episodicCount": 106,
+      "bm25DocCount": 106
+    }
+  ],
+  "queries": [
+    {
+      "context_id": "0",
+      "query_id": 0,
+      "qa_pair_id": "ruler_qa2_421K_no0",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Were Scott Derrickson and Ed Wood of the same nationality?",
+      "answer": [
+        "yes"
+      ],
+      "output": "Yes",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Yes",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44706,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1971.8,
+      "searchMs": 8.233
+    },
+    {
+      "context_id": "0",
+      "query_id": 1,
+      "qa_pair_id": "ruler_qa2_421K_no1",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
+      "answer": [
+        "Chief of Protocol"
+      ],
+      "output": "United States ambassador to Ghana and to Czechoslovakia",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "United States ambassador to Ghana and to Czechoslovakia",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44746,
+        "output_tokens": 11,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2405.0,
+      "searchMs": 7.681
+    },
+    {
+      "context_id": "0",
+      "query_id": 2,
+      "qa_pair_id": "ruler_qa2_421K_no2",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What science fantasy young adult series, told in first person, has a set of companion books narrating the stories of enslaved worlds and alien species?",
+      "answer": [
+        "Animorphs"
+      ],
+      "output": "Animorphs",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Animorphs",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44466,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1974.5,
+      "searchMs": 7.724
+    },
+    {
+      "context_id": "0",
+      "query_id": 3,
+      "qa_pair_id": "ruler_qa2_421K_no3",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Are the Laleli Mosque and Esma Sultan Mansion located in the same neighborhood?",
+      "answer": [
+        "no"
+      ],
+      "output": "No",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "No",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44609,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2944.2,
+      "searchMs": 7.417
+    },
+    {
+      "context_id": "0",
+      "query_id": 4,
+      "qa_pair_id": "ruler_qa2_421K_no4",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: The director of the romantic comedy \"Big Stone Gap\" is based in what New York city?",
+      "answer": [
+        "Greenwich Village, New York City"
+      ],
+      "output": "Greenwich Village",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.5714285714285715,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.5714285714285715,
+        "rougeL_recall": 0.4,
+        "rougeLsum_f1": 0.5714285714285715,
+        "rougeLsum_recall": 0.4
+      },
+      "parsed_output": "Greenwich Village",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40517,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 4186.3,
+      "searchMs": 7.799
+    },
+    {
+      "context_id": "0",
+      "query_id": 5,
+      "qa_pair_id": "ruler_qa2_421K_no5",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: 2014 S/S is the debut album of a South Korean boy group that was formed by who?",
+      "answer": [
+        "YG Entertainment"
+      ],
+      "output": "YG Entertainment",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "YG Entertainment",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44792,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2798.4,
+      "searchMs": 7.116
+    },
+    {
+      "context_id": "0",
+      "query_id": 6,
+      "qa_pair_id": "ruler_qa2_421K_no6",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?",
+      "answer": [
+        "Eenasul Fateh"
+      ],
+      "output": "Eenasul Fateh",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Eenasul Fateh",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44464,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2160.8,
+      "searchMs": 7.256
+    },
+    {
+      "context_id": "0",
+      "query_id": 7,
+      "qa_pair_id": "ruler_qa2_421K_no7",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: The arena where the Lewiston Maineiacs played their home games can seat how many people?",
+      "answer": [
+        "3,677 seated"
+      ],
+      "output": "9,000",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "9,000",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40643,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2995.8,
+      "searchMs": 7.3
+    },
+    {
+      "context_id": "0",
+      "query_id": 8,
+      "qa_pair_id": "ruler_qa2_421K_no8",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who is older, Annie Morton or Terry Richardson?",
+      "answer": [
+        "Terry Richardson"
+      ],
+      "output": "Terry Richardson",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Terry Richardson",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44481,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2799.8,
+      "searchMs": 7.216
+    },
+    {
+      "context_id": "0",
+      "query_id": 9,
+      "qa_pair_id": "ruler_qa2_421K_no9",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Are Local H and For Against both from the United States?",
+      "answer": [
+        "yes"
+      ],
+      "output": "Yes",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Yes",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44494,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1973.8,
+      "searchMs": 7.779
+    },
+    {
+      "context_id": "0",
+      "query_id": 10,
+      "qa_pair_id": "ruler_qa2_421K_no10",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What is the name of the fight song of the university whose main campus is in Lawrence, Kansas and whose branch campuses are in the Kansas City metropolitan area?",
+      "answer": [
+        "Kansas Song"
+      ],
+      "output": "Rock Chalk",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Rock Chalk",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44520,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2927.0,
+      "searchMs": 7.519
+    },
+    {
+      "context_id": "0",
+      "query_id": 11,
+      "qa_pair_id": "ruler_qa2_421K_no11",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What screenwriter with credits for \"Evolution\" co-wrote a film starring Nicolas Cage and T\u00e9a Leoni?",
+      "answer": [
+        "David Weissman"
+      ],
+      "output": "David Weissman",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "David Weissman",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44432,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2296.4,
+      "searchMs": 7.56
+    },
+    {
+      "context_id": "0",
+      "query_id": 12,
+      "qa_pair_id": "ruler_qa2_421K_no12",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What year did Guns N Roses perform a promo for a movie starring Arnold Schwarzenegger as a former New York Police detective?",
+      "answer": [
+        "1999"
+      ],
+      "output": "1999",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "1999",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44566,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2404.5,
+      "searchMs": 7.622
+    },
+    {
+      "context_id": "0",
+      "query_id": 13,
+      "qa_pair_id": "ruler_qa2_421K_no13",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Are Random House Tower and 888 7th Avenue both used for real estate?",
+      "answer": [
+        "no"
+      ],
+      "output": "Yes",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Yes",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44811,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3140.4,
+      "searchMs": 7.516
+    },
+    {
+      "context_id": "0",
+      "query_id": 14,
+      "qa_pair_id": "ruler_qa2_421K_no14",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: The football manager who recruited David Beckham managed Manchester United during what timeframe?",
+      "answer": [
+        "from 1986 to 2013"
+      ],
+      "output": "1986\u20132013",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 0.5,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 0.5
+      },
+      "parsed_output": "1986\u20132013",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44548,
+        "output_tokens": 9,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2922.0,
+      "searchMs": 7.98
+    },
+    {
+      "context_id": "0",
+      "query_id": 15,
+      "qa_pair_id": "ruler_qa2_421K_no15",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Brown State Fishing Lake is in a country that has a population of how many inhabitants ?",
+      "answer": [
+        "9,984"
+      ],
+      "output": "308,745,538",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "308,745,538",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 43035,
+        "output_tokens": 11,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2113.4,
+      "searchMs": 10.186
+    },
+    {
+      "context_id": "0",
+      "query_id": 16,
+      "qa_pair_id": "ruler_qa2_421K_no16",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: The Vermont Catamounts men's soccer team currently competes in a conference that was formerly known as what from 1988 to 1996?",
+      "answer": [
+        "the North Atlantic Conference"
+      ],
+      "output": "Eastern College Athletic Conference",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.28571428571428575,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.25,
+        "rougeL_recall": 0.25,
+        "rougeLsum_f1": 0.25,
+        "rougeLsum_recall": 0.25
+      },
+      "parsed_output": "Eastern College Athletic Conference",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44786,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3656.3,
+      "searchMs": 7.57
+    },
+    {
+      "context_id": "0",
+      "query_id": 17,
+      "qa_pair_id": "ruler_qa2_421K_no17",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?",
+      "answer": [
+        "yes"
+      ],
+      "output": "Yes",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Yes",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44589,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2194.4,
+      "searchMs": 7.248
+    },
+    {
+      "context_id": "0",
+      "query_id": 18,
+      "qa_pair_id": "ruler_qa2_421K_no18",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Roger O. Egeberg was Assistant Secretary for Health and Scientific Affairs during the administration of a president that served during what years?",
+      "answer": [
+        "1969 until 1974"
+      ],
+      "output": "1969\u20131974",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.8,
+        "rougeL_recall": 0.6666666666666666,
+        "rougeLsum_f1": 0.8,
+        "rougeLsum_recall": 0.6666666666666666
+      },
+      "parsed_output": "1969\u20131974",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 42988,
+        "output_tokens": 9,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3439.5,
+      "searchMs": 7.485
+    },
+    {
+      "context_id": "0",
+      "query_id": 19,
+      "qa_pair_id": "ruler_qa2_421K_no19",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Which writer was from England, Henry Roth or Robert Erskine Childers?",
+      "answer": [
+        "Robert Erskine Childers DSC"
+      ],
+      "output": "Robert Erskine Childers",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.8571428571428571,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.8571428571428571,
+        "rougeL_recall": 0.75,
+        "rougeLsum_f1": 0.8571428571428571,
+        "rougeLsum_recall": 0.75
+      },
+      "parsed_output": "Robert Erskine Childers",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44533,
+        "output_tokens": 6,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2170.2,
+      "searchMs": 7.599
+    },
+    {
+      "context_id": "0",
+      "query_id": 20,
+      "qa_pair_id": "ruler_qa2_421K_no20",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Which other Mexican Formula One race car driver has held the podium besides the Force India driver born in 1990?",
+      "answer": [
+        "Pedro Rodr\u00edguez"
+      ],
+      "output": "Pedro Rodr\u00edguez",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Pedro Rodr\u00edguez",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44565,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6939.7,
+      "searchMs": 7.596
+    },
+    {
+      "context_id": "0",
+      "query_id": 21,
+      "qa_pair_id": "ruler_qa2_421K_no21",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: This singer of A Rather Blustery Day also voiced what hedgehog?",
+      "answer": [
+        "Sonic"
+      ],
+      "output": "Sonic",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Sonic",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44591,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2032.9,
+      "searchMs": 8.033
+    },
+    {
+      "context_id": "0",
+      "query_id": 22,
+      "qa_pair_id": "ruler_qa2_421K_no22",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Aside from the Apple Remote, what other device can control the program Apple Remote was originally designed to interact with?",
+      "answer": [
+        "keyboard function keys"
+      ],
+      "output": "the keyboard function keys",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.8571428571428571,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.8571428571428571,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "the keyboard function keys",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40398,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3397.3,
+      "searchMs": 7.396
+    },
+    {
+      "context_id": "0",
+      "query_id": 23,
+      "qa_pair_id": "ruler_qa2_421K_no23",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Which performance act has a higher instrument to person ratio, Badly Drawn Boy or Wolf Alice? ",
+      "answer": [
+        "Badly Drawn Boy"
+      ],
+      "output": "Badly Drawn Boy",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Badly Drawn Boy",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44734,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6111.0,
+      "searchMs": 7.437
+    },
+    {
+      "context_id": "0",
+      "query_id": 24,
+      "qa_pair_id": "ruler_qa2_421K_no24",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What was the father of Kasper Schmeichel voted to be by the IFFHS in 1992?",
+      "answer": [
+        "World's Best Goalkeeper"
+      ],
+      "output": "World's Best Goalkeeper",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "World's Best Goalkeeper",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44575,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7022.2,
+      "searchMs": 7.462
+    },
+    {
+      "context_id": "0",
+      "query_id": 25,
+      "qa_pair_id": "ruler_qa2_421K_no25",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was the writer of These Boots Are Made for Walkin' and who died in 2007?",
+      "answer": [
+        "Barton Lee Hazlewood"
+      ],
+      "output": "Lee Hazlewood",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.8,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.8,
+        "rougeL_recall": 0.6666666666666666,
+        "rougeLsum_f1": 0.8,
+        "rougeLsum_recall": 0.6666666666666666
+      },
+      "parsed_output": "Lee Hazlewood",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44682,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7084.7,
+      "searchMs": 8.296
+    },
+    {
+      "context_id": "0",
+      "query_id": 26,
+      "qa_pair_id": "ruler_qa2_421K_no26",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: The 2011\u201312 VCU Rams men's basketball team, led by third year head coach Shaka Smart, represented Virginia Commonwealth University which was founded in what year?",
+      "answer": [
+        "1838"
+      ],
+      "output": "1838",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "1838",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44741,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7731.6,
+      "searchMs": 7.585
+    },
+    {
+      "context_id": "0",
+      "query_id": 27,
+      "qa_pair_id": "ruler_qa2_421K_no27",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Are both Dictyosperma, and Huernia described as a genus?",
+      "answer": [
+        "yes"
+      ],
+      "output": "Yes",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Yes",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44399,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7116.4,
+      "searchMs": 7.43
+    },
+    {
+      "context_id": "0",
+      "query_id": 28,
+      "qa_pair_id": "ruler_qa2_421K_no28",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Kaiser Ventures corporation was founded by an American industrialist who became known as the father of modern American shipbuilding?",
+      "answer": [
+        "Henry J. Kaiser"
+      ],
+      "output": "Henry J. Kaiser",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Henry J. Kaiser",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44411,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 8600.5,
+      "searchMs": 7.699
+    },
+    {
+      "context_id": "0",
+      "query_id": 29,
+      "qa_pair_id": "ruler_qa2_421K_no29",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What is the name for the adventure in \"Tunnels and Trolls\", a game designed by Ken St. Andre?",
+      "answer": [
+        "Arena of Khazan"
+      ],
+      "output": "Arena of Khazan",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Arena of Khazan",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44609,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6023.0,
+      "searchMs": 7.547
+    },
+    {
+      "context_id": "0",
+      "query_id": 30,
+      "qa_pair_id": "ruler_qa2_421K_no30",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When was Poison's album \"Shut Up, Make Love\" released?",
+      "answer": [
+        "2000"
+      ],
+      "output": "2000",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "2000",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40527,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 5853.6,
+      "searchMs": 7.964
+    },
+    {
+      "context_id": "0",
+      "query_id": 31,
+      "qa_pair_id": "ruler_qa2_421K_no31",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Hayden is a singer-songwriter from Canada, but where does Buck-Tick hail from?",
+      "answer": [
+        "Fujioka, Gunma"
+      ],
+      "output": "Fujioka, Gunma",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Fujioka, Gunma",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40535,
+        "output_tokens": 6,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3036.9,
+      "searchMs": 7.391
+    },
+    {
+      "context_id": "0",
+      "query_id": 32,
+      "qa_pair_id": "ruler_qa2_421K_no32",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Which  French ace pilot and adventurer fly L'Oiseau Blanc",
+      "answer": [
+        "Charles Eug\u00e8ne"
+      ],
+      "output": "Charles Nungesser",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.5,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.4,
+        "rougeL_recall": 0.3333333333333333,
+        "rougeLsum_f1": 0.4,
+        "rougeLsum_recall": 0.3333333333333333
+      },
+      "parsed_output": "Charles Nungesser",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44656,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2086.9,
+      "searchMs": 7.346
+    },
+    {
+      "context_id": "0",
+      "query_id": 33,
+      "qa_pair_id": "ruler_qa2_421K_no33",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Are Freakonomics and In the Realm of the Hackers both American documentaries?",
+      "answer": [
+        "no"
+      ],
+      "output": "Yes",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Yes",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44663,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3534.9,
+      "searchMs": 10.143
+    },
+    {
+      "context_id": "0",
+      "query_id": 34,
+      "qa_pair_id": "ruler_qa2_421K_no34",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Which band, Letters to Cleo or Screaming Trees, had more members?",
+      "answer": [
+        "Letters to Cleo"
+      ],
+      "output": "Letters to Cleo",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Letters to Cleo",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40713,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2806.0,
+      "searchMs": 7.564
+    },
+    {
+      "context_id": "0",
+      "query_id": 35,
+      "qa_pair_id": "ruler_qa2_421K_no35",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Alexander Kerensky was defeated and destroyed by the Bolsheviks in the course of a civil war that ended when ?",
+      "answer": [
+        "October 1922"
+      ],
+      "output": "1923",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "1923",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40416,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2487.4,
+      "searchMs": 7.603
+    },
+    {
+      "context_id": "0",
+      "query_id": 36,
+      "qa_pair_id": "ruler_qa2_421K_no36",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Seven Brief Lessons on Physics was written by an Italian physicist that has worked in France since what year?",
+      "answer": [
+        "2000"
+      ],
+      "output": "1974",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "1974",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44708,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3152.3,
+      "searchMs": 7.601
+    },
+    {
+      "context_id": "0",
+      "query_id": 37,
+      "qa_pair_id": "ruler_qa2_421K_no37",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: The Livesey Hal War Memorial commemorates the fallen of which war, that had over 60 million casualties?",
+      "answer": [
+        "World War II"
+      ],
+      "output": "World War II",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "World War II",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44746,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1841.6,
+      "searchMs": 7.651
+    },
+    {
+      "context_id": "0",
+      "query_id": 38,
+      "qa_pair_id": "ruler_qa2_421K_no38",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Are both Elko Regional Airport and Gerald R. Ford International Airport located in Michigan?",
+      "answer": [
+        "no"
+      ],
+      "output": "No",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "No",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44559,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3145.1,
+      "searchMs": 7.634
+    },
+    {
+      "context_id": "0",
+      "query_id": 39,
+      "qa_pair_id": "ruler_qa2_421K_no39",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Ralph Hefferline was a psychology professor at a university that is located in what city?",
+      "answer": [
+        "New York City"
+      ],
+      "output": "New York City",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "New York City",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44611,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3229.1,
+      "searchMs": 7.647
+    },
+    {
+      "context_id": "0",
+      "query_id": 40,
+      "qa_pair_id": "ruler_qa2_421K_no40",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Which dog's ancestors include Gordon and Irish Setters: the Manchester Terrier or the Scotch Collie?",
+      "answer": [
+        "Scotch Collie"
+      ],
+      "output": "Scotch Collie",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Scotch Collie",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44605,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2862.8,
+      "searchMs": 7.868
+    },
+    {
+      "context_id": "0",
+      "query_id": 41,
+      "qa_pair_id": "ruler_qa2_421K_no41",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Where is the company that Sachin Warrier worked for as a software engineer headquartered? ",
+      "answer": [
+        "Mumbai"
+      ],
+      "output": "New York City",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "New York City",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44727,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2753.7,
+      "searchMs": 7.561
+    },
+    {
+      "context_id": "0",
+      "query_id": 42,
+      "qa_pair_id": "ruler_qa2_421K_no42",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: A Japanese manga series based on a 16 year old high school student Ichitaka Seto, is written and illustrated by someone born in what year?",
+      "answer": [
+        "1962"
+      ],
+      "output": "1968",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "1968",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44596,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7948.8,
+      "searchMs": 7.602
+    },
+    {
+      "context_id": "0",
+      "query_id": 43,
+      "qa_pair_id": "ruler_qa2_421K_no43",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: The battle in which Giuseppe Arimondi lost his life secured what for Ethiopia?",
+      "answer": [
+        "sovereignty"
+      ],
+      "output": "Sovereignty and freedom from colonization",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.33333333333333337,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.33333333333333337,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.33333333333333337,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Sovereignty and freedom from colonization",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44754,
+        "output_tokens": 7,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3031.2,
+      "searchMs": 7.572
+    },
+    {
+      "context_id": "0",
+      "query_id": 44,
+      "qa_pair_id": "ruler_qa2_421K_no44",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Alfred Balk served as the secretary of the Committee on the Employment of Minority Groups in the News Media under which United States Vice President?",
+      "answer": [
+        "Nelson Rockefeller"
+      ],
+      "output": "Nelson Rockefeller",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Nelson Rockefeller",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40614,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 8461.8,
+      "searchMs": 9.098
+    },
+    {
+      "context_id": "0",
+      "query_id": 45,
+      "qa_pair_id": "ruler_qa2_421K_no45",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: A medieval fortress in Dirleton, East Lothian, Scotland borders on the south side of what coastal area?",
+      "answer": [
+        "Yellowcraig"
+      ],
+      "output": "Yellowcraig",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Yellowcraig",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40436,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6747.1,
+      "searchMs": 7.467
+    },
+    {
+      "context_id": "0",
+      "query_id": 46,
+      "qa_pair_id": "ruler_qa2_421K_no46",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who is the writer of this song that was inspired by words on a tombstone and was the first track on the box set Back to Mono?",
+      "answer": [
+        "Phil Spector"
+      ],
+      "output": "Phil Spector",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Phil Spector",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40527,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3107.5,
+      "searchMs": 7.472
+    },
+    {
+      "context_id": "0",
+      "query_id": 47,
+      "qa_pair_id": "ruler_qa2_421K_no47",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What type of forum did a former Soviet statesman initiate?",
+      "answer": [
+        "Organizations could come together to address global issues"
+      ],
+      "output": "public and political activities",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "public and political activities",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40448,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2053.8,
+      "searchMs": 7.413
+    },
+    {
+      "context_id": "0",
+      "query_id": 48,
+      "qa_pair_id": "ruler_qa2_421K_no48",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Are Ferocactus and Silene both types of plant?",
+      "answer": [
+        "yes"
+      ],
+      "output": "Yes",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Yes",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44637,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1949.2,
+      "searchMs": 7.413
+    },
+    {
+      "context_id": "0",
+      "query_id": 49,
+      "qa_pair_id": "ruler_qa2_421K_no49",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Which British first-generation jet-powered medium bomber was used in the South West Pacific theatre of World War II?",
+      "answer": [
+        "English Electric Canberra"
+      ],
+      "output": "English Electric Canberra",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "English Electric Canberra",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40379,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2690.5,
+      "searchMs": 8.471
+    },
+    {
+      "context_id": "0",
+      "query_id": 50,
+      "qa_pair_id": "ruler_qa2_421K_no50",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Which year and which conference was the 14th season for this conference as part of the NCAA Division that the Colorado Buffaloes played in with a record of 2-6 in conference play?",
+      "answer": [
+        "2009 Big 12 Conference"
+      ],
+      "output": "2009, Big 12 Conference",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "2009, Big 12 Conference",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44687,
+        "output_tokens": 10,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2951.0,
+      "searchMs": 7.574
+    },
+    {
+      "context_id": "0",
+      "query_id": 51,
+      "qa_pair_id": "ruler_qa2_421K_no51",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: In 1991 Euromarch\u00e9 was bought by a chain that operated how any hypermarkets at the end of 2016?",
+      "answer": [
+        "1,462"
+      ],
+      "output": "44",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "44",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44715,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2221.2,
+      "searchMs": 10.447
+    },
+    {
+      "context_id": "0",
+      "query_id": 52,
+      "qa_pair_id": "ruler_qa2_421K_no52",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What race track in the midwest hosts a 500 mile race eavery May?",
+      "answer": [
+        "Indianapolis Motor Speedway"
+      ],
+      "output": "Indianapolis Motor Speedway",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Indianapolis Motor Speedway",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44537,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2066.6,
+      "searchMs": 7.582
+    },
+    {
+      "context_id": "0",
+      "query_id": 53,
+      "qa_pair_id": "ruler_qa2_421K_no53",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: In what city did the \"Prince of tenors\" star in a film based on an opera by Giacomo Puccini?",
+      "answer": [
+        "Rome"
+      ],
+      "output": "Turin",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Turin",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44652,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3096.0,
+      "searchMs": 7.582
+    },
+    {
+      "context_id": "0",
+      "query_id": 54,
+      "qa_pair_id": "ruler_qa2_421K_no54",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Ellie Goulding worked with what other writers on her third studio album, Delirium?",
+      "answer": [
+        "Max Martin, Savan Kotecha and Ilya Salmanzadeh"
+      ],
+      "output": "Max Martin, Savan Kotecha, Ilya Salmanzadeh",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.923076923076923,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.923076923076923,
+        "rougeL_recall": 0.8571428571428571,
+        "rougeLsum_f1": 0.923076923076923,
+        "rougeLsum_recall": 0.8571428571428571
+      },
+      "parsed_output": "Max Martin, Savan Kotecha, Ilya Salmanzadeh",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44565,
+        "output_tokens": 15,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3041.3,
+      "searchMs": 7.565
+    },
+    {
+      "context_id": "0",
+      "query_id": 55,
+      "qa_pair_id": "ruler_qa2_421K_no55",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Which Australian city founded in 1838 contains a boarding school opened by a Prime Minister of Australia and named after a school in London of the same name.",
+      "answer": [
+        "Marion, South Australia"
+      ],
+      "output": "Adelaide",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Adelaide",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44462,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2862.1,
+      "searchMs": 7.698
+    },
+    {
+      "context_id": "0",
+      "query_id": 56,
+      "qa_pair_id": "ruler_qa2_421K_no56",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: D1NZ is a series based on what oversteering technique?",
+      "answer": [
+        "Drifting"
+      ],
+      "output": "Drifting",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Drifting",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44603,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2815.5,
+      "searchMs": 7.623
+    },
+    {
+      "context_id": "0",
+      "query_id": 57,
+      "qa_pair_id": "ruler_qa2_421K_no57",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: who is younger Keith Bostic or Jerry Glanville ?",
+      "answer": [
+        "Keith Bostic"
+      ],
+      "output": "Jerry Glanville",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Jerry Glanville",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44655,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1832.4,
+      "searchMs": 7.642
+    },
+    {
+      "context_id": "0",
+      "query_id": 58,
+      "qa_pair_id": "ruler_qa2_421K_no58",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: According to the 2001 census, what was the population of the city in which Kirton End is located?",
+      "answer": [
+        "35,124"
+      ],
+      "output": "330",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "330",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44723,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 8937.3,
+      "searchMs": 8.109
+    },
+    {
+      "context_id": "0",
+      "query_id": 59,
+      "qa_pair_id": "ruler_qa2_421K_no59",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Are both Cypress and Ajuga genera?",
+      "answer": [
+        "no"
+      ],
+      "output": "Yes",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Yes",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44451,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7813.7,
+      "searchMs": 7.573
+    },
+    {
+      "context_id": "0",
+      "query_id": 60,
+      "qa_pair_id": "ruler_qa2_421K_no60",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What distinction is held by the former NBA player who was a member of the Charlotte Hornets during their 1992-93 season and was head coach for the WNBA team Charlotte Sting?",
+      "answer": [
+        "shortest player ever to play in the National Basketball Association"
+      ],
+      "output": "He is the shortest player ever to play in the National Basketball Association",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.9,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.8695652173913044,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.8695652173913044,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "He is the shortest player ever to play in the National Basketball Association",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40477,
+        "output_tokens": 13,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 5908.4,
+      "searchMs": 7.667
+    },
+    {
+      "context_id": "0",
+      "query_id": 61,
+      "qa_pair_id": "ruler_qa2_421K_no61",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What is the name of the executive producer of the film that has a score composed by Jerry Goldsmith?",
+      "answer": [
+        "Ronald Shusett"
+      ],
+      "output": "Talia Shire",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Talia Shire",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40433,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7342.1,
+      "searchMs": 7.64
+    },
+    {
+      "context_id": "0",
+      "query_id": 62,
+      "qa_pair_id": "ruler_qa2_421K_no62",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Who was born earlier, Emma Bull or Virginia Woolf?",
+      "answer": [
+        "Adeline Virginia Woolf"
+      ],
+      "output": "Virginia Woolf",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.8,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.8,
+        "rougeL_recall": 0.6666666666666666,
+        "rougeLsum_f1": 0.8,
+        "rougeLsum_recall": 0.6666666666666666
+      },
+      "parsed_output": "Virginia Woolf",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44529,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2247.7,
+      "searchMs": 9.331
+    },
+    {
+      "context_id": "0",
+      "query_id": 63,
+      "qa_pair_id": "ruler_qa2_421K_no63",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What was the Roud Folk Song Index of the nursery rhyme inspiring What Are Little Girls Made Of?",
+      "answer": [
+        "821"
+      ],
+      "output": "821",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "821",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44694,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6728.3,
+      "searchMs": 7.651
+    },
+    {
+      "context_id": "0",
+      "query_id": 64,
+      "qa_pair_id": "ruler_qa2_421K_no64",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Scott Parkin has been a vocal critic of Exxonmobil and another corporation that has operations in how many countries ?",
+      "answer": [
+        "more than 70 countries"
+      ],
+      "output": "Based on the documents provided, Scott Parkin is a vocal critic of **ExxonMobil** and **Halliburton**. The document regarding Exxon states that Standard Oil Company of New Jersey (which became Exxon) was one of the Seven Sisters that dominated",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Based on the documents provided, Scott Parkin is a vocal critic of **ExxonMobil** and **Halliburton**. The document regarding Exxon states that Standard Oil Company of New Jersey (which became Exxon) was one of the Seven Sisters that dominated",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44439,
+        "output_tokens": 50,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6337.6,
+      "searchMs": 7.651
+    },
+    {
+      "context_id": "0",
+      "query_id": 65,
+      "qa_pair_id": "ruler_qa2_421K_no65",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What WB supernatrual drama series was Jawbreaker star Rose Mcgowan best known for being in?",
+      "answer": [
+        "Charmed"
+      ],
+      "output": "Charmed",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Charmed",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40532,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2833.0,
+      "searchMs": 7.511
+    },
+    {
+      "context_id": "0",
+      "query_id": 66,
+      "qa_pair_id": "ruler_qa2_421K_no66",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Vince Phillips held a junior welterweight title by an organization recognized by what larger Hall of Fame?",
+      "answer": [
+        "International Boxing Hall of Fame"
+      ],
+      "output": "International Boxing Hall of Fame",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "International Boxing Hall of Fame",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44703,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3303.4,
+      "searchMs": 7.479
+    },
+    {
+      "context_id": "0",
+      "query_id": 67,
+      "qa_pair_id": "ruler_qa2_421K_no67",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What is the name of the singer who's song was released as the lead single from the album \"Confessions\", and that had popular song stuck behind for eight consecutive weeks?",
+      "answer": [
+        "Usher"
+      ],
+      "output": "Usher",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Usher",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44725,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2015.8,
+      "searchMs": 8.952
+    },
+    {
+      "context_id": "0",
+      "query_id": 68,
+      "qa_pair_id": "ruler_qa2_421K_no68",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: who is the younger brother of The episode guest stars of The Hard Easy ",
+      "answer": [
+        "Bill Murray"
+      ],
+      "output": "Prabhu Deva",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Prabhu Deva",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40524,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1995.4,
+      "searchMs": 7.578
+    },
+    {
+      "context_id": "0",
+      "query_id": 69,
+      "qa_pair_id": "ruler_qa2_421K_no69",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: The 2017\u201318 Wigan Athletic F.C. season will be a year in which the team competes in the league cup known as what for sponsorship reasons?",
+      "answer": [
+        "Carabao Cup"
+      ],
+      "output": "Carabao Cup",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Carabao Cup",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44654,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3349.5,
+      "searchMs": 10.296
+    },
+    {
+      "context_id": "0",
+      "query_id": 70,
+      "qa_pair_id": "ruler_qa2_421K_no70",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Which of Tara Strong major voice role in animated series is an American animated television series based on the DC Comics fictional superhero team, the \"Teen Titans\"?",
+      "answer": [
+        "Teen Titans Go!"
+      ],
+      "output": "Teen Titans Go!",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Teen Titans Go!",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40390,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2760.9,
+      "searchMs": 7.628
+    },
+    {
+      "context_id": "0",
+      "query_id": 71,
+      "qa_pair_id": "ruler_qa2_421K_no71",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What is the inhabitant of the city where  122nd SS-Standarte was formed in2014",
+      "answer": [
+        "276,170 inhabitants"
+      ],
+      "output": "Strasbourgeois",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Strasbourgeois",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44665,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2879.6,
+      "searchMs": 7.467
+    },
+    {
+      "context_id": "0",
+      "query_id": 72,
+      "qa_pair_id": "ruler_qa2_421K_no72",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What color clothing do people of the Netherlands wear during Oranjegekte or to celebrate the national holiday Koningsdag? ",
+      "answer": [
+        "orange"
+      ],
+      "output": "Orange",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Orange",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40427,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2834.3,
+      "searchMs": 7.582
+    },
+    {
+      "context_id": "0",
+      "query_id": 73,
+      "qa_pair_id": "ruler_qa2_421K_no73",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What was the name of the 1996 loose adaptation of William Shakespeare's \"Romeo & Juliet\" written by James Gunn?",
+      "answer": [
+        "Tromeo and Juliet"
+      ],
+      "output": "Tromeo and Juliet",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Tromeo and Juliet",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40672,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3919.5,
+      "searchMs": 7.582
+    },
+    {
+      "context_id": "0",
+      "query_id": 74,
+      "qa_pair_id": "ruler_qa2_421K_no74",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Robert Suettinger was the national intelligence officer under which former Governor of Arkansas?",
+      "answer": [
+        "William Jefferson Clinton"
+      ],
+      "output": "Bill Clinton",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.4,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.4,
+        "rougeL_recall": 0.3333333333333333,
+        "rougeLsum_f1": 0.4,
+        "rougeLsum_recall": 0.3333333333333333
+      },
+      "parsed_output": "Bill Clinton",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40652,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3150.2,
+      "searchMs": 7.473
+    },
+    {
+      "context_id": "0",
+      "query_id": 75,
+      "qa_pair_id": "ruler_qa2_421K_no75",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What American professional Hawaiian surfer born 18 October 1992 won the Rip Curl Pro Portugal?",
+      "answer": [
+        "John John Florence"
+      ],
+      "output": "John John Florence",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "John John Florence",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40339,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2961.5,
+      "searchMs": 7.479
+    },
+    {
+      "context_id": "0",
+      "query_id": 76,
+      "qa_pair_id": "ruler_qa2_421K_no76",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What is the middle name of the actress who plays Bobbi Bacha in Suburban Madness?",
+      "answer": [
+        "Ann"
+      ],
+      "output": "Lee",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Lee",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44522,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2077.0,
+      "searchMs": 7.959
+    },
+    {
+      "context_id": "0",
+      "query_id": 77,
+      "qa_pair_id": "ruler_qa2_421K_no77",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Alvaro Mexia had a diplomatic mission with which tribe of indigenous people?",
+      "answer": [
+        "Apalachees"
+      ],
+      "output": "Ais",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Ais",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44640,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2712.8,
+      "searchMs": 7.508
+    },
+    {
+      "context_id": "0",
+      "query_id": 78,
+      "qa_pair_id": "ruler_qa2_421K_no78",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What nationality were social anthropologists Alfred Gell and Edmund Leach?",
+      "answer": [
+        "British"
+      ],
+      "output": "British",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "British",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 36378,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2739.0,
+      "searchMs": 7.497
+    },
+    {
+      "context_id": "0",
+      "query_id": 79,
+      "qa_pair_id": "ruler_qa2_421K_no79",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: In which year was the King who made the 1925 Birthday Honours born?",
+      "answer": [
+        "1865"
+      ],
+      "output": "1865",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "1865",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44745,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2072.8,
+      "searchMs": 7.631
+    },
+    {
+      "context_id": "0",
+      "query_id": 80,
+      "qa_pair_id": "ruler_qa2_421K_no80",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What is the county seat of the county where East Lempster, New Hampshire is located?",
+      "answer": [
+        "Newport"
+      ],
+      "output": "Newport",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Newport",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40686,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7817.9,
+      "searchMs": 9.174
+    },
+    {
+      "context_id": "0",
+      "query_id": 81,
+      "qa_pair_id": "ruler_qa2_421K_no81",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: The Album Against the Wind was the 11th Album of a Rock singer Robert C Seger born may 6 1945. What was the Rock singers stage name ?",
+      "answer": [
+        "Bob Seger"
+      ],
+      "output": "Bob Seger",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Bob Seger",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40517,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 5523.5,
+      "searchMs": 7.777
+    },
+    {
+      "context_id": "0",
+      "query_id": 82,
+      "qa_pair_id": "ruler_qa2_421K_no82",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Rostker v. Goldberg held that the practice of what way of filling armed forces vacancies was consitutional?",
+      "answer": [
+        "Conscription"
+      ],
+      "output": "requiring only men to register for the draft",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "requiring only men to register for the draft",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40710,
+        "output_tokens": 9,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 8140.2,
+      "searchMs": 7.699
+    },
+    {
+      "context_id": "0",
+      "query_id": 83,
+      "qa_pair_id": "ruler_qa2_421K_no83",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Handi-Snacks are a snack food product line sold by what American multinational confectionery, food, and beverage company that is based in Illinois?",
+      "answer": [
+        "Mondelez International, Inc."
+      ],
+      "output": "Mondelez International",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.8,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.8,
+        "rougeL_recall": 0.6666666666666666,
+        "rougeLsum_f1": 0.8,
+        "rougeLsum_recall": 0.6666666666666666
+      },
+      "parsed_output": "Mondelez International",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44734,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7694.2,
+      "searchMs": 7.574
+    },
+    {
+      "context_id": "0",
+      "query_id": 84,
+      "qa_pair_id": "ruler_qa2_421K_no84",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What was the name of a woman from the book titled \"Their Lives: The Women Targeted by the Clinton Machine \" and was also a former white house intern?",
+      "answer": [
+        "Monica Lewinsky"
+      ],
+      "output": "Monica Lewinsky",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Monica Lewinsky",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40445,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6131.3,
+      "searchMs": 7.569
+    },
+    {
+      "context_id": "0",
+      "query_id": 85,
+      "qa_pair_id": "ruler_qa2_421K_no85",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: When was the American lawyer, lobbyist and political consultant who was a senior member of the presidential campaign of Donald Trump born?",
+      "answer": [
+        "April 1, 1949"
+      ],
+      "output": "April 1, 1949",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "April 1, 1949",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40636,
+        "output_tokens": 9,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2820.9,
+      "searchMs": 8.993
+    },
+    {
+      "context_id": "0",
+      "query_id": 86,
+      "qa_pair_id": "ruler_qa2_421K_no86",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: In what year was the novel that Louren\u00e7o Mutarelli based \"Nina\" on based first published?",
+      "answer": [
+        "1866"
+      ],
+      "output": "1866",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "1866",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44575,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3024.4,
+      "searchMs": 7.464
+    },
+    {
+      "context_id": "0",
+      "query_id": 87,
+      "qa_pair_id": "ruler_qa2_421K_no87",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Where are Teide National Park and Garajonay National Park located?",
+      "answer": [
+        "Canary Islands, Spain"
+      ],
+      "output": "The Canary Islands",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.8,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 0.6666666666666666,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 0.6666666666666666
+      },
+      "parsed_output": "The Canary Islands",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40528,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2805.6,
+      "searchMs": 9.905
+    },
+    {
+      "context_id": "0",
+      "query_id": 88,
+      "qa_pair_id": "ruler_qa2_421K_no88",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: How many copies of Roald Dahl's variation on a popular anecdote sold?",
+      "answer": [
+        "250 million"
+      ],
+      "output": "250 million",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "250 million",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 36382,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3008.6,
+      "searchMs": 7.557
+    },
+    {
+      "context_id": "0",
+      "query_id": 89,
+      "qa_pair_id": "ruler_qa2_421K_no89",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: What occupation do Chris Menges and Aram Avakian share?",
+      "answer": [
+        "director"
+      ],
+      "output": "Film director",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Film director",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40362,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2519.4,
+      "searchMs": 7.445
+    },
+    {
+      "context_id": "0",
+      "query_id": 90,
+      "qa_pair_id": "ruler_qa2_421K_no90",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Andrew Jaspan was the co-founder of what not-for-profit media outlet?",
+      "answer": [
+        "The Conversation"
+      ],
+      "output": "The Conversation",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "The Conversation",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40432,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2699.8,
+      "searchMs": 7.509
+    },
+    {
+      "context_id": "0",
+      "query_id": 91,
+      "qa_pair_id": "ruler_qa2_421K_no91",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Which American film director hosted the 18th Independent Spirit Awards in 2002?",
+      "answer": [
+        "John Waters"
+      ],
+      "output": "John Waters",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "John Waters",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44581,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2122.6,
+      "searchMs": 7.519
+    },
+    {
+      "context_id": "0",
+      "query_id": 92,
+      "qa_pair_id": "ruler_qa2_421K_no92",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Where does the hotel and casino located in which Bill Cosby's third album was recorded?",
+      "answer": [
+        "Las Vegas Strip in Paradise"
+      ],
+      "output": "Las Vegas, Nevada",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.5,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.5,
+        "rougeL_recall": 0.4,
+        "rougeLsum_f1": 0.5,
+        "rougeLsum_recall": 0.4
+      },
+      "parsed_output": "Las Vegas, Nevada",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44648,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3005.9,
+      "searchMs": 7.511
+    },
+    {
+      "context_id": "0",
+      "query_id": 93,
+      "qa_pair_id": "ruler_qa2_421K_no93",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Do the drinks Gibson and Zurracapote both contain gin?",
+      "answer": [
+        "no"
+      ],
+      "output": "No",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "No",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40380,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3927.2,
+      "searchMs": 7.49
+    },
+    {
+      "context_id": "0",
+      "query_id": 94,
+      "qa_pair_id": "ruler_qa2_421K_no94",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: In what month is the annual documentary film festival, that is presented by the fortnightly published British journal of literary essays, held? ",
+      "answer": [
+        "March and April"
+      ],
+      "output": "May",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "May",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40517,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3311.0,
+      "searchMs": 7.952
+    },
+    {
+      "context_id": "0",
+      "query_id": 95,
+      "qa_pair_id": "ruler_qa2_421K_no95",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Tysons Galleria is located in what county?",
+      "answer": [
+        "Fairfax County"
+      ],
+      "output": "Fairfax County",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Fairfax County",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40546,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3125.6,
+      "searchMs": 7.475
+    },
+    {
+      "context_id": "0",
+      "query_id": 96,
+      "qa_pair_id": "ruler_qa2_421K_no96",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Bordan Tkachuk was the CEO of a company that provides what sort of products?",
+      "answer": [
+        "IT products and services"
+      ],
+      "output": "IT products",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 0.5,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 0.5
+      },
+      "parsed_output": "IT products",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40339,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7136.7,
+      "searchMs": 7.584
+    },
+    {
+      "context_id": "0",
+      "query_id": 97,
+      "qa_pair_id": "ruler_qa2_421K_no97",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Which filmmaker was known for animation, Lev Yilmaz or Pamela B. Green?",
+      "answer": [
+        "Levni Yilmaz"
+      ],
+      "output": "Lev Yilmaz",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.5,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.5,
+        "rougeL_recall": 0.5,
+        "rougeLsum_f1": 0.5,
+        "rougeLsum_recall": 0.5
+      },
+      "parsed_output": "Lev Yilmaz",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40682,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2704.1,
+      "searchMs": 7.782
+    },
+    {
+      "context_id": "0",
+      "query_id": 98,
+      "qa_pair_id": "ruler_qa2_421K_no98",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: In which city is the ambassador of the Rabat-Sal\u00e9-K\u00e9nitra administrative region to China based?",
+      "answer": [
+        "Beijing"
+      ],
+      "output": "London",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "London",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40417,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1863.8,
+      "searchMs": 9.947
+    },
+    {
+      "context_id": "0",
+      "query_id": 99,
+      "qa_pair_id": "ruler_qa2_421K_no99",
+      "formatted_query": "Answer the question based on the memorized documents. Only give me the answer and do not output any other words. \n\n Now Answer the Question: Are Yingkou and Fuding the same level of city?",
+      "answer": [
+        "no"
+      ],
+      "output": "No",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "No",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 44775,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3826.5,
+      "searchMs": 7.321
+    }
+  ]
+}

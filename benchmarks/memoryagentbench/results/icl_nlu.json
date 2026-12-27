@@ -1,0 +1,3489 @@
+{
+  "meta": {
+    "benchmark": "MemoryAgentBench (HUST-AI-HYZ)",
+    "harness": "benchmarks/memoryagentbench/run.py",
+    "clawMemVersion": "8.0.1",
+    "clawMemCommit": "d60ec1d8b343058840e8ee9cef8c9bae797dbf9f",
+    "datasetConfigFile": "/Users/petercheng/workspace/benchmark/MemoryAgentBench/configs/data_conf/Test_Time_Learning/ICL/ICL_nlu.yaml",
+    "generatedAt": "2026-12-27T22:21:08+0800",
+    "maxQueries": 0,
+    "maxContexts": null
+  },
+  "summary": {
+    "sub_dataset": "icl_nlu_8296shot_balance",
+    "dataset_config_used": {
+      "dataset": "Test_Time_Learning",
+      "chunk_size": 4096,
+      "debug": false,
+      "seed": 42,
+      "context_max_length": 131072,
+      "sub_dataset": "icl_nlu_8296shot_balance",
+      "generation_max_length": 20,
+      "test_files": "",
+      "demo_files": "",
+      "use_chat_template": false,
+      "max_test_samples": 100,
+      "shots": 0,
+      "stop_new_line": true,
+      "tag": null
+    },
+    "n_contexts": 1,
+    "n_queries": 100,
+    "topk": 10,
+    "reader": {
+      "provider": "bailian-token-plan",
+      "model": "qwen3.8-flash",
+      "temperature": 0
+    },
+    "primary_metric": "exact_match",
+    "primary_score_pct": 0.0,
+    "metrics_avg_pct": {
+      "exact_match": 0.0,
+      "f1": 59.33,
+      "rougeL_f1": 59.33,
+      "rougeL_recall": 89.0,
+      "rougeLsum_f1": 59.33,
+      "rougeLsum_recall": 89.0,
+      "substring_exact_match": 90.0
+    },
+    "errors": 0,
+    "success_only_primary_score_pct": 0.0,
+    "flexible_exact_match_pct": 89.0,
+    "tokens": {
+      "input": 2879861,
+      "output": 488
+    },
+    "timing_ms": {
+      "search_avg": 1.702,
+      "search_p50": 1.51,
+      "search_p95": 2.685,
+      "reader_avg": 3791.6,
+      "reader_p50": 2948.6,
+      "reader_p95": 8876.4
+    },
+    "memory": {
+      "chunks_total": 27,
+      "stored_total": 27,
+      "failed_total": 0,
+      "construction_ms_per_context": 60.7,
+      "construction_ms_max": 60.67,
+      "index_build_ms_avg": 35.3
+    }
+  },
+  "contexts": [
+    {
+      "id": "0",
+      "chunks": 27,
+      "stored": 27,
+      "failed": 0,
+      "storeTotalMs": 20.879,
+      "avgStoreMs": 0.721,
+      "indexBuildMs": 35.257,
+      "memoryConstructionMs": 60.67,
+      "episodicCount": 27,
+      "bm25DocCount": 27
+    }
+  ],
+  "queries": [
+    {
+      "context_id": "0",
+      "query_id": 0,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no0",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:fight me in street fighter \n\n label:",
+      "answer": [
+        "43"
+      ],
+      "output": "label: 43",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 43",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 26547,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 17408,
+        "prompt_tokens_details": {
+          "cached_tokens": 17408
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 8394.5,
+      "searchMs": 2.834
+    },
+    {
+      "context_id": "0",
+      "query_id": 1,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no1",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:i have to tell you about my day \n\n label:",
+      "answer": [
+        "66"
+      ],
+      "output": "label: 66",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 66",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 26586,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 17408,
+        "prompt_tokens_details": {
+          "cached_tokens": 17408
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1975.7,
+      "searchMs": 2.693
+    },
+    {
+      "context_id": "0",
+      "query_id": 2,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no2",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:is meryl streep an actress or singer \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 43671,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7141.0,
+      "searchMs": 1.762
+    },
+    {
+      "context_id": "0",
+      "query_id": 3,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no3",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:did i get any replies from jan \n\n label:",
+      "answer": [
+        "14"
+      ],
+      "output": "label: 14",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 14",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 43397,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2948.6,
+      "searchMs": 1.757
+    },
+    {
+      "context_id": "0",
+      "query_id": 4,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no4",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:cancel the meeting next week Thursday at two pm \n\n label:",
+      "answer": [
+        "15"
+      ],
+      "output": "label: 15",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 15",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 43411,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2751.4,
+      "searchMs": 1.964
+    },
+    {
+      "context_id": "0",
+      "query_id": 5,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no5",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:tweet at macy's two weeks after purchase and the hems have all come loose \n\n label:",
+      "answer": [
+        "46"
+      ],
+      "output": "label: 46",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 46",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 43490,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3107.8,
+      "searchMs": 2.258
+    },
+    {
+      "context_id": "0",
+      "query_id": 6,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no6",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:tell my family this in an email \n\n label:",
+      "answer": [
+        "50"
+      ],
+      "output": "label: 50",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 50",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 43320,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2739.1,
+      "searchMs": 3.654
+    },
+    {
+      "context_id": "0",
+      "query_id": 7,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no7",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:do not mind to choose any one. \n\n label:",
+      "answer": [
+        "0"
+      ],
+      "output": "label: 0",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 0",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31605,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3071.3,
+      "searchMs": 2.777
+    },
+    {
+      "context_id": "0",
+      "query_id": 8,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no8",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:see you \n\n label:",
+      "answer": [
+        "66"
+      ],
+      "output": "label: 56",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 56",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 43989,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1899.2,
+      "searchMs": 2.157
+    },
+    {
+      "context_id": "0",
+      "query_id": 9,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no9",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:confirm alarm for tomorrow morning \n\n label:",
+      "answer": [
+        "62"
+      ],
+      "output": "label: 62",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 62",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 22488,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 21504,
+        "prompt_tokens_details": {
+          "cached_tokens": 21504
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3347.1,
+      "searchMs": 2.317
+    },
+    {
+      "context_id": "0",
+      "query_id": 10,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no10",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:what do you want to do today \n\n label:",
+      "answer": [
+        "66"
+      ],
+      "output": "label: 66",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 66",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31706,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1903.8,
+      "searchMs": 1.896
+    },
+    {
+      "context_id": "0",
+      "query_id": 11,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no11",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:open calendar \n\n label:",
+      "answer": [
+        "38"
+      ],
+      "output": "label: 38",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 38",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 981,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 43008,
+        "prompt_tokens_details": {
+          "cached_tokens": 43008
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 4933.6,
+      "searchMs": 2.352
+    },
+    {
+      "context_id": "0",
+      "query_id": 12,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no12",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:where is stonehenge \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31704,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2979.2,
+      "searchMs": 2.659
+    },
+    {
+      "context_id": "0",
+      "query_id": 13,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no13",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:how many mega pixel is listed in the description of the canon \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 45",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 45",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 35807,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 8876.4,
+      "searchMs": 2.605
+    },
+    {
+      "context_id": "0",
+      "query_id": 14,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no14",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:how tall is lebron james \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 43780,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1948.4,
+      "searchMs": 1.797
+    },
+    {
+      "context_id": "0",
+      "query_id": 15,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no15",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:give me the time \n\n label:",
+      "answer": [
+        "18"
+      ],
+      "output": "label: 18",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 18",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 13271,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 30720,
+        "prompt_tokens_details": {
+          "cached_tokens": 30720
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3637.6,
+      "searchMs": 1.849
+    },
+    {
+      "context_id": "0",
+      "query_id": 16,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no16",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:delete list for groceries \n\n label:",
+      "answer": [
+        "19"
+      ],
+      "output": "label: 19",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 19",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 13154,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 30720,
+        "prompt_tokens_details": {
+          "cached_tokens": 30720
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 15578.8,
+      "searchMs": 2.187
+    },
+    {
+      "context_id": "0",
+      "query_id": 17,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no17",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:did i get any emails from jack \n\n label:",
+      "answer": [
+        "14"
+      ],
+      "output": "label: 14",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 14",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 22555,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 21504,
+        "prompt_tokens_details": {
+          "cached_tokens": 21504
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 10074.6,
+      "searchMs": 1.602
+    },
+    {
+      "context_id": "0",
+      "query_id": 18,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no18",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:confirm last thing said please. \n\n label:",
+      "answer": [
+        "12"
+      ],
+      "output": "label: 12",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 12",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35373,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2098.7,
+      "searchMs": 1.631
+    },
+    {
+      "context_id": "0",
+      "query_id": 19,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no19",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:olly set my alarm to go off in an hour \n\n label:",
+      "answer": [
+        "42"
+      ],
+      "output": "label: 42",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 42",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31709,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3339.7,
+      "searchMs": 1.634
+    },
+    {
+      "context_id": "0",
+      "query_id": 20,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no20",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:what are the bbc poll predictions for the upcoming us elections \n\n label:",
+      "answer": [
+        "36"
+      ],
+      "output": "label: 36",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 36",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35654,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2831.2,
+      "searchMs": 1.431
+    },
+    {
+      "context_id": "0",
+      "query_id": 21,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no21",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:please remind me to go to the post office \n\n label:",
+      "answer": [
+        "38"
+      ],
+      "output": "label: 38",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 38",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 22492,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 21504,
+        "prompt_tokens_details": {
+          "cached_tokens": 21504
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2522.7,
+      "searchMs": 1.535
+    },
+    {
+      "context_id": "0",
+      "query_id": 22,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no22",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:new emails \n\n label:",
+      "answer": [
+        "14"
+      ],
+      "output": "label: 14",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 14",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 552,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 43008,
+        "prompt_tokens_details": {
+          "cached_tokens": 43008
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2776.5,
+      "searchMs": 1.634
+    },
+    {
+      "context_id": "0",
+      "query_id": 23,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no23",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:is it noon in paris \n\n label:",
+      "answer": [
+        "18"
+      ],
+      "output": "label: 18",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 18",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 18369,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 25600,
+        "prompt_tokens_details": {
+          "cached_tokens": 25600
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2825.0,
+      "searchMs": 1.568
+    },
+    {
+      "context_id": "0",
+      "query_id": 24,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no24",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:what food is good \n\n label:",
+      "answer": [
+        "65"
+      ],
+      "output": "label: 33",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 33",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 983,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 43008,
+        "prompt_tokens_details": {
+          "cached_tokens": 43008
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1865.8,
+      "searchMs": 1.935
+    },
+    {
+      "context_id": "0",
+      "query_id": 25,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no25",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:what is the exchange rate for eleven british pounds in us dollars \n\n label:",
+      "answer": [
+        "55"
+      ],
+      "output": "label: 55",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 55",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 39917,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3003.0,
+      "searchMs": 2.164
+    },
+    {
+      "context_id": "0",
+      "query_id": 26,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no26",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:how many dollars are in a euro \n\n label:",
+      "answer": [
+        "55"
+      ],
+      "output": "label: 55",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 55",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 39277,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2219.2,
+      "searchMs": 1.291
+    },
+    {
+      "context_id": "0",
+      "query_id": 27,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no27",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:one am set \n\n label:",
+      "answer": [
+        "42"
+      ],
+      "output": "label: 42",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 42",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 726,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 43264,
+        "prompt_tokens_details": {
+          "cached_tokens": 43264
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1174.6,
+      "searchMs": 1.362
+    },
+    {
+      "context_id": "0",
+      "query_id": 28,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no28",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:let me know when i am three days out from this event in my calendar \n\n label:",
+      "answer": [
+        "38"
+      ],
+      "output": "label: 38",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 38",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 26594,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 17408,
+        "prompt_tokens_details": {
+          "cached_tokens": 17408
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2681.6,
+      "searchMs": 1.392
+    },
+    {
+      "context_id": "0",
+      "query_id": 29,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no29",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:how many runs did cheteshwar pujara scored yesterday \n\n label:",
+      "answer": [
+        "36"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 31058,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6933.8,
+      "searchMs": 1.422
+    },
+    {
+      "context_id": "0",
+      "query_id": 30,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no30",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:add eggs to my grocery list \n\n label:",
+      "answer": [
+        "57"
+      ],
+      "output": "label: 57",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 57",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35735,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2904.5,
+      "searchMs": 1.502
+    },
+    {
+      "context_id": "0",
+      "query_id": 31,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no31",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:hey i feel good \n\n label:",
+      "answer": [
+        "66"
+      ],
+      "output": "label: 58",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 58",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 39895,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3447.0,
+      "searchMs": 1.647
+    },
+    {
+      "context_id": "0",
+      "query_id": 32,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no32",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:you've done your understanding correcly. \n\n label:",
+      "answer": [
+        "21"
+      ],
+      "output": "label: 21",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 21",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35287,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3491.4,
+      "searchMs": 1.877
+    },
+    {
+      "context_id": "0",
+      "query_id": 33,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no33",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:please confirm details. \n\n label:",
+      "answer": [
+        "12"
+      ],
+      "output": "label: 12",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 12",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 39389,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2060.8,
+      "searchMs": 1.582
+    },
+    {
+      "context_id": "0",
+      "query_id": 34,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no34",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:describe the list contents \n\n label:",
+      "answer": [
+        "29"
+      ],
+      "output": "label: 29",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 29",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 39986,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2981.6,
+      "searchMs": 2.063
+    },
+    {
+      "context_id": "0",
+      "query_id": 35,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no35",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:that is all, cancel it. \n\n label:",
+      "answer": [
+        "56"
+      ],
+      "output": "label: 56",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 56",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35700,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2093.7,
+      "searchMs": 1.4
+    },
+    {
+      "context_id": "0",
+      "query_id": 36,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no36",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:shutoff light in the kitchen \n\n label:",
+      "answer": [
+        "26"
+      ],
+      "output": "label: 26",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 26",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31762,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3585.5,
+      "searchMs": 1.404
+    },
+    {
+      "context_id": "0",
+      "query_id": 37,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no37",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:it should spices \n\n label:",
+      "answer": [
+        "65"
+      ],
+      "output": "label: 65",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 65",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31702,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2807.6,
+      "searchMs": 1.276
+    },
+    {
+      "context_id": "0",
+      "query_id": 38,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no38",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:i appreciate it, that's amazing. \n\n label:",
+      "answer": [
+        "64"
+      ],
+      "output": "label: 64",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 64",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35612,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3124.6,
+      "searchMs": 1.29
+    },
+    {
+      "context_id": "0",
+      "query_id": 39,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no39",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:would you please clarify me about the last sentence again. \n\n label:",
+      "answer": [
+        "16"
+      ],
+      "output": "label: 16",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 16",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35537,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 5785.6,
+      "searchMs": 1.329
+    },
+    {
+      "context_id": "0",
+      "query_id": 40,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no40",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:send an email to emma \n\n label:",
+      "answer": [
+        "50"
+      ],
+      "output": "label: 50",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 50",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31705,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6890.9,
+      "searchMs": 1.324
+    },
+    {
+      "context_id": "0",
+      "query_id": 41,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no41",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:yesterday at noontime in times square what was the protest about \n\n label:",
+      "answer": [
+        "36"
+      ],
+      "output": "label: 51",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 51",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 26574,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 17408,
+        "prompt_tokens_details": {
+          "cached_tokens": 17408
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 13396.3,
+      "searchMs": 1.376
+    },
+    {
+      "context_id": "0",
+      "query_id": 42,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no42",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:thanks but i think you are wrong. \n\n label:",
+      "answer": [
+        "23"
+      ],
+      "output": "label: 23",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 23",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35707,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 9163.0,
+      "searchMs": 1.34
+    },
+    {
+      "context_id": "0",
+      "query_id": 43,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no43",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:turn on my playlist and play third song in the queue \n\n label:",
+      "answer": [
+        "17"
+      ],
+      "output": "label: 17",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 17",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 39800,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 5975.6,
+      "searchMs": 1.905
+    },
+    {
+      "context_id": "0",
+      "query_id": 44,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no44",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:hey tell me a knock knock joke \n\n label:",
+      "answer": [
+        "41"
+      ],
+      "output": "label: 41",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 41",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 39955,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2964.2,
+      "searchMs": 1.276
+    },
+    {
+      "context_id": "0",
+      "query_id": 45,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no45",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:delete all lists \n\n label:",
+      "answer": [
+        "19"
+      ],
+      "output": "label: 19",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 19",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 982,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 43008,
+        "prompt_tokens_details": {
+          "cached_tokens": 43008
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2057.4,
+      "searchMs": 1.271
+    },
+    {
+      "context_id": "0",
+      "query_id": 46,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no46",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:how far away is seattle \n\n label:",
+      "answer": [
+        "5"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 43919,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2045.6,
+      "searchMs": 1.39
+    },
+    {
+      "context_id": "0",
+      "query_id": 47,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no47",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:did ashwin joined party yesterday \n\n label:",
+      "answer": [
+        "66"
+      ],
+      "output": "label: 14",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 14",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 31209,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3003.4,
+      "searchMs": 1.301
+    },
+    {
+      "context_id": "0",
+      "query_id": 48,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no48",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:what is the my upcoming events \n\n label:",
+      "answer": [
+        "67"
+      ],
+      "output": "label: 67",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 67",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35560,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2994.9,
+      "searchMs": 1.264
+    },
+    {
+      "context_id": "0",
+      "query_id": 49,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no49",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:call yellow cab \n\n label:",
+      "answer": [
+        "24"
+      ],
+      "output": "label: 24",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 24",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31765,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2883.2,
+      "searchMs": 1.333
+    },
+    {
+      "context_id": "0",
+      "query_id": 50,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no50",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:s2, i couldn't get what you have said. \n\n label:",
+      "answer": [
+        "16"
+      ],
+      "output": "label: 16",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 16",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 39820,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3144.3,
+      "searchMs": 1.331
+    },
+    {
+      "context_id": "0",
+      "query_id": 51,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no51",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:would you say that one more time again please. \n\n label:",
+      "answer": [
+        "11"
+      ],
+      "output": "label: 11",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 11",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31211,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3250.4,
+      "searchMs": 2.609
+    },
+    {
+      "context_id": "0",
+      "query_id": 52,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no52",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:answer the equation eight times seven \n\n label:",
+      "answer": [
+        "61"
+      ],
+      "output": "label: 61",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 61",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35834,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1952.8,
+      "searchMs": 1.589
+    },
+    {
+      "context_id": "0",
+      "query_id": 53,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no53",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:give me the opening stock price of intel today \n\n label:",
+      "answer": [
+        "4"
+      ],
+      "output": "label: 4",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 4",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 13836,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 29696,
+        "prompt_tokens_details": {
+          "cached_tokens": 29696
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 9409.0,
+      "searchMs": 1.309
+    },
+    {
+      "context_id": "0",
+      "query_id": 54,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no54",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:please set a meeting to discuss terrorism with fred on the next available meeting day \n\n label:",
+      "answer": [
+        "38"
+      ],
+      "output": "label: 38",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 38",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 39899,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3498.0,
+      "searchMs": 1.334
+    },
+    {
+      "context_id": "0",
+      "query_id": 55,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no55",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:how long does it take to get from here to chicago by train \n\n label:",
+      "answer": [
+        "44"
+      ],
+      "output": "label: 44",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 44",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 30995,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2673.4,
+      "searchMs": 1.365
+    },
+    {
+      "context_id": "0",
+      "query_id": 56,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no56",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:have i gotten any mail recently \n\n label:",
+      "answer": [
+        "14"
+      ],
+      "output": "label: 14",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 14",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 26056,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 17408,
+        "prompt_tokens_details": {
+          "cached_tokens": 17408
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2801.3,
+      "searchMs": 1.427
+    },
+    {
+      "context_id": "0",
+      "query_id": 57,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no57",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:if it's five am in berlin what time is it here \n\n label:",
+      "answer": [
+        "20"
+      ],
+      "output": "label: 20",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 20",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35648,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2978.0,
+      "searchMs": 1.449
+    },
+    {
+      "context_id": "0",
+      "query_id": 58,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no58",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:make a status stating i got the promotion \n\n label:",
+      "answer": [
+        "46"
+      ],
+      "output": "label: 46",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 46",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31689,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2191.3,
+      "searchMs": 1.51
+    },
+    {
+      "context_id": "0",
+      "query_id": 59,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no59",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:can you retry what i've said please. \n\n label:",
+      "answer": [
+        "11"
+      ],
+      "output": "label: 11",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 11",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 26554,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 17408,
+        "prompt_tokens_details": {
+          "cached_tokens": 17408
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3197.1,
+      "searchMs": 1.583
+    },
+    {
+      "context_id": "0",
+      "query_id": 60,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no60",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:turn on talk radio \n\n label:",
+      "answer": [
+        "27"
+      ],
+      "output": "label: 27",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 27",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35730,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2895.9,
+      "searchMs": 2.418
+    },
+    {
+      "context_id": "0",
+      "query_id": 61,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no61",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:uh no, that isn't what i requested. \n\n label:",
+      "answer": [
+        "23"
+      ],
+      "output": "label: 23",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 23",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 30775,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1677.3,
+      "searchMs": 1.45
+    },
+    {
+      "context_id": "0",
+      "query_id": 62,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no62",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:remove the board meeting and reschedule for next wednesday \n\n label:",
+      "answer": [
+        "15"
+      ],
+      "output": "label: 15",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 15",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 43562,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1960.6,
+      "searchMs": 1.318
+    },
+    {
+      "context_id": "0",
+      "query_id": 63,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no63",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:local show \n\n label:",
+      "answer": [
+        "51"
+      ],
+      "output": "label: 6",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 6",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 22485,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 21504,
+        "prompt_tokens_details": {
+          "cached_tokens": 21504
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1635.4,
+      "searchMs": 1.483
+    },
+    {
+      "context_id": "0",
+      "query_id": 64,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no64",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:i appreciate helping. \n\n label:",
+      "answer": [
+        "64"
+      ],
+      "output": "label: 64",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 64",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 22446,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 21504,
+        "prompt_tokens_details": {
+          "cached_tokens": 21504
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3093.0,
+      "searchMs": 1.782
+    },
+    {
+      "context_id": "0",
+      "query_id": 65,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no65",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:i think it's not the correct command. \n\n label:",
+      "answer": [
+        "23"
+      ],
+      "output": "label: 23",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 23",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 9077,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 34816,
+        "prompt_tokens_details": {
+          "cached_tokens": 34816
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1631.6,
+      "searchMs": 1.619
+    },
+    {
+      "context_id": "0",
+      "query_id": 66,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no66",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:what are my tasks \n\n label:",
+      "answer": [
+        "29"
+      ],
+      "output": "label: 29",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 29",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 21991,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 21504,
+        "prompt_tokens_details": {
+          "cached_tokens": 21504
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1515.2,
+      "searchMs": 1.522
+    },
+    {
+      "context_id": "0",
+      "query_id": 67,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no67",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:hwood \n\n label:",
+      "answer": [
+        "36"
+      ],
+      "output": "label: 44",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 44",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 39892,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1858.5,
+      "searchMs": 1.394
+    },
+    {
+      "context_id": "0",
+      "query_id": 68,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no68",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:list saturday night events near current location \n\n label:",
+      "answer": [
+        "51"
+      ],
+      "output": "label: 51",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 51",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 43450,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1920.4,
+      "searchMs": 1.369
+    },
+    {
+      "context_id": "0",
+      "query_id": 69,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no69",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:turn the lights on \n\n label:",
+      "answer": [
+        "13"
+      ],
+      "output": "label: 13",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 13",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 727,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 43264,
+        "prompt_tokens_details": {
+          "cached_tokens": 43264
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 712.2,
+      "searchMs": 2.124
+    },
+    {
+      "context_id": "0",
+      "query_id": 70,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no70",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:wake me up on Friday at five in the morning i need to catch the train \n\n label:",
+      "answer": [
+        "42"
+      ],
+      "output": "label: 42",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 42",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 22284,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 21504,
+        "prompt_tokens_details": {
+          "cached_tokens": 21504
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2752.0,
+      "searchMs": 1.758
+    },
+    {
+      "context_id": "0",
+      "query_id": 71,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no71",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:show me music by that artist \n\n label:",
+      "answer": [
+        "48"
+      ],
+      "output": "label: 48",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 48",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 26257,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 17408,
+        "prompt_tokens_details": {
+          "cached_tokens": 17408
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 5199.8,
+      "searchMs": 1.537
+    },
+    {
+      "context_id": "0",
+      "query_id": 72,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no72",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:i need to change the color of this light \n\n label:",
+      "answer": [
+        "40"
+      ],
+      "output": "label: 40",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 40",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 14299,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 29696,
+        "prompt_tokens_details": {
+          "cached_tokens": 29696
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1453.8,
+      "searchMs": 1.415
+    },
+    {
+      "context_id": "0",
+      "query_id": 73,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no73",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:i want to send an email to my family do you help me \n\n label:",
+      "answer": [
+        "50"
+      ],
+      "output": "label: 50",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 50",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 30898,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1812.5,
+      "searchMs": 1.485
+    },
+    {
+      "context_id": "0",
+      "query_id": 74,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no74",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:please can you say the last comment one more time. \n\n label:",
+      "answer": [
+        "11"
+      ],
+      "output": "label: 11",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 11",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 9247,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 34816,
+        "prompt_tokens_details": {
+          "cached_tokens": 34816
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 5564.3,
+      "searchMs": 1.564
+    },
+    {
+      "context_id": "0",
+      "query_id": 75,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no75",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:please open chess game i would like to play with you \n\n label:",
+      "answer": [
+        "43"
+      ],
+      "output": "label: 43",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 43",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31580,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 8464.4,
+      "searchMs": 1.513
+    },
+    {
+      "context_id": "0",
+      "query_id": 76,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no76",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:awesome work, you did well, olly. \n\n label:",
+      "answer": [
+        "64"
+      ],
+      "output": "label: 64",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 64",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31568,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 8116.8,
+      "searchMs": 1.44
+    },
+    {
+      "context_id": "0",
+      "query_id": 77,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no77",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:what is the customer service feedback \n\n label:",
+      "answer": [
+        "46"
+      ],
+      "output": "label: 46",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 46",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31234,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 5958.7,
+      "searchMs": 1.472
+    },
+    {
+      "context_id": "0",
+      "query_id": 78,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no78",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:what are my plans for today \n\n label:",
+      "answer": [
+        "67"
+      ],
+      "output": "label: 67",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 67",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 18393,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 25600,
+        "prompt_tokens_details": {
+          "cached_tokens": 25600
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7281.8,
+      "searchMs": 2.588
+    },
+    {
+      "context_id": "0",
+      "query_id": 79,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no79",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:set up each day an alarm at ten time for my meal \n\n label:",
+      "answer": [
+        "42"
+      ],
+      "output": "label: 42",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 42",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35806,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 5907.1,
+      "searchMs": 1.393
+    },
+    {
+      "context_id": "0",
+      "query_id": 80,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no80",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:start audiobook the time traveller \n\n label:",
+      "answer": [
+        "54"
+      ],
+      "output": "label: 54",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 54",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35746,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 5958.7,
+      "searchMs": 1.365
+    },
+    {
+      "context_id": "0",
+      "query_id": 81,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no81",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:can i mine for gold on any public land \n\n label:",
+      "answer": [
+        "66"
+      ],
+      "output": "label: 5",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 5",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 43751,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7878.4,
+      "searchMs": 1.604
+    },
+    {
+      "context_id": "0",
+      "query_id": 82,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no82",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:i need to set up a recurring event in my calendar please \n\n label:",
+      "answer": [
+        "38"
+      ],
+      "output": "label: 38",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 38",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31710,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6220.8,
+      "searchMs": 1.461
+    },
+    {
+      "context_id": "0",
+      "query_id": 83,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no83",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:director who direct an act \n\n label:",
+      "answer": [
+        "45"
+      ],
+      "output": "label: 45",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 45",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31602,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2927.9,
+      "searchMs": 1.467
+    },
+    {
+      "context_id": "0",
+      "query_id": 84,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no84",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:tag you're it \n\n label:",
+      "answer": [
+        "43"
+      ],
+      "output": "label: 43",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 43",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31632,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6878.5,
+      "searchMs": 1.513
+    },
+    {
+      "context_id": "0",
+      "query_id": 85,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no85",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:how many emails do i have from work today \n\n label:",
+      "answer": [
+        "14"
+      ],
+      "output": "label: 14",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 14",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 17968,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 25600,
+        "prompt_tokens_details": {
+          "cached_tokens": 25600
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2681.7,
+      "searchMs": 1.699
+    },
+    {
+      "context_id": "0",
+      "query_id": 86,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no86",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:can you locate some gospel music for me \n\n label:",
+      "answer": [
+        "48"
+      ],
+      "output": "label: 17",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "label: 17",
+      "flexibleExactMatch": false,
+      "usage": {
+        "input_tokens": 31632,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 4559.9,
+      "searchMs": 2.266
+    },
+    {
+      "context_id": "0",
+      "query_id": 87,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no87",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:mute \n\n label:",
+      "answer": [
+        "10"
+      ],
+      "output": "label: 10",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 10",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 980,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 43008,
+        "prompt_tokens_details": {
+          "cached_tokens": 43008
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1738.0,
+      "searchMs": 1.361
+    },
+    {
+      "context_id": "0",
+      "query_id": 88,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no88",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:do not wake me up on weekends \n\n label:",
+      "answer": [
+        "2"
+      ],
+      "output": "label: 2",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 2",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31674,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2435.6,
+      "searchMs": 1.507
+    },
+    {
+      "context_id": "0",
+      "query_id": 89,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no89",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:run radio programme \n\n label:",
+      "answer": [
+        "27"
+      ],
+      "output": "label: 27",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 27",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 39462,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2069.7,
+      "searchMs": 1.351
+    },
+    {
+      "context_id": "0",
+      "query_id": 90,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no90",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:headlines from dhaka tribune \n\n label:",
+      "answer": [
+        "36"
+      ],
+      "output": "label: 36",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 36",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31683,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1993.2,
+      "searchMs": 1.494
+    },
+    {
+      "context_id": "0",
+      "query_id": 91,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no91",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:place event in my calendar every tuesday \n\n label:",
+      "answer": [
+        "38"
+      ],
+      "output": "label: 38",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 38",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31582,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2823.0,
+      "searchMs": 1.483
+    },
+    {
+      "context_id": "0",
+      "query_id": 92,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no92",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:select shuffle all \n\n label:",
+      "answer": [
+        "52"
+      ],
+      "output": "label: 52",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 52",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 31702,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "prompt_tokens_details": {
+          "cached_tokens": 12288
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1996.6,
+      "searchMs": 1.471
+    },
+    {
+      "context_id": "0",
+      "query_id": 93,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no93",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:if my vacuum cleaner is not activated please activate it \n\n label:",
+      "answer": [
+        "7"
+      ],
+      "output": "label: 7",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 7",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 21736,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 21504,
+        "prompt_tokens_details": {
+          "cached_tokens": 21504
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2972.0,
+      "searchMs": 1.498
+    },
+    {
+      "context_id": "0",
+      "query_id": 94,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no94",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:repeat all \n\n label:",
+      "answer": [
+        "52"
+      ],
+      "output": "label: 52",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 52",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 725,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 43264,
+        "prompt_tokens_details": {
+          "cached_tokens": 43264
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 852.1,
+      "searchMs": 1.422
+    },
+    {
+      "context_id": "0",
+      "query_id": 95,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no95",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:i want to hear the last one you said again. \n\n label:",
+      "answer": [
+        "11"
+      ],
+      "output": "label: 11",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 11",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 8697,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 34816,
+        "prompt_tokens_details": {
+          "cached_tokens": 34816
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2744.5,
+      "searchMs": 2.773
+    },
+    {
+      "context_id": "0",
+      "query_id": 96,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no96",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:start the vacuum cleaner \n\n label:",
+      "answer": [
+        "7"
+      ],
+      "output": "label: 7",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 7",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 18390,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 25600,
+        "prompt_tokens_details": {
+          "cached_tokens": 25600
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2108.6,
+      "searchMs": 2.685
+    },
+    {
+      "context_id": "0",
+      "query_id": 97,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no97",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:s2, that is not so clear to me. \n\n label:",
+      "answer": [
+        "16"
+      ],
+      "output": "label: 16",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 16",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 26322,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 17408,
+        "prompt_tokens_details": {
+          "cached_tokens": 17408
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3194.5,
+      "searchMs": 1.492
+    },
+    {
+      "context_id": "0",
+      "query_id": 98,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no98",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:can you check and confirm detail. \n\n label:",
+      "answer": [
+        "12"
+      ],
+      "output": "label: 12",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 12",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 35190,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8192,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2993.2,
+      "searchMs": 1.44
+    },
+    {
+      "context_id": "0",
+      "query_id": 99,
+      "qa_pair_id": "icl_nlu_8296shot_balance_no99",
+      "formatted_query": "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {label}\" and nothing else. \n\nQuestion:hi how are you \n\n label:",
+      "answer": [
+        "58"
+      ],
+      "output": "label: 58",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.6666666666666666,
+        "substring_exact_match": true,
+        "rougeL_f1": 0.6666666666666666,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 0.6666666666666666,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "label: 58",
+      "flexibleExactMatch": true,
+      "usage": {
+        "input_tokens": 22487,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 21504,
+        "prompt_tokens_details": {
+          "cached_tokens": 21504
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2388.4,
+      "searchMs": 1.382
+    }
+  ]
+}

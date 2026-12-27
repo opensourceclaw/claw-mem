@@ -1,0 +1,3488 @@
+{
+  "meta": {
+    "benchmark": "MemoryAgentBench (HUST-AI-HYZ)",
+    "harness": "benchmarks/memoryagentbench/run.py",
+    "clawMemVersion": "8.0.1",
+    "clawMemCommit": "d60ec1d8b343058840e8ee9cef8c9bae797dbf9f",
+    "datasetConfigFile": "/Users/petercheng/workspace/benchmark/MemoryAgentBench/configs/data_conf/Conflict_Resolution/Factconsolidation_sh_64k.yaml",
+    "generatedAt": "2026-12-27T22:18:04+0800",
+    "maxQueries": 0,
+    "maxContexts": null
+  },
+  "summary": {
+    "sub_dataset": "factconsolidation_sh_64k",
+    "dataset_config_used": {
+      "dataset": "Conflict_Resolution",
+      "chunk_size": 4096,
+      "debug": false,
+      "seed": 42,
+      "context_max_length": 65536,
+      "sub_dataset": "factconsolidation_sh_64k",
+      "generation_max_length": 10,
+      "test_files": "",
+      "demo_files": "",
+      "use_chat_template": true,
+      "max_test_samples": 1,
+      "shots": 0,
+      "tag": null
+    },
+    "n_contexts": 1,
+    "n_queries": 100,
+    "topk": 10,
+    "reader": {
+      "provider": "bailian-token-plan",
+      "model": "qwen3.8-flash",
+      "temperature": 0
+    },
+    "primary_metric": "substring_exact_match",
+    "primary_score_pct": 77.0,
+    "metrics_avg_pct": {
+      "exact_match": 77.0,
+      "f1": 77.62,
+      "rougeL_f1": 77.62,
+      "rougeL_recall": 77.75,
+      "rougeLsum_f1": 77.62,
+      "rougeLsum_recall": 77.75,
+      "substring_exact_match": 77.0
+    },
+    "errors": 0,
+    "success_only_primary_score_pct": 77.0,
+    "flexible_exact_match_pct": null,
+    "tokens": {
+      "input": 4013609,
+      "output": 291
+    },
+    "timing_ms": {
+      "search_avg": 1.455,
+      "search_p50": 1.381,
+      "search_p95": 1.638,
+      "reader_avg": 4044.4,
+      "reader_p50": 3173.7,
+      "reader_p95": 8296.3
+    },
+    "memory": {
+      "chunks_total": 17,
+      "stored_total": 17,
+      "failed_total": 0,
+      "construction_ms_per_context": 107.5,
+      "construction_ms_max": 107.454,
+      "index_build_ms_avg": 26.1
+    }
+  },
+  "contexts": [
+    {
+      "id": "0",
+      "chunks": 17,
+      "stored": 17,
+      "failed": 0,
+      "storeTotalMs": 78.686,
+      "avgStoreMs": 4.558,
+      "indexBuildMs": 26.126,
+      "memoryConstructionMs": 107.454,
+      "episodicCount": 17,
+      "bm25DocCount": 17
+    }
+  ],
+  "queries": [
+    {
+      "context_id": "0",
+      "query_id": 0,
+      "qa_pair_id": "factconsolidation_sh_64k_no0",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which language was The New York Times written in? \nAnswer:",
+      "answer": [
+        "Ancient Greek"
+      ],
+      "output": "English",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "English",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40595,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3365.3,
+      "searchMs": 1.635
+    },
+    {
+      "context_id": "0",
+      "query_id": 1,
+      "qa_pair_id": "factconsolidation_sh_64k_no1",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the author of Hard Times? \nAnswer:",
+      "answer": [
+        "Martin Luther King Jr."
+      ],
+      "output": "Martin Luther King Jr.",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Martin Luther King Jr.",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40654,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1991.9,
+      "searchMs": 1.213
+    },
+    {
+      "context_id": "0",
+      "query_id": 2,
+      "qa_pair_id": "factconsolidation_sh_64k_no2",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the country of citizenship of David Farragut? \nAnswer:",
+      "answer": [
+        "Denmark"
+      ],
+      "output": "Denmark",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Denmark",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45713,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3364.8,
+      "searchMs": 1.228
+    },
+    {
+      "context_id": "0",
+      "query_id": 3,
+      "qa_pair_id": "factconsolidation_sh_64k_no3",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who founded Death Eater? \nAnswer:",
+      "answer": [
+        "Lord Voldemort"
+      ],
+      "output": "Based on the provided knowledge pool, there is no",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Based on the provided knowledge pool, there is no",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 49791,
+        "output_tokens": 10,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3035.6,
+      "searchMs": 1.413
+    },
+    {
+      "context_id": "0",
+      "query_id": 4,
+      "qa_pair_id": "factconsolidation_sh_64k_no4",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the country of citizenship of Joseph Mitchell? \nAnswer:",
+      "answer": [
+        "United Kingdom"
+      ],
+      "output": "United States of America",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.3333333333333333,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.3333333333333333,
+        "rougeL_recall": 0.5,
+        "rougeLsum_f1": 0.3333333333333333,
+        "rougeLsum_recall": 0.5
+      },
+      "parsed_output": "United States of America",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40594,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 4722.6,
+      "searchMs": 1.392
+    },
+    {
+      "context_id": "0",
+      "query_id": 5,
+      "qa_pair_id": "factconsolidation_sh_64k_no5",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What type of music does Aki Takase play? \nAnswer:",
+      "answer": [
+        "Carnatic music"
+      ],
+      "output": "Carnatic music",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Carnatic music",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40627,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 5258.1,
+      "searchMs": 1.424
+    },
+    {
+      "context_id": "0",
+      "query_id": 6,
+      "qa_pair_id": "factconsolidation_sh_64k_no6",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which country was Shaman King created in? \nAnswer:",
+      "answer": [
+        "Greece"
+      ],
+      "output": "Greece",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Greece",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40577,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 4587.0,
+      "searchMs": 1.381
+    },
+    {
+      "context_id": "0",
+      "query_id": 7,
+      "qa_pair_id": "factconsolidation_sh_64k_no7",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which religion is Henry of Blois affiliated with? \nAnswer:",
+      "answer": [
+        "Church of Scotland"
+      ],
+      "output": "Church of Scotland",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Church of Scotland",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 30345,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 19456,
+        "prompt_tokens_details": {
+          "cached_tokens": 19456
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3086.6,
+      "searchMs": 1.417
+    },
+    {
+      "context_id": "0",
+      "query_id": 8,
+      "qa_pair_id": "factconsolidation_sh_64k_no8",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the original language of The Sky at Night? \nAnswer:",
+      "answer": [
+        "Filipino"
+      ],
+      "output": "English",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "English",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 49783,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1886.0,
+      "searchMs": 1.389
+    },
+    {
+      "context_id": "0",
+      "query_id": 9,
+      "qa_pair_id": "factconsolidation_sh_64k_no9",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who was Kermit the Frog created by? \nAnswer:",
+      "answer": [
+        "Hiroshige"
+      ],
+      "output": "Hiroshige",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Hiroshige",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35505,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3717.7,
+      "searchMs": 1.442
+    },
+    {
+      "context_id": "0",
+      "query_id": 10,
+      "qa_pair_id": "factconsolidation_sh_64k_no10",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which city was Monty Norman born in? \nAnswer:",
+      "answer": [
+        "London"
+      ],
+      "output": "London",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "London",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40594,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3181.1,
+      "searchMs": 1.425
+    },
+    {
+      "context_id": "0",
+      "query_id": 11,
+      "qa_pair_id": "factconsolidation_sh_64k_no11",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is Prince Andrew, Duke of York married to? \nAnswer:",
+      "answer": [
+        "Mahidol Adulyadej"
+      ],
+      "output": "Sarah, Duchess of York",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Sarah, Duchess of York",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45725,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3249.5,
+      "searchMs": 1.442
+    },
+    {
+      "context_id": "0",
+      "query_id": 12,
+      "qa_pair_id": "factconsolidation_sh_64k_no12",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who performed Day Tripper? \nAnswer:",
+      "answer": [
+        "Madonna"
+      ],
+      "output": "Madonna",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Madonna",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 49868,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2071.7,
+      "searchMs": 1.355
+    },
+    {
+      "context_id": "0",
+      "query_id": 13,
+      "qa_pair_id": "factconsolidation_sh_64k_no13",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which city did Pablo Picasso work in? \nAnswer:",
+      "answer": [
+        "Paris"
+      ],
+      "output": "Paris",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Paris",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40612,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3141.3,
+      "searchMs": 2.111
+    },
+    {
+      "context_id": "0",
+      "query_id": 14,
+      "qa_pair_id": "factconsolidation_sh_64k_no14",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the director of CERN? \nAnswer:",
+      "answer": [
+        "Giorgio Armani"
+      ],
+      "output": "Fabiola Gianotti",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Fabiola Gianotti",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45757,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2086.0,
+      "searchMs": 1.55
+    },
+    {
+      "context_id": "0",
+      "query_id": 15,
+      "qa_pair_id": "factconsolidation_sh_64k_no15",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who performed Jane Foster? \nAnswer:",
+      "answer": [
+        "Natalie Portman"
+      ],
+      "output": "Natalie Portman",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Natalie Portman",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45754,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3779.8,
+      "searchMs": 2.394
+    },
+    {
+      "context_id": "0",
+      "query_id": 16,
+      "qa_pair_id": "factconsolidation_sh_64k_no16",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the head coach of Burnley F.C.? \nAnswer:",
+      "answer": [
+        "Jeff Hornacek"
+      ],
+      "output": "Jeff Hornacek",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Jeff Hornacek",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45760,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 10035.7,
+      "searchMs": 1.335
+    },
+    {
+      "context_id": "0",
+      "query_id": 17,
+      "qa_pair_id": "factconsolidation_sh_64k_no17",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the original broadcaster of One Life to Live? \nAnswer:",
+      "answer": [
+        "American Broadcasting Company"
+      ],
+      "output": "American Broadcasting Company",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "American Broadcasting Company",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35489,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3039.5,
+      "searchMs": 1.322
+    },
+    {
+      "context_id": "0",
+      "query_id": 18,
+      "qa_pair_id": "factconsolidation_sh_64k_no18",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the author of Red Storm Rising? \nAnswer:",
+      "answer": [
+        "Tom Clancy"
+      ],
+      "output": "Torquato Tasso",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Torquato Tasso",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40609,
+        "output_tokens": 5,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1905.2,
+      "searchMs": 1.363
+    },
+    {
+      "context_id": "0",
+      "query_id": 19,
+      "qa_pair_id": "factconsolidation_sh_64k_no19",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the official language of Soviet Union? \nAnswer:",
+      "answer": [
+        "French"
+      ],
+      "output": "French",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "French",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45678,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3199.6,
+      "searchMs": 1.363
+    },
+    {
+      "context_id": "0",
+      "query_id": 20,
+      "qa_pair_id": "factconsolidation_sh_64k_no20",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which continent is Great Britain located in? \nAnswer:",
+      "answer": [
+        "Europe"
+      ],
+      "output": "Asia",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Asia",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 49733,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2091.3,
+      "searchMs": 1.402
+    },
+    {
+      "context_id": "0",
+      "query_id": 21,
+      "qa_pair_id": "factconsolidation_sh_64k_no21",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who founded S\u014dt\u014d? \nAnswer:",
+      "answer": [
+        "D\u014dgen"
+      ],
+      "output": "D\u014dgen",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "D\u014dgen",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45712,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3242.6,
+      "searchMs": 1.402
+    },
+    {
+      "context_id": "0",
+      "query_id": 22,
+      "qa_pair_id": "factconsolidation_sh_64k_no22",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which country was The Orange County Register created in? \nAnswer:",
+      "answer": [
+        "United Kingdom"
+      ],
+      "output": "United Kingdom",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "United Kingdom",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40543,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3579.4,
+      "searchMs": 1.341
+    },
+    {
+      "context_id": "0",
+      "query_id": 23,
+      "qa_pair_id": "factconsolidation_sh_64k_no23",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which sport is racing video game associated with? \nAnswer:",
+      "answer": [
+        "Australian rules football"
+      ],
+      "output": "Australian rules football",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Australian rules football",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 49810,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3158.6,
+      "searchMs": 1.345
+    },
+    {
+      "context_id": "0",
+      "query_id": 24,
+      "qa_pair_id": "factconsolidation_sh_64k_no24",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the country of citizenship of Philip II of Spain? \nAnswer:",
+      "answer": [
+        "United Kingdom"
+      ],
+      "output": "Spain",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Spain",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45685,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3512.4,
+      "searchMs": 1.34
+    },
+    {
+      "context_id": "0",
+      "query_id": 25,
+      "qa_pair_id": "factconsolidation_sh_64k_no25",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is Lu\u00eds de Cam\u00f5es famous for? \nAnswer:",
+      "answer": [
+        "Os Lus\u00edadas"
+      ],
+      "output": "Os Lus\u00edadas",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Os Lus\u00edadas",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45691,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2927.6,
+      "searchMs": 1.379
+    },
+    {
+      "context_id": "0",
+      "query_id": 26,
+      "qa_pair_id": "factconsolidation_sh_64k_no26",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is Wilma Flintstone's child? \nAnswer:",
+      "answer": [
+        "Eric Garcetti"
+      ],
+      "output": "Eric Garcetti",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Eric Garcetti",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45798,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1886.5,
+      "searchMs": 1.365
+    },
+    {
+      "context_id": "0",
+      "query_id": 27,
+      "qa_pair_id": "factconsolidation_sh_64k_no27",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the original broadcaster of General Hospital? \nAnswer:",
+      "answer": [
+        "American Broadcasting Company"
+      ],
+      "output": "American Broadcasting Company",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "American Broadcasting Company",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40597,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 13974.2,
+      "searchMs": 1.345
+    },
+    {
+      "context_id": "0",
+      "query_id": 28,
+      "qa_pair_id": "factconsolidation_sh_64k_no28",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which sport is Erik Spoelstra associated with? \nAnswer:",
+      "answer": [
+        "basketball"
+      ],
+      "output": "basketball",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "basketball",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40567,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6187.6,
+      "searchMs": 1.39
+    },
+    {
+      "context_id": "0",
+      "query_id": 29,
+      "qa_pair_id": "factconsolidation_sh_64k_no29",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the developer of PowerBook G4? \nAnswer:",
+      "answer": [
+        "Microsoft"
+      ],
+      "output": "Apple Inc.",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Apple Inc.",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40572,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 22721.5,
+      "searchMs": 1.357
+    },
+    {
+      "context_id": "0",
+      "query_id": 30,
+      "qa_pair_id": "factconsolidation_sh_64k_no30",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which language was Os Lus\u00edadas written in? \nAnswer:",
+      "answer": [
+        "English"
+      ],
+      "output": "English",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "English",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45679,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6114.3,
+      "searchMs": 1.381
+    },
+    {
+      "context_id": "0",
+      "query_id": 31,
+      "qa_pair_id": "factconsolidation_sh_64k_no31",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which country was Die Gartenlaube created in? \nAnswer:",
+      "answer": [
+        "Austrian Empire"
+      ],
+      "output": "Austrian Empire",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Austrian Empire",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40562,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 8296.3,
+      "searchMs": 1.362
+    },
+    {
+      "context_id": "0",
+      "query_id": 32,
+      "qa_pair_id": "factconsolidation_sh_64k_no32",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which city did Martin Luther King Jr. die in? \nAnswer:",
+      "answer": [
+        "St Leonards-on-Sea"
+      ],
+      "output": "St Leonards-on-Sea",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "St Leonards-on-Sea",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45703,
+        "output_tokens": 6,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3573.1,
+      "searchMs": 1.35
+    },
+    {
+      "context_id": "0",
+      "query_id": 33,
+      "qa_pair_id": "factconsolidation_sh_64k_no33",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the country of citizenship of Sher Bahadur Deuba? \nAnswer:",
+      "answer": [
+        "Nepal"
+      ],
+      "output": "Nepal",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Nepal",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45669,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3213.2,
+      "searchMs": 1.403
+    },
+    {
+      "context_id": "0",
+      "query_id": 34,
+      "qa_pair_id": "factconsolidation_sh_64k_no34",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the chief executive officer of Toshiba? \nAnswer:",
+      "answer": [
+        "Nobuaki Kurumatani"
+      ],
+      "output": "Nobuaki Kurumatani",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Nobuaki Kurumatani",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40663,
+        "output_tokens": 7,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2100.8,
+      "searchMs": 1.316
+    },
+    {
+      "context_id": "0",
+      "query_id": 35,
+      "qa_pair_id": "factconsolidation_sh_64k_no35",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which university was Ilir Meta educated at? \nAnswer:",
+      "answer": [
+        "Montana State University - Bozeman"
+      ],
+      "output": "University of Tirana",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0.28571428571428575,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.28571428571428575,
+        "rougeL_recall": 0.25,
+        "rougeLsum_f1": 0.28571428571428575,
+        "rougeLsum_recall": 0.25
+      },
+      "parsed_output": "University of Tirana",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40604,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2049.1,
+      "searchMs": 1.352
+    },
+    {
+      "context_id": "0",
+      "query_id": 36,
+      "qa_pair_id": "factconsolidation_sh_64k_no36",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is Richard Adams famous for? \nAnswer:",
+      "answer": [
+        "Watership Down"
+      ],
+      "output": "Watership Down",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Watership Down",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35456,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3722.2,
+      "searchMs": 1.37
+    },
+    {
+      "context_id": "0",
+      "query_id": 37,
+      "qa_pair_id": "factconsolidation_sh_64k_no37",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the chairperson of General Motors? \nAnswer:",
+      "answer": [
+        "Yoweri Kaguta Museveni"
+      ],
+      "output": "Mary Barra",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Mary Barra",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45708,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3214.2,
+      "searchMs": 1.387
+    },
+    {
+      "context_id": "0",
+      "query_id": 38,
+      "qa_pair_id": "factconsolidation_sh_64k_no38",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which continent is Z\u00fcrich located in? \nAnswer:",
+      "answer": [
+        "Antarctica"
+      ],
+      "output": "Europe",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Europe",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40556,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2949.1,
+      "searchMs": 1.4
+    },
+    {
+      "context_id": "0",
+      "query_id": 39,
+      "qa_pair_id": "factconsolidation_sh_64k_no39",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What language does Daphne du Maurier speak? \nAnswer:",
+      "answer": [
+        "Arabic"
+      ],
+      "output": "Arabic",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Arabic",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 49761,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2014.0,
+      "searchMs": 1.348
+    },
+    {
+      "context_id": "0",
+      "query_id": 40,
+      "qa_pair_id": "factconsolidation_sh_64k_no40",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the author of The Andromeda Strain? \nAnswer:",
+      "answer": [
+        "Multatuli"
+      ],
+      "output": "Michael Crichton",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Michael Crichton",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40565,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2172.5,
+      "searchMs": 1.426
+    },
+    {
+      "context_id": "0",
+      "query_id": 41,
+      "qa_pair_id": "factconsolidation_sh_64k_no41",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the name of the current head of the India government? \nAnswer:",
+      "answer": [
+        "Narendra Modi"
+      ],
+      "output": "Narendra Modi",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Narendra Modi",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39830,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9984,
+        "prompt_tokens_details": {
+          "cached_tokens": 9984
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2887.6,
+      "searchMs": 1.388
+    },
+    {
+      "context_id": "0",
+      "query_id": 42,
+      "qa_pair_id": "factconsolidation_sh_64k_no42",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the country of citizenship of Bibi Andersson? \nAnswer:",
+      "answer": [
+        "United Kingdom"
+      ],
+      "output": "United Kingdom",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "United Kingdom",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40600,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7953.7,
+      "searchMs": 1.386
+    },
+    {
+      "context_id": "0",
+      "query_id": 43,
+      "qa_pair_id": "factconsolidation_sh_64k_no43",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the country of citizenship of Felix Aylmer? \nAnswer:",
+      "answer": [
+        "Denmark"
+      ],
+      "output": "Denmark",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Denmark",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45764,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7019.2,
+      "searchMs": 1.344
+    },
+    {
+      "context_id": "0",
+      "query_id": 44,
+      "qa_pair_id": "factconsolidation_sh_64k_no44",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Where was Finnair founded? \nAnswer:",
+      "answer": [
+        "Helsinki"
+      ],
+      "output": "Helsinki",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Helsinki",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40575,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3482.3,
+      "searchMs": 1.402
+    },
+    {
+      "context_id": "0",
+      "query_id": 45,
+      "qa_pair_id": "factconsolidation_sh_64k_no45",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the developer of Mortal Kombat X? \nAnswer:",
+      "answer": [
+        "Blizzard Entertainment"
+      ],
+      "output": "Blizzard Entertainment",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Blizzard Entertainment",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40653,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2234.6,
+      "searchMs": 1.392
+    },
+    {
+      "context_id": "0",
+      "query_id": 46,
+      "qa_pair_id": "factconsolidation_sh_64k_no46",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the country of citizenship of Kim Tae-hee? \nAnswer:",
+      "answer": [
+        "United States of America"
+      ],
+      "output": "United States of America",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "United States of America",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 49858,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1891.5,
+      "searchMs": 1.378
+    },
+    {
+      "context_id": "0",
+      "query_id": 47,
+      "qa_pair_id": "factconsolidation_sh_64k_no47",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the developer of Windows Server 2008? \nAnswer:",
+      "answer": [
+        "BlackBerry"
+      ],
+      "output": "BlackBerry",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "BlackBerry",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45723,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3119.3,
+      "searchMs": 1.4
+    },
+    {
+      "context_id": "0",
+      "query_id": 48,
+      "qa_pair_id": "factconsolidation_sh_64k_no48",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the official language of Kingdom of the Netherlands? \nAnswer:",
+      "answer": [
+        "Old Turkic"
+      ],
+      "output": "Old Turkic",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Old Turkic",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 25236,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 24576,
+        "prompt_tokens_details": {
+          "cached_tokens": 24576
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2811.5,
+      "searchMs": 1.44
+    },
+    {
+      "context_id": "0",
+      "query_id": 49,
+      "qa_pair_id": "factconsolidation_sh_64k_no49",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is Colleen McCullough famous for? \nAnswer:",
+      "answer": [
+        "The Thorn Birds"
+      ],
+      "output": "The Thorn Birds",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "The Thorn Birds",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45678,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3212.7,
+      "searchMs": 1.392
+    },
+    {
+      "context_id": "0",
+      "query_id": 50,
+      "qa_pair_id": "factconsolidation_sh_64k_no50",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which religion is John Paul I affiliated with? \nAnswer:",
+      "answer": [
+        "Church of Scotland"
+      ],
+      "output": "Church of Scotland",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Church of Scotland",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40594,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2344.2,
+      "searchMs": 1.416
+    },
+    {
+      "context_id": "0",
+      "query_id": 51,
+      "qa_pair_id": "factconsolidation_sh_64k_no51",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who performed Taxman? \nAnswer:",
+      "answer": [
+        "Madonna"
+      ],
+      "output": "Madonna",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Madonna",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 49850,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2869.6,
+      "searchMs": 1.361
+    },
+    {
+      "context_id": "0",
+      "query_id": 52,
+      "qa_pair_id": "factconsolidation_sh_64k_no52",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which city is the headquarter of University of Manchester located in? \nAnswer:",
+      "answer": [
+        "Manchester"
+      ],
+      "output": "Manchester",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Manchester",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35462,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 5742.8,
+      "searchMs": 1.449
+    },
+    {
+      "context_id": "0",
+      "query_id": 53,
+      "qa_pair_id": "factconsolidation_sh_64k_no53",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which sport is Texas Legends associated with? \nAnswer:",
+      "answer": [
+        "cricket"
+      ],
+      "output": "cricket",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "cricket",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35487,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7863.0,
+      "searchMs": 1.405
+    },
+    {
+      "context_id": "0",
+      "query_id": 54,
+      "qa_pair_id": "factconsolidation_sh_64k_no54",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the country of citizenship of Jaime Alguersuari? \nAnswer:",
+      "answer": [
+        "Brazil"
+      ],
+      "output": "Brazil",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Brazil",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40543,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 10861.1,
+      "searchMs": 1.409
+    },
+    {
+      "context_id": "0",
+      "query_id": 55,
+      "qa_pair_id": "factconsolidation_sh_64k_no55",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which religion is Alassane Dramane Ouattara affiliated with? \nAnswer:",
+      "answer": [
+        "Catholic Church"
+      ],
+      "output": "Catholic Church",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Catholic Church",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40592,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6975.9,
+      "searchMs": 4.465
+    },
+    {
+      "context_id": "0",
+      "query_id": 56,
+      "qa_pair_id": "factconsolidation_sh_64k_no56",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What position does Andrea Pirlo play? \nAnswer:",
+      "answer": [
+        "midfielder"
+      ],
+      "output": "midfielder",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "midfielder",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35497,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3600.9,
+      "searchMs": 1.436
+    },
+    {
+      "context_id": "0",
+      "query_id": 57,
+      "qa_pair_id": "factconsolidation_sh_64k_no57",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which country was association football created in? \nAnswer:",
+      "answer": [
+        "Italy"
+      ],
+      "output": "Italy",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Italy",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 30345,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 19456,
+        "prompt_tokens_details": {
+          "cached_tokens": 19456
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2807.1,
+      "searchMs": 1.376
+    },
+    {
+      "context_id": "0",
+      "query_id": 58,
+      "qa_pair_id": "factconsolidation_sh_64k_no58",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What type of music does Big Sean play? \nAnswer:",
+      "answer": [
+        "country rock"
+      ],
+      "output": "hip hop music",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "hip hop music",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40625,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3750.5,
+      "searchMs": 3.17
+    },
+    {
+      "context_id": "0",
+      "query_id": 59,
+      "qa_pair_id": "factconsolidation_sh_64k_no59",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which country was bluegrass music created in? \nAnswer:",
+      "answer": [
+        "Indonesia"
+      ],
+      "output": "Indonesia",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Indonesia",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40587,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2987.4,
+      "searchMs": 1.638
+    },
+    {
+      "context_id": "0",
+      "query_id": 60,
+      "qa_pair_id": "factconsolidation_sh_64k_no60",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which sport is North East Stars associated with? \nAnswer:",
+      "answer": [
+        "cricket"
+      ],
+      "output": "cricket",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "cricket",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39827,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9984,
+        "prompt_tokens_details": {
+          "cached_tokens": 9984
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1922.7,
+      "searchMs": 2.248
+    },
+    {
+      "context_id": "0",
+      "query_id": 61,
+      "qa_pair_id": "factconsolidation_sh_64k_no61",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the chief executive officer of Tesla? \nAnswer:",
+      "answer": [
+        "Adam Sandler"
+      ],
+      "output": "Elon Musk",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Elon Musk",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35533,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3831.5,
+      "searchMs": 1.391
+    },
+    {
+      "context_id": "0",
+      "query_id": 62,
+      "qa_pair_id": "factconsolidation_sh_64k_no62",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who founded Omidyar Network? \nAnswer:",
+      "answer": [
+        "Pierre Omidyar"
+      ],
+      "output": "Pierre Omidyar",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Pierre Omidyar",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40509,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1935.4,
+      "searchMs": 1.354
+    },
+    {
+      "context_id": "0",
+      "query_id": 63,
+      "qa_pair_id": "factconsolidation_sh_64k_no63",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which city is the headquarter of Berklee College of Music located in? \nAnswer:",
+      "answer": [
+        "Boston"
+      ],
+      "output": "Boston",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Boston",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35472,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2402.0,
+      "searchMs": 1.311
+    },
+    {
+      "context_id": "0",
+      "query_id": 64,
+      "qa_pair_id": "factconsolidation_sh_64k_no64",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the capital of Czechoslovakia? \nAnswer:",
+      "answer": [
+        "Przeworsk"
+      ],
+      "output": "Przeworsk",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Przeworsk",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35461,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2066.4,
+      "searchMs": 1.297
+    },
+    {
+      "context_id": "0",
+      "query_id": 65,
+      "qa_pair_id": "factconsolidation_sh_64k_no65",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the country of citizenship of Ellen Pompeo? \nAnswer:",
+      "answer": [
+        "United States of America"
+      ],
+      "output": "United States of America",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "United States of America",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35420,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3370.2,
+      "searchMs": 1.283
+    },
+    {
+      "context_id": "0",
+      "query_id": 66,
+      "qa_pair_id": "factconsolidation_sh_64k_no66",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the country of citizenship of Alan Blyth? \nAnswer:",
+      "answer": [
+        "United Kingdom"
+      ],
+      "output": "United Kingdom",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "United Kingdom",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 25221,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 24576,
+        "prompt_tokens_details": {
+          "cached_tokens": 24576
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3201.3,
+      "searchMs": 1.357
+    },
+    {
+      "context_id": "0",
+      "query_id": 67,
+      "qa_pair_id": "factconsolidation_sh_64k_no67",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the author of Satyricon? \nAnswer:",
+      "answer": [
+        "William Blake"
+      ],
+      "output": "William Blake",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "William Blake",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40603,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3173.7,
+      "searchMs": 1.378
+    },
+    {
+      "context_id": "0",
+      "query_id": 68,
+      "qa_pair_id": "factconsolidation_sh_64k_no68",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the original broadcaster of Revenge? \nAnswer:",
+      "answer": [
+        "British Broadcasting Corporation"
+      ],
+      "output": "Based on the provided Knowledge Pool, there is no",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Based on the provided Knowledge Pool, there is no",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 30397,
+        "output_tokens": 10,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 19456,
+        "prompt_tokens_details": {
+          "cached_tokens": 19456
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2446.2,
+      "searchMs": 1.333
+    },
+    {
+      "context_id": "0",
+      "query_id": 69,
+      "qa_pair_id": "factconsolidation_sh_64k_no69",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which university was Stewart Udall educated at? \nAnswer:",
+      "answer": [
+        "California State University, Long Beach"
+      ],
+      "output": "California State University, Long Beach",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "California State University, Long Beach",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45623,
+        "output_tokens": 6,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2342.1,
+      "searchMs": 1.371
+    },
+    {
+      "context_id": "0",
+      "query_id": 70,
+      "qa_pair_id": "factconsolidation_sh_64k_no70",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the chairperson of Aam Aadmi Party? \nAnswer:",
+      "answer": [
+        "Lamar Alexander"
+      ],
+      "output": "Lamar Alexander",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Lamar Alexander",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40620,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3143.7,
+      "searchMs": 1.376
+    },
+    {
+      "context_id": "0",
+      "query_id": 71,
+      "qa_pair_id": "factconsolidation_sh_64k_no71",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who performed Beatles for Sale? \nAnswer:",
+      "answer": [
+        "Madonna"
+      ],
+      "output": "Madonna",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Madonna",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 30412,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 19456,
+        "prompt_tokens_details": {
+          "cached_tokens": 19456
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1623.5,
+      "searchMs": 1.385
+    },
+    {
+      "context_id": "0",
+      "query_id": 72,
+      "qa_pair_id": "factconsolidation_sh_64k_no72",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which sport is Philippine Basketball Association Draft associated with? \nAnswer:",
+      "answer": [
+        "basketball"
+      ],
+      "output": "basketball",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "basketball",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35479,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 8767.4,
+      "searchMs": 1.396
+    },
+    {
+      "context_id": "0",
+      "query_id": 73,
+      "qa_pair_id": "factconsolidation_sh_64k_no73",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What type of music does Archie Shepp play? \nAnswer:",
+      "answer": [
+        "J-pop"
+      ],
+      "output": "J-pop",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "J-pop",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40541,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6684.8,
+      "searchMs": 1.406
+    },
+    {
+      "context_id": "0",
+      "query_id": 74,
+      "qa_pair_id": "factconsolidation_sh_64k_no74",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the capital of El Salvador? \nAnswer:",
+      "answer": [
+        "San Salvador"
+      ],
+      "output": "San Salvador",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "San Salvador",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35534,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 8047.5,
+      "searchMs": 1.387
+    },
+    {
+      "context_id": "0",
+      "query_id": 75,
+      "qa_pair_id": "factconsolidation_sh_64k_no75",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the employer of Larry Page? \nAnswer:",
+      "answer": [
+        "University of Edinburgh"
+      ],
+      "output": "University of Edinburgh",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "University of Edinburgh",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35478,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7631.1,
+      "searchMs": 1.344
+    },
+    {
+      "context_id": "0",
+      "query_id": 76,
+      "qa_pair_id": "factconsolidation_sh_64k_no76",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which university was James Dashner educated at? \nAnswer:",
+      "answer": [
+        "Brigham Young University"
+      ],
+      "output": "Brigham Young University",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Brigham Young University",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35438,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2452.6,
+      "searchMs": 1.394
+    },
+    {
+      "context_id": "0",
+      "query_id": 77,
+      "qa_pair_id": "factconsolidation_sh_64k_no77",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the author of Areopagitica? \nAnswer:",
+      "answer": [
+        "John Milton"
+      ],
+      "output": "John Milton",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "John Milton",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40661,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2255.1,
+      "searchMs": 1.371
+    },
+    {
+      "context_id": "0",
+      "query_id": 78,
+      "qa_pair_id": "factconsolidation_sh_64k_no78",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who performed Dear Prudence? \nAnswer:",
+      "answer": [
+        "Madonna"
+      ],
+      "output": "Madonna",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Madonna",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35525,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2011.1,
+      "searchMs": 1.302
+    },
+    {
+      "context_id": "0",
+      "query_id": 79,
+      "qa_pair_id": "factconsolidation_sh_64k_no79",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What language does George Boole speak? \nAnswer:",
+      "answer": [
+        "Spanish"
+      ],
+      "output": "English",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "English",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 30337,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 19456,
+        "prompt_tokens_details": {
+          "cached_tokens": 19456
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3038.9,
+      "searchMs": 1.409
+    },
+    {
+      "context_id": "0",
+      "query_id": 80,
+      "qa_pair_id": "factconsolidation_sh_64k_no80",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which language was Shahnameh written in? \nAnswer:",
+      "answer": [
+        "Persian"
+      ],
+      "output": "Persian",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Persian",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45713,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3102.4,
+      "searchMs": 1.378
+    },
+    {
+      "context_id": "0",
+      "query_id": 81,
+      "qa_pair_id": "factconsolidation_sh_64k_no81",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which sport is Altrincham F.C. associated with? \nAnswer:",
+      "answer": [
+        "association football"
+      ],
+      "output": "association football",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "association football",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35463,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2667.4,
+      "searchMs": 1.36
+    },
+    {
+      "context_id": "0",
+      "query_id": 82,
+      "qa_pair_id": "factconsolidation_sh_64k_no82",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which continent is S\u00e3o Paulo located in? \nAnswer:",
+      "answer": [
+        "South America"
+      ],
+      "output": "South America",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "South America",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45725,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1936.7,
+      "searchMs": 1.413
+    },
+    {
+      "context_id": "0",
+      "query_id": 83,
+      "qa_pair_id": "factconsolidation_sh_64k_no83",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which sport is three-point field goal associated with? \nAnswer:",
+      "answer": [
+        "basketball"
+      ],
+      "output": "basketball",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "basketball",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40547,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3969.1,
+      "searchMs": 1.383
+    },
+    {
+      "context_id": "0",
+      "query_id": 84,
+      "qa_pair_id": "factconsolidation_sh_64k_no84",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the country of citizenship of Paul Morley? \nAnswer:",
+      "answer": [
+        "Ireland"
+      ],
+      "output": "United Kingdom",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "United Kingdom",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40580,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 4619.4,
+      "searchMs": 1.403
+    },
+    {
+      "context_id": "0",
+      "query_id": 85,
+      "qa_pair_id": "factconsolidation_sh_64k_no85",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is Reese Witherspoon's child? \nAnswer:",
+      "answer": [
+        "James Badge Dale"
+      ],
+      "output": "James Badge Dale",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "James Badge Dale",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40646,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 5118.2,
+      "searchMs": 1.372
+    },
+    {
+      "context_id": "0",
+      "query_id": 86,
+      "qa_pair_id": "factconsolidation_sh_64k_no86",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which sport is Lisbon Lions associated with? \nAnswer:",
+      "answer": [
+        "baseball"
+      ],
+      "output": "The provided knowledge pool does not contain any facts about",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "The provided knowledge pool does not contain any facts about",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40541,
+        "output_tokens": 10,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7135.7,
+      "searchMs": 1.371
+    },
+    {
+      "context_id": "0",
+      "query_id": 87,
+      "qa_pair_id": "factconsolidation_sh_64k_no87",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who performed Born This Way Ball? \nAnswer:",
+      "answer": [
+        "Lady Gaga"
+      ],
+      "output": "Lady Gaga",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Lady Gaga",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 16029,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 33792,
+        "prompt_tokens_details": {
+          "cached_tokens": 33792
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 7871.3,
+      "searchMs": 1.362
+    },
+    {
+      "context_id": "0",
+      "query_id": 88,
+      "qa_pair_id": "factconsolidation_sh_64k_no88",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which religion is Denis Thatcher affiliated with? \nAnswer:",
+      "answer": [
+        "Lutheranism"
+      ],
+      "output": "Anglicanism",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Anglicanism",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 25243,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 24576,
+        "prompt_tokens_details": {
+          "cached_tokens": 24576
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6027.1,
+      "searchMs": 1.411
+    },
+    {
+      "context_id": "0",
+      "query_id": 89,
+      "qa_pair_id": "factconsolidation_sh_64k_no89",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the author of Rerum Novarum? \nAnswer:",
+      "answer": [
+        "Leo XIII"
+      ],
+      "output": "Leo XIII",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Leo XIII",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 45787,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 6226.9,
+      "searchMs": 1.377
+    },
+    {
+      "context_id": "0",
+      "query_id": 90,
+      "qa_pair_id": "factconsolidation_sh_64k_no90",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What position does Manuel Neuer play? \nAnswer:",
+      "answer": [
+        "linebacker"
+      ],
+      "output": "linebacker",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "linebacker",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40623,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1901.4,
+      "searchMs": 1.386
+    },
+    {
+      "context_id": "0",
+      "query_id": 91,
+      "qa_pair_id": "factconsolidation_sh_64k_no91",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the author of Lonesome Dove? \nAnswer:",
+      "answer": [
+        "Robert A. Heinlein"
+      ],
+      "output": "Larry McMurtry",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Larry McMurtry",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40639,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2895.2,
+      "searchMs": 1.381
+    },
+    {
+      "context_id": "0",
+      "query_id": 92,
+      "qa_pair_id": "factconsolidation_sh_64k_no92",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which city did Allan Pinkerton die in? \nAnswer:",
+      "answer": [
+        "Pune"
+      ],
+      "output": "Pune",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Pune",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35487,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3385.8,
+      "searchMs": 1.428
+    },
+    {
+      "context_id": "0",
+      "query_id": 93,
+      "qa_pair_id": "factconsolidation_sh_64k_no93",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the official language of Helsinki? \nAnswer:",
+      "answer": [
+        "Esperanto"
+      ],
+      "output": "Finnish",
+      "error": null,
+      "metrics": {
+        "exact_match": false,
+        "f1": 0,
+        "substring_exact_match": false,
+        "rougeL_f1": 0.0,
+        "rougeL_recall": 0.0,
+        "rougeLsum_f1": 0.0,
+        "rougeLsum_recall": 0.0
+      },
+      "parsed_output": "Finnish",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 35472,
+        "output_tokens": 3,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14336,
+        "prompt_tokens_details": {
+          "cached_tokens": 14336
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2765.8,
+      "searchMs": 1.317
+    },
+    {
+      "context_id": "0",
+      "query_id": 94,
+      "qa_pair_id": "factconsolidation_sh_64k_no94",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the country of citizenship of Mads Mikkelsen? \nAnswer:",
+      "answer": [
+        "Denmark"
+      ],
+      "output": "Denmark",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Denmark",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39818,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9984,
+        "prompt_tokens_details": {
+          "cached_tokens": 9984
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1822.4,
+      "searchMs": 1.357
+    },
+    {
+      "context_id": "0",
+      "query_id": 95,
+      "qa_pair_id": "factconsolidation_sh_64k_no95",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the developer of iPad Pro? \nAnswer:",
+      "answer": [
+        "Google"
+      ],
+      "output": "Google",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Google",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40663,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2148.3,
+      "searchMs": 1.359
+    },
+    {
+      "context_id": "0",
+      "query_id": 96,
+      "qa_pair_id": "factconsolidation_sh_64k_no96",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Who is the author of The Vagina Monologues? \nAnswer:",
+      "answer": [
+        "Eve Ensler"
+      ],
+      "output": "Eve Ensler",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "Eve Ensler",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40664,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 3404.8,
+      "searchMs": 1.393
+    },
+    {
+      "context_id": "0",
+      "query_id": 97,
+      "qa_pair_id": "factconsolidation_sh_64k_no97",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Which sport is Montreal Royals associated with? \nAnswer:",
+      "answer": [
+        "field hockey"
+      ],
+      "output": "field hockey",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "field hockey",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 30373,
+        "output_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 19456,
+        "prompt_tokens_details": {
+          "cached_tokens": 19456
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 1998.0,
+      "searchMs": 1.356
+    },
+    {
+      "context_id": "0",
+      "query_id": 98,
+      "qa_pair_id": "factconsolidation_sh_64k_no98",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, Where was The Kinks founded? \nAnswer:",
+      "answer": [
+        "England"
+      ],
+      "output": "England",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "England",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 39824,
+        "output_tokens": 1,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9984,
+        "prompt_tokens_details": {
+          "cached_tokens": 9984
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2308.2,
+      "searchMs": 1.339
+    },
+    {
+      "context_id": "0",
+      "query_id": 99,
+      "qa_pair_id": "factconsolidation_sh_64k_no99",
+      "formatted_query": "Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a very concise answer without saying other words for the question **only** from the knowledge pool you have memorized rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the Question: Based on the provided Knowledge Pool, What is the country of citizenship of Estelle Getty? \nAnswer:",
+      "answer": [
+        "United States of America"
+      ],
+      "output": "United States of America",
+      "error": null,
+      "metrics": {
+        "exact_match": true,
+        "f1": 1.0,
+        "substring_exact_match": true,
+        "rougeL_f1": 1.0,
+        "rougeL_recall": 1.0,
+        "rougeLsum_f1": 1.0,
+        "rougeLsum_recall": 1.0
+      },
+      "parsed_output": "United States of America",
+      "flexibleExactMatch": null,
+      "usage": {
+        "input_tokens": 40518,
+        "output_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        }
+      },
+      "readerModel": "qwen3.8-flash",
+      "llmLatencyMs": 2966.2,
+      "searchMs": 1.295
+    }
+  ]
+}

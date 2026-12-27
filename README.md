@@ -199,30 +199,33 @@ Known limits at v8.0.1: semantic retrieval needs an embedding provider and is
 off by default. These numbers are from `main` after the #59 search-window and
 #60 multi-line storage fixes.
 
-### MemoryAgentBench (pilot round, v8.0.1)
+### MemoryAgentBench (full suite, v8.0.1)
 
-Pilot round on [MemoryAgentBench](https://github.com/HUST-AI-HYZ/MemoryAgentBench)
-(ICLR 2026) using its RAG-agent protocol: 4096-token chunks stored as episodic
-memories, question-only top-10 retrieval, reader `qwen3.8-flash`. Scope: 596
-queries over seven runs (pilot, not the full suite). Harness and per-question
-results: [benchmarks/memoryagentbench](benchmarks/memoryagentbench).
-
-| Capability | Sub-dataset (n) | Metric | Score |
-|------|------|------|------:|
-| Accurate Retrieval | RULER-QA1 197K (100) | substring_exact_match | 64.0% |
-| Accurate Retrieval | EventQA 64K, context 1/5 (100) | substring_exact_match | 66.0% * |
-| Conflict Resolution | FactConsolidation-sh 6K (100) | substring_exact_match | 94.0% |
-| Conflict Resolution | FactConsolidation-mh 6K (100) | substring_exact_match | 7.0% |
-| Conflict Resolution | FactConsolidation-sh 64K (25) | substring_exact_match | 64.0% |
-| Long-Range Understanding | DetectiveQA (71) | exact_match (format-normalised) | 70.4% |
-| Test-Time Learning | ICL-banking77 (100) | exact_match (format-normalised) | 95.0% |
-
-\* 34/100 EventQA reader calls were rejected by the provider's content filter
-(counted wrong; all 66 answered were correct). For DetectiveQA and ICL the
-benchmark's strict `exact_match` is 0% because the prompts ask for JSON /
-`label: N` output it does not parse; the table shows the format-normalised
-exact match. Details and limits:
+[MemoryAgentBench](https://github.com/HUST-AI-HYZ/MemoryAgentBench) (ICLR 2026)
+under its RAG-agent protocol: 4096-token chunks stored as episodic memories,
+question-only top-10 retrieval, reader `qwen3.8-flash`. Full shipped suite:
+22 runs, 3,671 queries, 146 contexts across all four splits (one stale config
+skipped — see the harness README). Harness and per-question results:
 [benchmarks/memoryagentbench](benchmarks/memoryagentbench).
+
+| Capability | Sub-datasets | Metric | Score |
+|------|------|------|------:|
+| Accurate Retrieval | RULER-QA1 197K / QA2 421K | substring_exact_match | 64.0% / 59.0% |
+| Accurate Retrieval | EventQA 64K / 128K / full | substring_exact_match | 92.6% / 95.4% / 87.0% * |
+| Accurate Retrieval | LongMemEval_s* | LLM-judge answer check | 47.0% |
+| Conflict Resolution | FactConsolidation-sh 6K → 262K | substring_exact_match | 94.0 / 82.0 / 77.0 / 57.0% |
+| Conflict Resolution | FactConsolidation-mh 6K → 262K | substring_exact_match | 7.0 / 10.0 / 11.0 / 4.0% |
+| Long-Range Understanding | DetectiveQA | exact_match (format-normalised) | 70.4% † |
+| Long-Range Understanding | InfBench summarization | LLM-judge F1 | 23.7% |
+| Test-Time Learning | ICL banking77 / clinic150 / nlu / trec_coarse / trec_fine | exact_match (format-normalised) | 95.0 / 97.0 / 89.0 / 89.0 / 83.0% † |
+| Test-Time Learning | RecSys-redial | Recall@5 | 15.0% |
+
+\* Some EventQA reader prompts rejected by the Bailian content filter
+(33/500, 5/500, 3/500 for 64K/128K/full) score 0; answered questions score
+99.1%, 96.4%, 87.5%. † Strict `exact_match` is 0% for DetectiveQA and ICL
+because the prompts ask for JSON / `label: N` output the benchmark's matcher
+does not parse; the table shows the format-normalised exact match. Details and
+runtime: [benchmarks/memoryagentbench](benchmarks/memoryagentbench/README.md).
 
 > **Correction (2026-12-27):** the v6.26.x “100%” table for ConvoMem / LoCoMo /
 > LongMemEval came from synthetic smoke-test fixtures and a runner that passed
