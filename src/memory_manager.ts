@@ -2097,7 +2097,8 @@ export class MemoryManager {
         }
       };
       if (!memoryType || memoryType === "episodic") {
-        collect(this._episodic.getRecent(500));
+        // Issue #59: the old getRecent(500) cap hid older episodic memories.
+        collect(this._episodic.getAll());
       }
       if (!memoryType || memoryType === "semantic") {
         collect(this._semantic.getAll());
@@ -2144,10 +2145,10 @@ export class MemoryManager {
 
     // Fallback: Full scan (only when index not available or returned empty)
     const all: Array<Record<string, unknown>> = [];
-    // v6.36.0: Limit scan to prevent memory pressure
-    const scanLimit = 500;
+    // Issue #59: scan the whole episodic store — the old 500-record cap
+    // silently hid older memories from search.
     if (!memoryType || memoryType === "episodic") {
-      all.push(...this._episodic.getRecent(scanLimit) as unknown as Array<Record<string, unknown>>);
+      all.push(...this._episodic.getAll() as unknown as Array<Record<string, unknown>>);
     }
     if (!memoryType || memoryType === "semantic") {
       all.push(...this._semantic.getAll() as unknown as Array<Record<string, unknown>>);
@@ -2335,7 +2336,8 @@ export class MemoryManager {
 
     // Use getters to ensure storage is loaded (progressive loading support)
     if (this._episodic) {
-      for (const m of this._episodic.getRecent(500)) {
+      // Issue #59: index the full episodic store, not just the newest 500.
+      for (const m of this._episodic.getAll()) {
         entries.push({ id: (m as any).id || (m as any).metadata?.id || m.timestamp || "0", content: m.content });
       }
     }
