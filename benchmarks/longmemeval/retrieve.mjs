@@ -75,10 +75,6 @@ async function waitForIndex(mgr) {
   return false;
 }
 
-function oneLine(s) {
-  return String(s).replace(/\s+/g, " ").trim();
-}
-
 const slice = limit ? dataset.slice(startAt, startAt + limit) : dataset.slice(startAt);
 const out = [];
 const startedAt = new Date().toISOString();
@@ -108,10 +104,9 @@ for (const inst of slice) {
     const sid = sids[si] ?? `session_${si}`;
     for (let ti = 0; ti < sess.length; ti++) {
       const t = sess[ti];
-      // claw-mem's episodic storage is line-based (one record per line): a
-      // content string with newlines is truncated to its last line on read
-      // (v8.0.1). Collapse newlines so the full turn reaches storage.
-      const content = oneLine(`${t.role}: ${t.content}`);
+      // #60 fixed: episodic storage keeps multi-line content, so the turn is
+      // stored verbatim (newlines included).
+      const content = `${t.role}: ${t.content}`;
       const ok = mgr.store(content, "episodic", ["longmemeval", qid, sid], {
         timestamp: date,
         session_id: sid,

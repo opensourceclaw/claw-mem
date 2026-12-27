@@ -163,15 +163,14 @@ indicative.
 
 | top-k | Single Hop | Multi Hop | Temporal | Open-Domain | Adversarial | Overall |
 |------:|-----------:|----------:|---------:|------------:|------------:|--------:|
-| 5  | 48.3 | 21.8 | 47.3 | 26.6 | 92.8 | **53.3** |
-| 10 | 52.7 | 27.2 | 45.8 | 23.6 | 93.0 | **55.6** |
-| 25 | 57.5 | 33.6 | 48.6 | 25.4 | 92.4 | **58.9** |
-| 50 | 60.5 | 37.2 | 45.0 | 23.3 | 91.9 | **59.9** |
+| 5  | 48.5 | 21.8 | 47.4 | 27.1 | 93.0 | **53.5** |
+| 10 | 52.9 | 27.2 | 46.9 | 25.8 | 93.7 | **56.1** |
+| 25 | 57.3 | 35.1 | 47.1 | 26.7 | 93.3 | **59.1** |
+| 50 | 60.3 | 38.2 | 45.3 | 25.4 | 92.6 | **60.3** |
 
-These numbers are from `main` after the #59 search-window fix (all episodic
-records searchable). Known limits at v8.0.1: semantic retrieval needs an
-embedding provider and is off by default; multi-line memory content is
-truncated to its last line by the line-based episodic store (#60).
+These numbers are from `main` after the #59 search-window and #60 multi-line
+storage fixes. Known limits at v8.0.1: semantic retrieval needs an embedding
+provider and is off by default.
 
 ### LongMemEval (official dataset & judge, v8.0.1)
 
@@ -186,14 +185,13 @@ Harness and per-question results: [benchmarks/longmemeval](benchmarks/longmemeva
 
 | top-k | Overall acc. | Task-averaged | Abstention |
 |------:|-------------:|--------------:|-----------:|
-| 5  | 46.2 | 51.4 | 90.0 |
-| 10 | 53.0 | 58.1 | 86.7 |
-| 25 | 61.4 | 66.2 | 80.0 |
+| 5  | 45.4 | 49.9 | 90.0 |
+| 10 | 53.2 | 57.4 | 90.0 |
+| 25 | 62.2 | 65.5 | 80.0 |
 
-Known limits at v8.0.1: multi-line memory content is truncated to its last line
-by the line-based episodic store (the harness collapses newlines at ingest);
-semantic retrieval needs an embedding provider and is off by default. These
-numbers are from `main` after the #59 search-window fix.
+Known limits at v8.0.1: semantic retrieval needs an embedding provider and is
+off by default. These numbers are from `main` after the #59 search-window and
+#60 multi-line storage fixes.
 
 > **Correction (2026-12-27):** the v6.26.x “100%” table for ConvoMem / LoCoMo /
 > LongMemEval came from synthetic smoke-test fixtures and a runner that passed
