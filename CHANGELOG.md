@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.0.2] - 2026-12-31
+
+### Fixed
+
+- **Multi-line memory content survives read** — episodic (`#60`) and semantic/procedural (`#66`) records keep their full multi-line body on retrieval instead of truncating at the first newline.
+- **Episodic search scans the full store** — the retrieval path no longer stops at the newest 500 records (`#59`); older episodic entries are findable again.
+- **Hybrid merge preserves per-channel scores** — channel-relative ranking is no longer flattened when fusing result sets (`#53`).
+- **Security** — polynomial-ReDoS backtick regexes removed (Dependabot alert #17); `llm_evaluator` endpoint/API key now read from environment variables instead of being embedded in source.
+
+### Changed
+
+- **Plugin directory unified to `openclaw_plugin/`** — the OpenClaw plugin source now lives in `openclaw_plugin/` like the rest of the family; update any local plugin `load.paths` entries that pointed at the old location.
+- **Dependencies** — vitest 4.1.12, openclaw peer refreshed, tar override expressed as caret `^8.2.3`, minimatch `>=11.0.25`; Dependabot weekly config added.
+
+### Added
+
+- **MemoryAgentBench suite (development only)** — full harness (22 runs, 3671 questions) with LLM judge shipped under benchmarks; no runtime surface change.
+
 ## [8.0.1] - 2026-12-25
 
 ### Fixed
